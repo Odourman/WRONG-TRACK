@@ -1,0 +1,1134 @@
+        processor 6502
+VSYNC=$00
+VBLANK=$01
+WSYNC=$02
+NUSIZ0=$04
+NUSIZ1=$05
+COLUP0=$06
+COLUP1=$07
+COLUPF=$08
+COLUBK=$09
+CTRLPF=$0A
+PF0=$0D
+PF1=$0E
+PF2=$0F
+RESP0=$10
+RESP1=$11
+GRP0=$1B
+GRP1=$1C
+ENAM0=$1D
+ENAM1=$1E
+HMP0=$20
+HMP1=$21
+HMOVE=$2A
+HMCLR=$2B
+SWCHA=$0280
+SWCHB=$0282
+INPT4=$0C
+INTIM=$0284
+TIM64T=$0296
+REFP0=$0B
+AUDC0=$15
+AUDC1=$16
+AUDF0=$17
+AUDF1=$18
+AUDV0=$19
+AUDV1=$1A
+Hud=$90
+HudPtr=$8E
+GameState=$AE
+Bank=$AF
+Level=$B0
+Delivered=$B1
+ScoreHi=$B2
+HighLo=$B3
+HighHi=$B4
+GateLimit=$B5
+GateWarn=$B6
+Sfx=$B7
+SfxTimer=$B8
+HudTmp=$B9
+HudA=$BA
+HudB=$BB
+HudReverse=$BC
+HeadDir=$BD
+LevelGlyph=$BE
+M0Ptr=$86
+M1Ptr=$88
+M0G=$8A
+M1G=$8B
+M0X=$8C
+M1X=$8D
+Hist=$D4
+Dest=$DB
+Phase=$DC
+Cargo=$DD
+Score=$DE
+Lives=$DF
+Armed=$E0
+FirePrev=$E1
+Flash=$E2
+Clock=$E3
+CrashKind=$E4
+Mode=$E5
+G0Ptr=$E6
+G1Ptr=$E8
+G0=$EA
+G1=$EB
+ObjX=$EC
+ObjY=$ED
+Idx=$EE
+Slots=$EF
+Cell=$F0
+Tmp=$F1
+Tmp2=$F2
+Row=$F3
+DeliveryFlash=$F8
+Slot=$F9
+ColorPtr=$F4
+HeadX=$F6
+CarX=$F7
+        org $F000
+Reset:
+        sei
+        cld
+        ldx #$FF
+        txs
+        lda #0
+        ldx #$2C
+ClearTIA:
+        sta $00,x
+        dex
+        bpl ClearTIA
+        ldx #$7F
+ClearRAM:
+        sta $80,x
+        dex
+        bpl ClearRAM
+        lda #$A5
+        sta Slot
+        jsr Init
+        lda #0
+        sta GameState
+        lda #3
+        sta Bank
+Frame:
+        ldx Bank
+        lda $FFF6,x
+        lda #2
+        sta VBLANK
+        sta VSYNC
+        sta WSYNC
+        sta WSYNC
+        sta WSYNC
+        lda #0
+        sta VSYNC
+        lda #43
+        sta TIM64T
+        jsr Render
+        lda #$1E
+        sta COLUP0
+        lda #$C8
+        sta COLUP1
+        lda BoardBG
+        sta COLUBK
+        lda GameState
+        cmp #1
+        bne NoFlash
+        lda DeliveryFlash
+        beq BGReady
+        lda #$C0
+        sta COLUBK
+BGReady:
+        lda Flash
+        beq NoFlash
+        lda #$40
+        sta COLUBK
+NoFlash:
+        lda #0
+        sta GRP0
+        sta GRP1
+        sta ENAM0
+        sta ENAM1
+        sta M0G
+        sta M1G
+        sta G0
+        sta G1
+        sta PF0
+        sta PF1
+        sta PF2
+        lda #$0E
+        sta COLUPF
+WaitBlank:
+        lda INTIM
+        bne WaitBlank
+        sta WSYNC
+        lda #0
+        sta VBLANK
+        ldy #0
+        ldx #0
+        jmp DRow
+SRow:
+        sta WSYNC
+        lda G0
+        sta GRP0
+        lda G1
+        sta GRP1
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        lda (M0Ptr),y
+        sta M0G
+        lda (M1Ptr),y
+        sta M1G
+        sta WSYNC
+        lda M0G
+        sta ENAM0
+        lda M1G
+        sta ENAM1
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        lda (G0Ptr),y
+        sta G0
+        dey
+        sta WSYNC
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        lda (G1Ptr),y
+        sta G1
+        dey
+        sta WSYNC
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        lda (ColorPtr),y
+        sta COLUPF
+        cpy #43
+        beq EndS
+        jmp SRow
+EndS:
+        ldx #0
+        jmp BottomRow
+DRow:
+        sta WSYNC
+        lda G0
+        sta GRP0
+        lda G1
+        sta GRP1
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        lda (M0Ptr),y
+        sta M0G
+        lda (M1Ptr),y
+        sta M1G
+        sta WSYNC
+        lda M0G
+        sta ENAM0
+        lda M1G
+        sta ENAM1
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        lda (G0Ptr),y
+        sta G0
+        dey
+        sta WSYNC
+        lda #$0E
+        sta COLUPF
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        lda (G1Ptr),y
+        sta G1
+        dey
+        sta WSYNC
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        inx
+        cpy #5
+        beq EndD
+        jmp DRow
+EndD:
+        lda (ColorPtr),y
+        sta COLUPF
+        jmp SRow
+BottomRow:
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        inx
+        cpy #48
+        beq BottomEnd
+        jmp BottomRow
+BottomEnd:
+        jmp VisibleEnd
+VisibleEnd:
+        sta WSYNC
+        lda #2
+        sta VBLANK
+        lda #35
+        sta TIM64T
+        jsr Update
+        jsr MakeHud
+        jsr AudioTick
+WaitOver:
+        lda INTIM
+        bne WaitOver
+        sta WSYNC
+        sta WSYNC
+        jmp Frame
+Init:
+        lda #1
+        sta GameState
+        sta Level
+        lda #0
+        sta Bank
+        sta ScoreHi
+        sta Delivered
+        sta Sfx
+        sta SfxTimer
+        lda #112
+        sta GateLimit
+        lda #96
+        sta GateWarn
+        lda #3
+        sta Lives
+        lda #0
+        sta Cargo
+        sta Score
+        sta Armed
+        sta FirePrev
+        sta Clock
+        sta Flash
+        sta CrashKind
+        sta DeliveryFlash
+        jmp InitPath
+InitPath:
+        lda #$23
+        sta Hist
+        lda #$22
+        sta Hist+1
+        lda #$32
+        sta Hist+2
+        lda #$42
+        sta Hist+3
+        lda #$52
+        sta Hist+4
+        lda #$62
+        sta Hist+5
+        lda #$72
+        sta Hist+6
+        lda #$24
+        sta Dest
+        lda #0
+        sta Phase
+        sta Armed
+        rts
+Update:
+        lda SWCHB
+        and #1
+        bne CheckScreen
+        jsr Init
+        lda #0
+        sta GameState
+        lda #3
+        sta Bank
+        lda #1
+        sta FirePrev
+        rts
+CheckScreen:
+        lda GameState
+        cmp #1
+        beq ActiveUpdate
+        lda INPT4
+        bmi IdleRelease
+        lda FirePrev
+        bne IdleDone
+        jsr Init
+        lda #1
+        sta FirePrev
+IdleDone:
+        rts
+IdleRelease:
+        lda #0
+        sta FirePrev
+        rts
+ActiveUpdate:
+        inc Clock
+        lda DeliveryFlash
+        beq NoDeliveryDec
+        dec DeliveryFlash
+NoDeliveryDec:
+        lda Flash
+        beq NoDec
+        dec Flash
+NoDec:
+        lda SWCHA
+        and #$10
+        bne NoUp
+        lda #0
+        sta Armed
+NoUp:
+        lda SWCHA
+        and #$20
+        bne NoDown
+        lda #1
+        sta Armed
+NoDown:
+        lda INPT4
+        bmi FireOff
+        lda FirePrev
+        bne AdvancePhase
+        lda #1
+        sta FirePrev
+        lda Armed
+        eor #1
+        sta Armed
+        lda #3
+        sta Sfx
+        lda #5
+        sta SfxTimer
+        jmp AdvancePhase
+FireOff:
+        lda #0
+        sta FirePrev
+AdvancePhase:
+        inc Phase
+        lda Phase
+        cmp #8
+        bcs AdvanceNode
+        jmp CheckCollision
+AdvanceNode:
+        lda #0
+        sta Phase
+        ldx #5
+Shift:
+        lda Hist,x
+        sta Hist+1,x
+        dex
+        bpl Shift
+        lda Dest
+        sta Hist
+        tax
+        lda Next,x
+        sta Dest
+        lda Alt,x
+        cmp #$FF
+        beq NodeEvents
+        ldy Armed
+        beq NodeEvents
+        sta Dest
+        lda #0
+        sta Armed
+        lda #3
+        sta Sfx
+        lda #5
+        sta SfxTimer
+NodeEvents:
+        lda Hist
+        cmp #$56
+        beq Pickup
+        cmp #$89
+        beq Pickup
+        cmp #$8B
+        beq Pickup
+        cmp #$5D
+        beq Deliver
+        cmp #$8E
+        bne CheckCollision
+Deliver:
+        lda Cargo
+        bne HasDelivery
+        jmp CheckCollision
+HasDelivery:
+        lda #12
+        sta DeliveryFlash
+        lda #2
+        sta Sfx
+        lda #20
+        sta SfxTimer
+        ldx Cargo
+        sed
+        clc
+        lda Score
+        adc Points,x
+        sta Score
+        lda ScoreHi
+        adc #0
+        bcc ScoreOK
+        lda #$99
+        sta Score
+ScoreOK:
+        sta ScoreHi
+        cld
+        cmp HighHi
+        bcc HighDone
+        bne NewHigh
+        lda Score
+        cmp HighLo
+        bcc HighDone
+NewHigh:
+        lda Score
+        sta HighLo
+        lda ScoreHi
+        sta HighHi
+HighDone:
+        lda #0
+        sta Cargo
+        inc Delivered
+        lda Delivered
+        cmp #3
+        bcc CheckCollision
+        lda #0
+        sta Delivered
+        lda Level
+        cmp #9
+        bcs LevelCap
+        inc Level
+LevelCap:
+        ldx Level
+        lda GateLimits,x
+        sta GateLimit
+        sec
+        sbc #16
+        sta GateWarn
+        lda Bank
+        eor #1
+        sta Bank
+        jsr InitPath
+        rts
+Pickup:
+        lda Cargo
+        cmp #3
+        bcs CheckCollision
+        inc Cargo
+        lda #1
+        sta Sfx
+        lda #10
+        sta SfxTimer
+CheckCollision:
+        lda Flash
+        bne UpdateDone
+        lda Cargo
+        asl
+        sta Tmp
+        ldx #0
+CheckEach:
+        lda Hist,x
+        cmp #$2C
+        beq Crash
+        cmp #$8A
+        bne NextCheck
+        lda Clock
+        and #$7F
+        cmp GateLimit
+        bcs Crash
+NextCheck:
+        inx
+        inx
+        cpx Tmp
+        bcc CheckEach
+        beq CheckEach
+UpdateDone:
+        rts
+Crash:
+        txa
+        lsr
+        clc
+        adc #1
+        sta CrashKind
+        lda #0
+        sta Cargo
+        lda #24
+        sta Flash
+        lda #4
+        sta Sfx
+        lda #28
+        sta SfxTimer
+        dec Lives
+        bne UpdateDone
+        lda #2
+        sta GameState
+        sta Bank
+        lda #1
+        sta FirePrev
+        rts
+
+; X = 0,2,4,6; interpolate along the actual committed segment.
+Coord:
+        lda Hist,x
+        sta Tmp
+        cpx #0
+        bne CarDest
+        lda Dest
+        jmp HaveDest
+CarDest:
+        lda Hist-1,x
+HaveDest:
+        sec
+        sbc Tmp
+        sta Tmp2
+        lda Tmp
+        and #$0F
+        asl
+        asl
+        asl
+        clc
+        adc #4
+        sta ObjX
+        lda Tmp
+        lsr
+        lsr
+        and #$3C
+        sec
+        sbc #1
+        sta ObjY
+        lda Tmp2
+        cmp #1
+        bne NotEast
+        lda ObjX
+        clc
+        adc Phase
+        sta ObjX
+        rts
+NotEast:
+        cmp #$FF
+        bne NotWest
+        lda ObjX
+        sec
+        sbc Phase
+        sta ObjX
+        rts
+NotWest:
+        cmp #$10
+        bne North
+        lda Phase
+        lsr
+        clc
+        adc ObjY
+        sta ObjY
+        rts
+North:
+        lda Phase
+        lsr
+        sta Tmp2
+        lda ObjY
+        sec
+        sbc Tmp2
+        sta ObjY
+        rts
+
+Render:
+        lda #0
+        sta Mode
+        sta Slots
+        sta G1Ptr
+        lda #<ShapeM
+        sta M0Ptr
+        sta M1Ptr
+        lda #0
+        sta M0X
+        sta M1X
+        lda #>ShapeM
+        sta M0Ptr+1
+        sta M1Ptr+1
+        lda #$30
+        sta NUSIZ0
+        sta NUSIZ1
+        ldx Armed
+        lda Clock
+        and #$7F
+        cmp GateWarn
+        bcc GateOpen
+        inx
+        inx
+        cmp GateLimit
+        bcc GateOpen
+        inx
+        inx
+GateOpen:
+        lda ColorOffsets,x
+        sta ColorPtr
+        lda ColorHigh,x
+        sta ColorPtr+1
+        lda #>Shape0
+        sta G0Ptr+1
+        lda #>Shape1
+        sta G1Ptr+1
+        lda #0
+        sta REFP0
+        sta HeadDir
+        lda GameState
+        cmp #1
+        beq RenderActive
+        lda #0
+        sta G0Ptr
+        sta HeadX
+        sta CarX
+        jmp Position
+RenderActive:
+        lda Dest
+        sec
+        sbc Hist
+        cmp #$FF
+        bne HeadEast
+        lda #8
+        sta REFP0
+        sta HeadDir
+HeadEast:
+        ldx #0
+        jsr Coord
+        lda ObjX
+        sta HeadX
+        lda #48
+        sec
+        sbc ObjY
+        sta G0Ptr
+        lda Cargo
+        bne HasCars
+        jmp Position
+HasCars:
+        ; Every occupied segment must share exactly the same horizontal direction.
+        lda Dest
+        sec
+        sbc Hist
+        cmp #1
+        beq DirOK
+        cmp #$FF
+        bne Fallback
+DirOK:
+        sta Tmp2
+        lda Cargo
+        asl
+        tax
+StraightCheck:
+        lda Hist-1,x
+        sec
+        sbc Hist,x
+        cmp Tmp2
+        bne Fallback
+        dex
+        bne StraightCheck
+        lda Cargo
+        sta Mode
+        tax
+        lda CopyModes,x
+        ora #$30
+        sta NUSIZ1
+        lda Tmp2
+        cmp #1
+        bne CopyWest
+        lda Cargo
+        asl
+        tax
+        jmp CopyCoord
+CopyWest:
+        ldx #2
+CopyCoord:
+        jsr Coord
+        lda ObjX
+        sta CarX
+        lda #48
+        sec
+        sbc ObjY
+        sta G1Ptr
+        jmp Position
+Fallback:
+        lda #$80
+        sta Mode
+        ldx #2
+        jsr Coord
+        lda ObjX
+        sta CarX
+        lda #48
+        sec
+        sbc ObjY
+        sta G1Ptr
+        lda Cargo
+        cmp #2
+        bcc Position
+        ldx #4
+        jsr Coord
+        lda ObjX
+        sta M0X
+        lda #<ShapeM+48
+        sec
+        sbc ObjY
+        sta M0Ptr
+        lda Cargo
+        cmp #3
+        bcc Position
+        ldx #6
+        jsr Coord
+        lda ObjX
+        sta M1X
+        lda #<ShapeM+48
+        sec
+        sbc ObjY
+        sta M1Ptr
+Position:
+        lda HeadX
+        ldx #0
+        jsr PositionX
+        lda CarX
+        ldx #1
+        jsr PositionX
+        lda M0X
+        ldx #2
+        jsr PositionX
+        lda M1X
+        ldx #3
+        jsr PositionX
+        sta WSYNC
+        sta HMOVE
+        rts
+MakeHud:
+        ldx Lives
+        lda HudLives,x
+        ldx #4
+HudLifeLoop:
+        sta Hud,x
+        dex
+        bpl HudLifeLoop
+        ldx Cargo
+        lda HudCargo,x
+        ldx #4
+HudCargoLoop:
+        sta Hud+15,x
+        dex
+        bpl HudCargoLoop
+        lda #0
+        sta HudReverse
+        lda #<Hud+5
+        sta HudPtr
+        lda ScoreHi
+        jsr HudPair
+        lda #<Hud+20
+        sta HudPtr
+        lda HighHi
+        jsr HudPair
+        lda #1
+        sta HudReverse
+        lda #<Hud+10
+        sta HudPtr
+        lda Score
+        jsr HudPair
+        lda #<Hud+25
+        sta HudPtr
+        lda HighLo
+        jsr HudPair
+        lda GameState
+        cmp #1
+        beq LevelVisible
+        lda #0
+        ldx #4
+NoLevel:
+        sta LevelGlyph,x
+        dex
+        bpl NoLevel
+        rts
+LevelVisible:
+        ldx Level
+        ldy DigOffset,x
+        ldx #0
+LevelLoop:
+        lda FontHigh,y
+        sta LevelGlyph,x
+        iny
+        inx
+        cpx #5
+        bne LevelLoop
+        rts
+HudPair:
+        sta HudTmp
+        lda #0
+        sta HudPtr+1
+        lda HudTmp
+        and #$0F
+        tax
+        lda DigOffset,x
+        sta HudB
+        lda HudTmp
+        lsr
+        lsr
+        lsr
+        lsr
+        tax
+        lda DigOffset,x
+        sta HudA
+        ldy #0
+HudPairLoop:
+        ldx HudA
+        lda HudReverse
+        bne ReversePair
+        lda FontHigh,x
+        ldx HudB
+        ora FontLow,x
+        jmp StorePair
+ReversePair:
+        lda FontRevLow,x
+        ldx HudB
+        ora FontRevHigh,x
+StorePair:
+        sta (HudPtr),y
+        inc HudA
+        inc HudB
+        iny
+        cpy #5
+        bne HudPairLoop
+        rts
+AudioTick:
+        lda GameState
+        cmp #1
+        bne MuteMotor
+        lda #8
+        sta AUDC0
+        lda #17
+        sta AUDF0
+        lda Phase
+        and #3
+        beq MotorBeat
+        lda #1
+        bne MotorVol
+MotorBeat:
+        lda #3
+        bne MotorVol
+MuteMotor:
+        lda #0
+MotorVol:
+        sta AUDV0
+        lda SfxTimer
+        beq MuteEffect
+        dec SfxTimer
+        ldx Sfx
+        lda SfxType,x
+        sta AUDC1
+        lda SfxPitch,x
+        clc
+        adc SfxTimer
+        and #31
+        sta AUDF1
+        lda SfxTimer
+        lsr
+        lsr
+        clc
+        adc #2
+        sta AUDV1
+        rts
+MuteEffect:
+        lda #0
+        sta AUDV1
+        rts
+PositionX:
+        cpx #2
+        bcc PlayerBias
+        clc
+        adc #1
+PlayerBias:
+        cmp #3
+        bcs PosClampOK
+        lda #3
+PosClampOK:
+        sec
+        sbc #3
+        sta WSYNC
+        sec
+PosLoop:
+        sbc #15
+        bcs PosLoop
+        eor #$07
+        asl
+        asl
+        asl
+        asl
+        sta HMP0,x
+        sta RESP0,x
+        rts
+        align 256
+        include "production/tables.inc"
+        org $FFF5
+        .byte BANK
+        org $FFFC
+        .word Reset
+        .word Reset
