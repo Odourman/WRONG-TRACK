@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Remove tracked legacy build output
+        run: rm -rf build
       - name: Build DASM
         run: |
           git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
