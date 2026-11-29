@@ -420,6 +420,7 @@ Next:
         .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
         .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+        align 256
 Alt:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
@@ -433,6 +434,7 @@ Alt:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+        align 256
 Rail0:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 Rail1:
@@ -469,6 +471,7 @@ MarkB4:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 MarkB5:
         .byte $00,$00,$03,$03,$03,$03,$03,$03,$03,$03,$03,$00
+        align 256
 Vertical0:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 Vertical1:
