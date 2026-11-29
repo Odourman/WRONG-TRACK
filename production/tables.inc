@@ -31,34 +31,8 @@ Alt:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 RailColorWarningArmed:
-        .byte $06,$06,$06,$06,$06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$34,$ff,$ff,$ff,$ff,$ff,$3a,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$68,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
-        .byte $06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$34,$ff,$ff,$ff,$ff,$ff,$3a,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$68,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+        .byte $06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+        .byte $06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
         .byte $08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
         align 256
 Rail0:
@@ -206,34 +180,8 @@ Alt:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 RailColorWarningArmed:
-        .byte $06,$06,$06,$06,$06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
-        .byte $06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+        .byte $06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+        .byte $06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
         .byte $08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
         align 256
 Rail0:
@@ -512,138 +460,8 @@ Next:
         .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 RailColorWarning:
-        .byte $06,$06,$06,$06,$06,$06,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a
-        .byte Next:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
-        .byte $ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
-        .byte $ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
-        .byte $ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
-        .byte $ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
-        .byte $ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
-        .byte $ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
-        .byte $ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
-        .byte $ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+        .byte $06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+        .byte $1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
         .byte $06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
         align 256
 Alt:
@@ -660,138 +478,8 @@ Alt:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 RailColorWarningArmed:
-        .byte $06,$06,$06,$06,$06,$06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a
-        .byte Alt:
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+        .byte $06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+        .byte $1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
         .byte $06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
         align 256
 Rail0:
