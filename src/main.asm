@@ -225,7 +225,7 @@ WaitVBlank:
         ldy #0
 DrawLine:
         sta WSYNC
-        cpy #5
+        cpy #10
         bcs DrawTrackRow
         jsr DrawHudRow
         jmp DrawLineTail
@@ -381,11 +381,12 @@ HudBuildRow:
         rts
 
 DrawHudRow:
-        lda HUDPF0,y
+        ldx HudY,y
+        lda HUDPF0,x
         sta PF0
-        lda HUDPF1,y
+        lda HUDPF1,x
         sta PF1
-        lda HUDPF2,y
+        lda HUDPF2,x
         sta PF2
         lda MODE
         bne HudScoreColor
@@ -791,7 +792,7 @@ NoXor:
 FontBaseLo:
         .byte 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70
 HudY:
-        .byte 0,1,2,3,4
+        .byte 0,0,1,1,2,2,3,3,4,4
 FontRows:
         .byte $07,$05,$05,$05,$07,$02,$06,$02,$02,$07,$07,$01,$07,$04,$07,$07,$01,$07,$01,$07,$05,$05,$07,$01,$01
         .byte $07,$04,$07,$01,$07,$07,$04,$07,$05,$07,$07,$01,$01,$01,$01,$07,$05,$07,$05,$07,$07,$05,$07,$01,$07
