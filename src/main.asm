@@ -490,24 +490,28 @@ KeepTrainPosition:
 WagonMotion:
         lda WAGSHIFT
         beq FollowTrain
+        ; The locomotive runs left-to-right. Nudge the new wagon left once so
+        ; it visibly trails the engine instead of overlapping it.
         lda #$80
         sta HMP1
         dec WAGSHIFT
         jmp SetTrainMotion
 FollowTrain:
-        lda #$10
+        lda #$F0
         ldx ROUND
         cpx #2
         bcc WagonSpeedReady
-        lda #$20
+        lda #$E0
 WagonSpeedReady:
         sta HMP1
 SetTrainMotion:
-        lda #$10
+        ; Positive horizontal motion carries the engine across the full board
+        ; from the left entry to the station on the right.
+        lda #$F0
         ldx ROUND
         cpx #2
         bcc TrainSpeedReady
-        lda #$20
+        lda #$E0
 TrainSpeedReady:
         sta HMP0
         lda #0
