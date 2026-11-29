@@ -1,35 +1,34 @@
-# Verification report
+# WRONG TRACK! NTSC reconstruction: verification report
 
-## Candidate
+## Candidate identity
 
-- Platform: Atari 2600 NTSC.
+- Platform: Atari 2600, NTSC.
 - Mapper: F6, four distinct 4 KiB banks.
-- Build output: exactly 16,384 bytes.
-- ROM SHA-256 (current candidate): `fe0c295e6c7283e8f0089d3c501ba63ba459602eb5d2c1120cd711167d1cc757`.
-- PAL development is paused.
+- ROM size: exactly 16,384 bytes.
+- SHA-256: `0b9284e8b4ee878dc305885dbb6e6f84393fed95e68ef0b2c9263c628ae293e0`.
+- Source candidate before this report: `6654074888a178d19b4fb01bbe92804ff9e1a782`.
+- PAL development remains paused.
 
-## Completed checks
+## Build and deterministic route checks
 
-- DASM assembled all four banks and checked their 4,096-byte lengths, reset vectors, distinct payloads, and final 16,384-byte ROM.
-- The local Gopher2600 0.57.2 HEADLESS smoke recognizes the cartridge as F6 and accepts Fire to enter game mode. The resulting RAM trace is saved under `build/evidence/`.
-- A Stella workflow records a five-minute NTSC session with audio, ordinary keyboard joystick/Fire inputs, and several extracted emulator frames. It validates the output file has video and audio streams and a duration of at least 300 seconds.
+The four-bank DASM build completed and verified bank sizes, reset vectors, distinct bank contents, final ROM size and hash. `tools/build.py` also creates a ZIP with a SHA-256 manifest and checks the archive CRC and embedded ROM.
 
-## Design scope in this candidate
+Gopher2600 frame-stepped route traces passed: start, route choice, freight pickup and attached-wagon state, delivery, packed-BCD scoring, streak bonus, hazard collision, life loss and route reset. Score advanced from 0 to 5 and then to 15 (packed BCD `$0015`); a collision reduced lives from 3 to 2. Logs and summary are in `build/evidence/`.
 
-The game has four tracks, a continuously moving locomotive, a Fire-armed lane switch, freight pickup and wagon attachment, depot delivery, hazard collision, lives, decimal score, a session high score shown after Game Over, and an 8-bit route generator. Every four deliveries award a bonus life and switch the F6 bank palette.
+## Emulator recording and visual review
 
-## Limits of verification
+GitHub Actions Stella capture: run `46275854710`, artifact `15316111402`. The recording is 305 seconds, 800x600 H.264 video with AAC audio. It contains a title segment and multiple runs; six extracted screenshots and the input log are included in the evidence directory. The captured ROM's hash matches the candidate hash exactly. FFmpeg confirmed audio and video streams; audio is present throughout the recording.
 
-The Gopher debugger smoke is intentionally narrow. It verifies F6 detection and the Fire-to-game start path; HEADLESS stepped-screen captures were black or partial, so they are not presented as final visual evidence. The Stella long-play capture is the actual frame/audio evidence, but its inputs are automated rather than human. No physical Atari 2600 or human playtester was available here. These limits are reported instead of treating ROM size, mapper detection, or raster measurements as proof of finished gameplay quality.
+I reviewed the title, 30-second, 90-second and 300-second emulator images plus a 30-second-interval contact sheet. They show changing palettes, multiple horizontal routes, locomotive/hazard/cargo markers and score progression. The visual result remains highly abstract and sparse by commercial arcade standards. Switch state is communicated by the selected route indicator and armed color; a detailed physical turnout animation is not implemented. This capture used a scripted controller, so it is not human playtesting.
 
-## Resource use
+## Resource notes
 
-- ROM: 16,384 bytes total; four unique banks of 4,096 bytes.
-- RIOT RAM: state and HUD row buffers occupy `$80-$BC`, 61 bytes total, with 67 bytes of RIOT RAM remaining before stack reservation.
-- Stack: 6502 page 1; shallow, non-recursive subroutine depth.
-- Video: 192 visible kernel lines, NTSC frame budget of 262 scanlines. The Stella frames should be inspected for any transition-specific line-count drift.
-- CPU: HUD pixels are precomputed during VBlank; the visible kernel performs fixed-time table reads and TIA writes.
+- ROM: 16,384 bytes (four distinct 4,096-byte banks).
+- RIOT RAM: 52 bytes used; 76 bytes free.
+- Stack: static call-depth estimate of two nested JSR levels, or four bytes; no recursion or IRQ use.
+- Raster: 192 visible scanlines, 37 nominal NTSC VBLANK lines and 26 overscan lines. The kernel shortens its VBLANK wait to account for game logic. Static instruction counting estimates a worst regular track-row path near 74 of 76 CPU cycles, including indexed-read page-cross penalties.
+- CPU-cycle budget is a source-level estimate, not a full cycle-by-cycle trace or physical-hardware timing proof.
 
-## Latest bounded run
+## Scope and limits
 
-Gopher2600 HEADLESS reports `WRONG_TRACK_NTSC (F6)`, enters game mode (`MODE=1`) after Fire, and returns the 16-byte state prefix captured in `build/evidence/gopher_summary.json`. This is a start-path check only; it does not independently prove delivery, collision fairness, or round balance.
+Verified gameplay includes lane selection, switch arming, train movement, cargo pickup/delivery, streak scoring, hazards, collision/life loss, changing palette sets, sound effects, title, score display, high score within a power session and Game Over state. The long recording demonstrates multiple scripted rounds, not sustained human enjoyment or balance. There was no physical Atari 2600 test and no human play session. Route layouts repeat with procedural target/hazard choices; high score is session-only. The available video is evidence of the implemented candidate, not proof that all requested design goals have been met.

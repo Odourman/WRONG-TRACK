@@ -76,6 +76,7 @@ HISCORELO = $B9
 HISCOREHI = $BA
 HAZSTART = $BB
 HAZEND   = $BC
+STREAK   = $BD
 DELIVER = $8C
 ROUND   = $8D
 RNG     = $8E
@@ -96,7 +97,6 @@ HUD1    = $9C
 HUD2    = $9D
 HUD3    = $9E
 HUD4    = $A9
-STREAK  = $BD
 HUDPF0  = $AA
 HUDPF1  = $AF
 HUDPF2  = $B4
@@ -120,7 +120,7 @@ ClearRAM:
         bpl ClearRAM
         lda #$F4
         sta COLUP0
-        lda #$C6
+        lda #$0E
         sta COLUP1
         lda #$0E
         sta COLUPF
@@ -128,9 +128,9 @@ ClearRAM:
         sta COLUBK
         lda #$20
         sta CTRLPF
-        lda #$00
+        lda #$05
         sta NUSIZ0
-        lda #$00
+        lda #$05
         sta NUSIZ1
         lda #$03
         sta AUDC0
@@ -148,6 +148,7 @@ ClearRAM:
         sta XPOS
         sta CARS
         sta WAGSHIFT
+        sta STREAK
         lda #1
         sta TARGET
         lda #3
@@ -224,7 +225,7 @@ WaitVBlank:
         ldy #0
 DrawLine:
         sta WSYNC
-        cpy #5
+        cpy #10
         bcs DrawTrackRow
         jsr DrawHudRow
         jmp DrawLineTail
@@ -320,7 +321,16 @@ HudLiveScore:
         lda SCORELO
         and #$0F
         sta HUD3
+        lda TICK
+        and #$20
+        beq HudSelectedLane
         lda STREAK
+        jmp HudIndicator
+HudSelectedLane:
+        lda SWLANE
+        clc
+        adc #1
+HudIndicator:
         sta HUD4
 HudBuild:
         ldy #0
@@ -328,7 +338,7 @@ HudBuildRow:
         ldx HUD0
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -339,7 +349,7 @@ HudBuildRow:
         ldx HUD1
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -350,7 +360,7 @@ HudBuildRow:
         ldx HUD2
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         ora TEMP
@@ -358,7 +368,7 @@ HudBuildRow:
         ldx HUD3
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -369,7 +379,7 @@ HudBuildRow:
         ldx HUD4
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         ora TEMP
@@ -380,17 +390,26 @@ HudBuildRow:
         rts
 
 DrawHudRow:
-        lda HUDPF0,y
+        ldx HudDisplayY,y
+        lda HUDPF0,x
         sta PF0
-        lda HUDPF1,y
+        lda HUDPF1,x
         sta PF1
-        lda HUDPF2,y
+        lda HUDPF2,x
         sta PF2
         lda MODE
         bne HudScoreColor
-        lda #$F4
+        lda #$0E
         bne HudColor
 HudScoreColor:
+        lda MODE
+        cmp #1
+        bne HudNeutralColor
+        lda SWITCH
+        beq HudNeutralColor
+        lda #$C6
+        bne HudColor
+HudNeutralColor:
         lda #$0E
 HudColor:
         sta COLUPF
@@ -509,6 +528,7 @@ TrainSpeedReady:
 ; One route decision every fixed interval.  Up/down selects the switch branch;
 ; FIRE arms the next junction.  A successful cargo pickup advances the round.
 UpdateGame:
+        inc TICK
         lda #11
         sta EXTRALINES
         lda #0
@@ -789,8 +809,10 @@ NoXor:
 ; Static four-line railway board, repeated over the visible area.
 FontBaseLo:
         .byte 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70
-HudY:
+HudRows:
         .byte 0,1,2,3,4
+HudDisplayY:
+        .byte 0,0,1,1,2,2,3,3,4,4
 FontRows:
         .byte $07,$05,$05,$05,$07,$02,$06,$02,$02,$07,$07,$01,$07,$04,$07,$07,$01,$07,$01,$07,$05,$05,$07,$01,$01
         .byte $07,$04,$07,$01,$07,$07,$04,$07,$05,$07,$07,$01,$01,$01,$01,$07,$05,$07,$05,$07,$07,$05,$07,$01,$07
