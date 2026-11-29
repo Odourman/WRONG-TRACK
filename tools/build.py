@@ -57,6 +57,7 @@ def build_region(dasm: str, region: str, ntsc: int) -> dict:
 
 def write_package(results: list[dict]) -> Path:
     OUT.mkdir(exist_ok=True)
+    package = OUT / "WRONG_TRACK_PARTIAL_CANDIDATE_2026-11-29.zip"
     docs = ROOT / "docs"
     included = [
         ROOT / "README.md", ROOT / "Makefile", ROOT / "src/main.asm",
@@ -74,13 +75,12 @@ def write_package(results: list[dict]) -> Path:
             rel = path.relative_to(OUT) if path.is_relative_to(OUT) else Path("source") / path.relative_to(ROOT)
             lines.append(f"{sha(path.read_bytes())}\t{path.stat().st_size}\t{rel.as_posix()}")
     (OUT / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    files = [p for p in OUT.rglob("*") if p.is_file() and p.name != "package.zip" and p.name != "MANIFEST.tsv"]
+    files = [p for p in OUT.rglob("*") if p.is_file() and p != package and p.name not in {"package.zip", "MANIFEST.tsv"}]
     manifest = []
     for p in sorted(files):
         rel = p.relative_to(OUT).as_posix()
         manifest.append(f"{rel}\t{p.stat().st_size}\t{sha(p.read_bytes())}")
     (OUT / "MANIFEST.tsv").write_text("path\tbytes\tsha256\n" + "\n".join(manifest) + "\n", encoding="utf-8")
-    package = OUT / "WRONG_TRACK_PARTIAL_CANDIDATE_2026-11-29.zip"
     with zipfile.ZipFile(package, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         zf.write(OUT / "MANIFEST.tsv", "MANIFEST.tsv")
         zf.write(OUT / "SHA256SUMS.txt", "SHA256SUMS.txt")
