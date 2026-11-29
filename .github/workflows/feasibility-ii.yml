@@ -1,0 +1,74 @@
+name: WRONG TRACK feasibility II native hybrid
+on:
+  push:
+    branches: [lab/feasibility-ii-hybrid-20261129]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm
+          mkdir -p lab2/evidence
+          dasm lab2/hybrid.asm -f3 -olab2/evidence/bank.bin -llab2/evidence/hybrid.lst -slab2/evidence/hybrid.sym
+          dasm lab2/hybrid.asm -f3 -olab2/evidence/bank-repeat.bin
+          cmp lab2/evidence/bank.bin lab2/evidence/bank-repeat.bin
+          python3 lab2/pack.py lab2/evidence/WRONG_TRACK_LABII_NTSC.bin lab2/evidence/bank.bin | tee lab2/evidence/SHA256.txt
+          dasm lab2/hybrid.asm -DPFONLY=1 -f3 -olab2/evidence/pf-bank.bin -llab2/evidence/pf.lst -slab2/evidence/pf.sym
+          python3 lab2/pack.py lab2/evidence/WRONG_TRACK_LABII_PFONLY_NTSC.bin lab2/evidence/pf-bank.bin | tee -a lab2/evidence/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labii-native
+          path: lab2/
+  capture:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: labii-native
+          path: lab2
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stella xvfb xdotool ffmpeg
+      - name: Real Stella capture
+        run: |
+          set -euxo pipefail
+          P=lab2/evidence
+          Xvfb :99 -screen 0 800x600x24 -ac >$P/xvfb.log 2>&1 &
+          export DISPLAY=:99 SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy
+          sleep 2
+          STELLA=$(command -v stella || find /usr -type f -name stella -executable -print -quit)
+          "$STELLA" -fullscreen 1 -type F6 "$PWD/$P/WRONG_TRACK_LABII_NTSC.bin" >$P/stella.log 2>&1 &
+          EMU=$!
+          WIN=""
+          for i in $(seq 1 20); do
+            kill -0 "$EMU"
+            WIN=$(xdotool search --onlyvisible --pid "$EMU" 2>/dev/null | tail -1 || true)
+            if [ -n "$WIN" ]; then break; fi
+            sleep 1
+          done
+          test -n "$WIN"
+          xdotool windowfocus "$WIN"
+          ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 125 $P/gameplay.mp4 >$P/ffmpeg.log 2>&1 &
+          REC=$!
+          python3 lab2/capture.py >$P/inputs.log
+          wait "$REC"
+          kill "$EMU" || true
+          ffprobe -v error -show_format -show_streams -of json $P/gameplay.mp4 >$P/ffprobe.json
+          for sec in 1 2 4 6 9 15 25 40 60 90 110 124; do
+            ffmpeg -hide_banner -loglevel error -ss "$sec" -i $P/gameplay.mp4 -frames:v 1 "$P/frame_${sec}.png"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labii-stella
+          path: lab2/evidence/
