@@ -53,6 +53,7 @@ HudB=$BB
 HudReverse=$BC
 HeadDir=$BD
 LevelGlyph=$BE
+HeadWide=$C3
 M0Ptr=$86
 M1Ptr=$88
 M0G=$8A
@@ -839,6 +840,7 @@ GateOpen:
         lda #0
         sta REFP0
         sta HeadDir
+        sta HeadWide
         lda GameState
         cmp #1
         beq RenderActive
@@ -851,17 +853,30 @@ RenderActive:
         lda Dest
         sec
         sbc Hist
+        cmp #1
+        beq WideHead
         cmp #$FF
-        bne HeadEast
+        bne HeadCoord
         lda #8
         sta REFP0
         sta HeadDir
-HeadEast:
+WideHead:
+        lda #1
+        sta HeadWide
+        lda #$35
+        sta NUSIZ0
+HeadCoord:
         ldx #0
         jsr Coord
         lda ObjX
         sta HeadX
+        lda HeadWide
+        beq VerticalHead
         lda #48
+        bne HeadPointer
+VerticalHead:
+        lda #<Shape0V+48
+HeadPointer:
         sec
         sbc ObjY
         sta G0Ptr
@@ -948,7 +963,15 @@ Fallback:
         sbc ObjY
         sta M1Ptr
 Position:
+        lda HeadWide
+        beq NormalHeadX
         lda HeadX
+        sec
+        sbc #4
+        jmp HeadPosition
+NormalHeadX:
+        lda HeadX
+HeadPosition:
         ldx #0
         jsr PositionX
         lda CarX

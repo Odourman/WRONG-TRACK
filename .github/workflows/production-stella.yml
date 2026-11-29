@@ -1,7 +1,7 @@
 name: WRONG TRACK production Stella
 on:
   push:
-    branches: [production/h4-arcade-20261130]
+    branches: [production/p5-locomotive-20261130]
 permissions:
   contents: read
 jobs:

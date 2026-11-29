@@ -22,7 +22,7 @@ import (
  "github.com/jetsetilly/gopher2600/hardware/peripherals/controllers"
 )
 type Graph struct { Next []int; Alt []int; A,B,C int }
-type State struct { H [7]int; Dest, Phase, Cargo, Score, Lives, Clock, Flash, Crash, Mode, Slots, X, CarX, G0Ptr, G1Ptr, M0X, M1X, M0Ptr, M1Ptr, Screen, Bank, Level, Delivered, High, Gate, HeadDir int }
+type State struct { H [7]int; Dest, Phase, Cargo, Score, Lives, Clock, Flash, Crash, Mode, Slots, X, CarX, G0Ptr, G1Ptr, M0X, M1X, M0Ptr, M1Ptr, Screen, Bank, Level, Delivered, High, Gate, HeadDir, HeadWide int }
 type Probe struct {
  V *hardware.VCS
  G []Graph
@@ -56,7 +56,7 @@ func bcd(x int)int{return 10*(x>>4)+(x&15)}
 func (p *Probe) state() State {
  var s State
  for i:=range s.H {s.H[i]=p.read(0xd4+i)}
- s.Dest=p.read(0xdb);s.Phase=p.read(0xdc);s.Cargo=p.read(0xdd);s.Score=100*bcd(p.read(0xb2))+bcd(p.read(0xde));s.High=100*bcd(p.read(0xb4))+bcd(p.read(0xb3));s.Screen=p.read(0xae);s.Bank=p.read(0xaf);s.Level=p.read(0xb0);s.Delivered=p.read(0xb1);s.Gate=p.read(0xb5);s.HeadDir=p.read(0xbd);s.Lives=p.read(0xdf);s.Clock=p.read(0xe3);s.Flash=p.read(0xe2);s.Crash=p.read(0xe4);s.Mode=p.read(0xe5);s.Slots=p.read(0xef);s.X=p.read(0xf6);s.CarX=p.read(0xf7);s.G0Ptr=p.read(0xe6);s.G1Ptr=p.read(0xe8);s.M0X=p.read(0x8c);s.M1X=p.read(0x8d);s.M0Ptr=p.read(0x86);s.M1Ptr=p.read(0x88)
+ s.Dest=p.read(0xdb);s.Phase=p.read(0xdc);s.Cargo=p.read(0xdd);s.Score=100*bcd(p.read(0xb2))+bcd(p.read(0xde));s.High=100*bcd(p.read(0xb4))+bcd(p.read(0xb3));s.Screen=p.read(0xae);s.Bank=p.read(0xaf);s.Level=p.read(0xb0);s.Delivered=p.read(0xb1);s.Gate=p.read(0xb5);s.HeadDir=p.read(0xbd);s.HeadWide=p.read(0xc3);s.Lives=p.read(0xdf);s.Clock=p.read(0xe3);s.Flash=p.read(0xe2);s.Crash=p.read(0xe4);s.Mode=p.read(0xe5);s.Slots=p.read(0xef);s.X=p.read(0xf6);s.CarX=p.read(0xf7);s.G0Ptr=p.read(0xe6);s.G1Ptr=p.read(0xe8);s.M0X=p.read(0x8c);s.M1X=p.read(0x8d);s.M0Ptr=p.read(0x86);s.M1Ptr=p.read(0x88)
  return s
 }
 func (p *Probe) NewFrame(info frameinfo.Current) error {
@@ -159,7 +159,7 @@ func mask(cell int)(int,int){
 }
 func(p *Probe) verifyRender(prev,s State){
  x,y:=coord(prev,0);p.PositionChecks+=2
- if s.X!=x{p.PositionErrors++};if s.G0Ptr!=48-y{p.PositionErrors++}
+ if s.X!=x{p.PositionErrors++};ptr:=48-y;wide:=0;if prev.Dest-prev.H[0]==1||prev.Dest-prev.H[0]==-1{wide=1}else{ptr+=99};p.PositionChecks++;if s.HeadWide!=wide{p.PositionErrors++};if s.G0Ptr!=ptr{p.PositionErrors++}
  straight:=prev.Cargo>0 && (prev.Dest-prev.H[0]==1 || prev.Dest-prev.H[0]==-1)
  for i:=1;i<=2*prev.Cargo && straight;i++{straight=prev.H[i-1]-prev.H[i]==prev.Dest-prev.H[0]}
  want:=0;if straight{want=prev.Cargo}else if prev.Cargo>0{want=128}
@@ -262,28 +262,31 @@ func(v *Video) checkPixels(){
  s:=v.P.Rendered
  // Expected masks and color-clock locations; sample only lit mask pixels.
  // Count exact alignment plus small offset search diagnostic; no offset search is used for PASS.
- type Obj struct {X,Y int; Color signal.ColorSignal; Shape []int; Delay int; Name string}
+ type Obj struct {X,Y int; Color signal.ColorSignal; Shape []int; Delay int; Name string; Width int}
  var objs []Obj
- x,y:=coord(s,0);head:=[]int{0x64,0xfe,0x44};if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}};objs=append(objs,Obj{x,y,0x1e,head,0,"P0"})
+ x,y:=coord(s,0);head:=[]int{0x38,0x7c,0x54};width:=1
+ if s.HeadWide!=0{head=[]int{0x62,0xfe,0x44};width=2;x-=4}
+ if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
+ objs=append(objs,Obj{x,y,0x1e,head,0,"P0",width})
  for i:=1;i<=s.Cargo;i++{
   x,y=coord(s,i*2)
-  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,0xc8,[]int{0x7e,0x7e,0x42},0,"P1"})}else{
+  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,0xc8,[]int{0x7e,0x7e,0x42},0,"P1",1})}else{
    color:=signal.ColorSignal(0x1e);name:="M0";if i==3{color=0xc8;name="M1"}
-   objs=append(objs,Obj{x,y,color,[]int{255,255},1,name})
+   objs=append(objs,Obj{x,y,color,[]int{255,255},1,name,1})
   }
  }
  expected:=map[int]bool{}
  for _,o:=range objs {
   hits:=func(dx,dy int)(int,int){
    n,m:=0,0
-   for row,mask:=range o.Shape {for j:=0;j<4;j++{for bit:=0;bit<8;bit++{
+   for row,mask:=range o.Shape {for j:=0;j<4;j++{for bit:=0;bit<8;bit++{for z:=0;z<o.Width;z++{
     if mask&(128>>bit)==0{continue}
-    xx,yy:=o.X+dx+bit,36+4*(o.Y+row)+o.Delay+j+dy
+    xx,yy:=o.X+dx+bit*o.Width+z,36+4*(o.Y+row)+o.Delay+j+dy
     k:=yy*228+68+xx
     n++
     if dx==0&&dy==0 {expected[k]=true}
     if xx>=0&&xx<160&&k>=0&&k<len(v.Sig)&&!v.Sig[k].VBlank&&v.Sig[k].Color==o.Color{m++}
-   }}}
+   }}}}
    return n,m
   }
   // Only exact mask equality at the fixed expected origin and X counts as matched.
