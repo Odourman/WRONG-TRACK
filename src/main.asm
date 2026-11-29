@@ -333,18 +333,6 @@ HudBuildRow:
         asl
         asl
         asl
-        sta TEMP
-        ldx HUD1
-        lda FontBaseLo,x
-        clc
-        adc HudY,y
-        tax
-        lda FontRows,x
-        asl
-        asl
-        asl
-        asl
-        ora TEMP
         sta HUDPF0,y
         ldx HUD1
         lda FontBaseLo,x
@@ -356,7 +344,6 @@ HudBuildRow:
         asl
         asl
         asl
-        asl
         sta TEMP
         ldx HUD2
         lda FontBaseLo,x
@@ -364,7 +351,6 @@ HudBuildRow:
         adc HudY,y
         tax
         lda FontRows,x
-        asl
         ora TEMP
         sta HUDPF1,y
         ldx HUD3
@@ -377,7 +363,6 @@ HudBuildRow:
         asl
         asl
         asl
-        asl
         sta TEMP
         ldx HUD4
         lda FontBaseLo,x
@@ -385,7 +370,6 @@ HudBuildRow:
         adc HudY,y
         tax
         lda FontRows,x
-        asl
         ora TEMP
         sta HUDPF2,y
         iny
@@ -471,7 +455,7 @@ KeepTrainPosition:
         ; A red ball marks the hazard near the center of the route.
         lda #0
         sta WSYNC
-        REPEAT 24
+        REPEAT 37
         nop
         REPEND
         sta RESBL
