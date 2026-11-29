@@ -399,7 +399,7 @@ DrawHudRow:
         sta PF2
         lda MODE
         bne HudScoreColor
-        lda #$F4
+        lda #$0E
         bne HudColor
 HudScoreColor:
         lda MODE
