@@ -1,0 +1,34 @@
+[
+  {
+    "region": "NTSC",
+    "mapper": "F6, four identical 4 KiB banks",
+    "bytes": 16384,
+    "sha256": "8c1fd3e505f0796efb6fd77d5b5661f738efcd3c2c6f7d87dce6f97d7078db4f",
+    "bank_sha256": [
+      "87069666204f28083d2885942ad6739c15a0594aea2c1314de230cee7dd76c99",
+      "87069666204f28083d2885942ad6739c15a0594aea2c1314de230cee7dd76c99",
+      "87069666204f28083d2885942ad6739c15a0594aea2c1314de230cee7dd76c99",
+      "87069666204f28083d2885942ad6739c15a0594aea2c1314de230cee7dd76c99"
+    ],
+    "reset_vectors_per_bank": "00f000f0",
+    "dasm_command": "dasm src/main.asm -f3 -obuild/ntsc/bank0.bin -lbuild/ntsc/main.lst -sbuild/ntsc/main.sym -DNTSC=1 -v0",
+    "bank_listing": "build/ntsc/main.lst",
+    "symbol_file": "build/ntsc/main.sym"
+  },
+  {
+    "region": "PAL",
+    "mapper": "F6, four identical 4 KiB banks",
+    "bytes": 16384,
+    "sha256": "893059f9698fa23b789220d6864d2455bca3243236ecc531348c02f2622fb871",
+    "bank_sha256": [
+      "9bfa7ed19198ffc37e42bd3e557fd2eb3ab9c868a90a18442414c7bc609cef77",
+      "9bfa7ed19198ffc37e42bd3e557fd2eb3ab9c868a90a18442414c7bc609cef77",
+      "9bfa7ed19198ffc37e42bd3e557fd2eb3ab9c868a90a18442414c7bc609cef77",
+      "9bfa7ed19198ffc37e42bd3e557fd2eb3ab9c868a90a18442414c7bc609cef77"
+    ],
+    "reset_vectors_per_bank": "00f000f0",
+    "dasm_command": "dasm src/main.asm -f3 -obuild/pal/bank0.bin -lbuild/pal/main.lst -sbuild/pal/main.sym -DNTSC=0 -v0",
+    "bank_listing": "build/pal/main.lst",
+    "symbol_file": "build/pal/main.sym"
+  }
+]
