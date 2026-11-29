@@ -36,6 +36,11 @@ type Probe struct {
  Policy string
  Risk, FirstTurn, ThirdTurn, Late bool
  Past [49]State
+ Rendered State
+ RenderSamples int
+ PixelChecks, PixelErrors, PixelFrames int
+ PixelOffset map[string]int
+ VBlankTop map[int]int
  DelayChecks, DelayErrors, CollisionChecks, CollisionErrors, DeliveryChecks, DeliveryErrors, LateFrames, AllDeliveries, SafeDeliveries, RiskDeliveries, AllLongDeliveries int
  Laps int
  RNG uint32
@@ -56,11 +61,9 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
   if p.CPUCycles>p.MaxCPUCycles {p.MaxCPUCycles=p.CPUCycles}
   if s.Cargo>p.MaxCargo {p.MaxCargo=s.Cargo}
   if s.Slots>p.MaxSlots {p.MaxSlots=s.Slots}
-  if s.Mode>0 && s.Mode<128 {p.CopyFrames++} else if s.Mode==128 {p.IndividualFrames++;if p.Prev.Cargo>1 {p.FallbackFrames++}}
   if s.Cargo>3 || s.Phase>7 || s.Slots!=0 || s.Lives>3 || s.Lives<1 {p.CargoErrors++}
   if p.Have {
    prev:=p.Prev
-   p.verifyRender(prev,s)
    p.verifyEvents(prev,s)
    if s.Phase!=(prev.Phase+1)%8 {p.PhaseErrors++}
    if s.Phase==0 {
@@ -80,6 +83,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    if s.Flash==24 && prev.Flash!=24 {p.Crashes++;if s.Crash==1 {p.HeadCrashes++}else if s.Crash>1 {p.WagonCrashes++}}
   }
   p.Have=true
+  s.Mode=p.Rendered.Mode;s.X=p.Rendered.X;s.CarX=p.Rendered.CarX;s.M0X=p.Rendered.M0X;s.M1X=p.Rendered.M1X;s.G0Ptr=p.Rendered.G0Ptr;s.G1Ptr=p.Rendered.G1Ptr;s.M0Ptr=p.Rendered.M0Ptr;s.M1Ptr=p.Rendered.M1Ptr
   row:=[]string{strconv.Itoa(p.Count),strconv.Itoa(info.TotalScanlines),strconv.Itoa(s.Phase),strconv.Itoa(s.Dest),strconv.Itoa(s.Cargo),strconv.Itoa(s.Score),strconv.Itoa(s.Lives),strconv.Itoa(s.Clock),strconv.Itoa(s.Flash),strconv.Itoa(s.Crash),strconv.Itoa(s.Mode),strconv.Itoa(s.Slots),strconv.Itoa(s.X),strconv.Itoa(p.CPUCycles),strconv.Itoa(s.CarX),strconv.Itoa(s.M0X),strconv.Itoa(s.M1X),strconv.Itoa(s.G0Ptr),strconv.Itoa(s.G1Ptr),strconv.Itoa(s.M0Ptr),strconv.Itoa(s.M1Ptr)}
   for _,v:=range s.H {row=append(row,strconv.Itoa(v))}
   if e:=p.Out.Write(row);e!=nil{return e}
@@ -164,18 +168,63 @@ func(p *Probe) verifyEvents(prev,s State){
  }
 }
 func check(e error){if e!=nil{panic(e)}}
-type Video struct{ Out *os.File; Pix []byte; Count int }
-func(v *Video) NewFrame(info frameinfo.Current) error{v.Count++;if v.Count<=12{return nil};_,e:=v.Out.Write(v.Pix);return e}
+type Video struct{ Out *os.File; Pix []byte; Count int; P *Probe; Sig []signal.SignalAttributes }
+func(v *Video) NewFrame(info frameinfo.Current) error{
+ v.Count++
+ if v.Count<=12{return nil}
+ v.P.VBlankTop[info.VBLANKtop]++
+ if v.P.RenderSamples>0 {
+  v.P.PixelFrames++
+  v.checkPixels()
+ }
+ if v.Out!=nil{_,e:=v.Out.Write(v.Pix);return e};return nil
+}
 func(v *Video) NewScanline(i int)error{return nil}
 func(v *Video) Reset(){clear(v.Pix)}
 func(v *Video) EndRendering()error{return nil}
 func(v *Video) SetPixels(sig []signal.SignalAttributes,last int)error{
+ v.Sig=sig
+ if v.Out==nil{return nil}
  for y:=0;y<224;y++{for x:=0;x<160;x++{
    i:=(y+24)*228+x+68; j:=(y*160+x)*3
    if i>=len(sig)||sig[i].Index==signal.NoSignal||sig[i].VBlank{v.Pix[j]=0;v.Pix[j+1]=0;v.Pix[j+2]=0;continue}
    c:=specification.SpecNTSC.GetColor(sig[i].Color);v.Pix[j]=c.R;v.Pix[j+1]=c.G;v.Pix[j+2]=c.B
  }}
  return nil
+}
+func(v *Video) checkPixels(){
+ s:=v.P.Rendered
+ // Expected masks and color-clock locations; sample only lit mask pixels.
+ // Count exact alignment plus small offset search diagnostic; no offset search is used for PASS.
+ type Obj struct {X,Y int; Color signal.ColorSignal; Shape []int; Delay int; Name string}
+ var objs []Obj
+ x,y:=coord(s,0);objs=append(objs,Obj{x,y,0x1e,[]int{0x30,0xfe,0xaa},0,"P0"})
+ for i:=1;i<=s.Cargo;i++{
+  x,y=coord(s,i*2)
+  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,0xc8,[]int{0x7e,0x7e,0x42},0,"P1"})}else{
+   color:=signal.ColorSignal(0x1e);name:="M0";if i==3{color=0xc8;name="M1"}
+   objs=append(objs,Obj{x,y,color,[]int{255,255},1,name})
+  }
+ }
+ for _,o:=range objs {
+  hits:=func(dx,dy int)(int,int){
+   n,m:=0,0
+   for row,mask:=range o.Shape {for j:=0;j<4;j++{for bit:=0;bit<8;bit++{
+    if mask&(128>>bit)==0{continue}
+    xx,yy:=o.X+dx+bit,36+4*(o.Y+row)+o.Delay+j+dy
+    k:=yy*228+68+xx
+    n++
+    if xx>=0&&xx<160&&k>=0&&k<len(v.Sig)&&!v.Sig[k].VBlank&&v.Sig[k].Color==o.Color{m++}
+   }}}
+   return n,m
+  }
+  // Only exact mask equality at the fixed expected origin and X counts as matched.
+  n,m:=hits(0,0);v.P.PixelChecks+=n;v.P.PixelErrors+=n-m
+  // Diagnostic best offset for each object's raw TIA color mask, computed only on directed trace.
+  best,bx,by:=-1,0,0
+  for dy:=-2;dy<=2;dy++{for dx:=-5;dx<=5;dx++{_,q:=hits(dx,dy);if q>best || (q==best && dx==0&&dy==0){best=q;bx=dx;by=dy}}}
+  v.P.PixelOffset[fmt.Sprintf("%s:%d,%d",o.Name,bx,by)]++
+ }
 }
 func main(){
  rom,graph,out,policy:=os.Args[1],os.Args[2],os.Args[3],os.Args[4]
@@ -189,9 +238,9 @@ func main(){
  check(os.MkdirAll(out,0755))
  f,e:=os.Create(filepath.Join(out,policy+".csv.gz"));check(e);z:=gzip.NewWriter(f);csvw:=csv.NewWriter(z)
  check(csvw.Write([]string{"frame","scanlines","phase","dest","cargo","score","lives","clock","flash","crash_kind","render_mode","slots","head_x","instruction_cycles","car_x","m0_x","m1_x","g0_ptr","g1_ptr","m0_ptr","m1_ptr","h0","h1","h2","h3","h4","h5","h6"}))
- p:=&Probe{V:v,G:g,Out:csvw,Raster:map[int]int{},Branch:map[string]int{},Policy:policy,MinSP:255,MinBlankTimer:255,MinOverTimer:255,RNG:20261129}
+ p:=&Probe{V:v,G:g,Out:csvw,Raster:map[int]int{},Branch:map[string]int{},Policy:policy,MinSP:255,MinBlankTimer:255,MinOverTimer:255,RNG:20261129,PixelOffset:map[string]int{},VBlankTop:map[int]int{}}
  tv.AddFrameTrigger(p)
- if os.Getenv("WT_VIDEO")!="" {vf,e:=os.Create(os.Getenv("WT_VIDEO"));check(e);defer vf.Close();tv.AddPixelRenderer(&Video{Out:vf,Pix:make([]byte,160*224*3)})}
+ if os.Getenv("WT_VIDEO")!="" {vf,e:=os.Create(os.Getenv("WT_VIDEO"));check(e);defer vf.Close();tv.AddPixelRenderer(&Video{Out:vf,Pix:make([]byte,160*224*3),P:p})}
  sym:=map[string]uint64{}
  st,e:=os.ReadFile(filepath.Join(out,"hybrid.sym"));check(e)
  for _,l:=range strings.Split(string(st),"\n"){f:=strings.Fields(l);if len(f)>=2{if val,e:=strconv.ParseUint(f[1],16,16);e==nil{sym[f[0]]=val}}}
@@ -202,6 +251,8 @@ func main(){
   if p.Count>12 {
    pc:=uint64(v.CPU.PC.Value())
    if pc==sym["WaitBlank"] && blankSeen!=p.Count {
+    cur:=p.state();p.Rendered=cur;p.RenderSamples++;p.verifyRender(cur,cur)
+    if cur.Mode>0 && cur.Mode<128 {p.CopyFrames++} else if cur.Mode==128 {p.IndividualFrames++;if cur.Cargo>1 {p.FallbackFrames++}}
     val,e:=v.Mem.Peek(0x284);check(e);if int(val)<p.MinBlankTimer{p.MinBlankTimer=int(val)};p.BlankSamples++;blankSeen=p.Count
    }
    if pc==sym["WaitOver"] && overSeen!=p.Count {
@@ -216,7 +267,7 @@ func main(){
   }
  }
  csvw.Flush();check(csvw.Error());check(z.Close());check(f.Close())
- result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles}
+ result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles}
  j,e:=json.MarshalIndent(result,"","  ");check(e);check(os.WriteFile(filepath.Join(out,policy+".json"),j,0644));fmt.Println(string(j))
  if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active {os.Exit(2)}
 }

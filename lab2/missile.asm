@@ -729,12 +729,18 @@ MakeHud:
         sta Hud+5
         rts
 PositionX:
+        cmp #3
+        bcs PosClampOK
+        lda #3
+PosClampOK:
+        sec
+        sbc #3
         sta WSYNC
         sec
 PosLoop:
         sbc #15
         bcs PosLoop
-        eor #$7F
+        eor #$07
         asl
         asl
         asl
