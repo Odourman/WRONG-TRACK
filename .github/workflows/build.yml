@@ -11,10 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build pinned DASM source
+      - name: Build DASM 2.20+ from upstream
         run: |
-          git clone https://github.com/cprieto/dasm.git /tmp/dasm-src
-          git -C /tmp/dasm-src checkout 2fa8541440f3d96cdeb256489a2a7aa6ece5d53
+          git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
           make -C /tmp/dasm-src/src
       - name: Build exact-size regional ROMs
         run: python3 tools/build.py --dasm /tmp/dasm-src/src/dasm
