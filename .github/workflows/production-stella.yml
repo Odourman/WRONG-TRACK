@@ -1,0 +1,46 @@
+name: WRONG TRACK production Stella
+on:
+  push:
+    branches: [production/h4-arcade-20261130]
+permissions:
+  contents: read
+jobs:
+  stella:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y dasm stella xvfb xdotool ffmpeg
+      - run: bash production/build.sh
+      - name: Real Stella capture
+        run: |
+          set -euxo pipefail
+          P=production/evidence
+          Xvfb :99 -screen 0 800x600x24 -ac >$P/xvfb.log 2>&1 &
+          export DISPLAY=:99 SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy
+          sleep 2
+          STELLA=$(command -v stella || find /usr -type f -name stella -executable -print -quit)
+          "$STELLA" -fullscreen 1 -type F6 "$PWD/$P/WRONG_TRACK_NTSC.bin" >$P/stella.log 2>&1 &
+          EMU=$!
+          WIN=""
+          for i in $(seq 1 20); do
+            kill -0 "$EMU"
+            WIN=$(xdotool search --onlyvisible --pid "$EMU" 2>/dev/null | tail -1 || true)
+            if [ -n "$WIN" ]; then break; fi
+            sleep 1
+          done
+          test -n "$WIN"
+          xdotool windowfocus "$WIN"
+          ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 35 $P/stella.mp4 >$P/stella-ffmpeg.log 2>&1 &
+          REC=$!
+          sleep 2
+          xdotool key space
+          for i in $(seq 1 6); do xdotool keydown Down; sleep 2; xdotool keyup Down; xdotool keydown Up; sleep 2; xdotool keyup Up; done
+          wait "$REC"
+          kill "$EMU" || true
+          ffprobe -v error -show_format -show_streams -of json $P/stella.mp4 >$P/stella-ffprobe.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-stella
+          path: production/
