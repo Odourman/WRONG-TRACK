@@ -321,7 +321,16 @@ HudLiveScore:
         lda SCORELO
         and #$0F
         sta HUD3
+        lda TICK
+        and #$20
+        beq HudSelectedLane
         lda STREAK
+        jmp HudIndicator
+HudSelectedLane:
+        lda SWLANE
+        clc
+        adc #1
+HudIndicator:
         sta HUD4
 HudBuild:
         ldy #0
@@ -393,6 +402,14 @@ DrawHudRow:
         lda #$F4
         bne HudColor
 HudScoreColor:
+        lda MODE
+        cmp #1
+        bne HudNeutralColor
+        lda SWITCH
+        beq HudNeutralColor
+        lda #$C6
+        bne HudColor
+HudNeutralColor:
         lda #$0E
 HudColor:
         sta COLUPF
@@ -511,6 +528,7 @@ TrainSpeedReady:
 ; One route decision every fixed interval.  Up/down selects the switch branch;
 ; FIRE arms the next junction.  A successful cargo pickup advances the round.
 UpdateGame:
+        inc TICK
         lda #11
         sta EXTRALINES
         lda #0

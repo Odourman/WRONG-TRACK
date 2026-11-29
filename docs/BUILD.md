@@ -21,4 +21,4 @@ The game targets NTSC. PAL development is paused.
 
 Run `python3 tools/test_gopher.py --gopher /path/to/gopher2600`. The deterministic test steps through lane changes, two freight pickups and depot deliveries, streak scoring, and a hazard collision/life loss. It writes its summary and raw traces under `build/evidence/`.
 
-`.github/workflows/ntsc-longplay.yml` builds the ROM in GitHub Actions and records a 305-second Stella session with audio and automated joystick/Fire inputs. It extracts screenshots and emulator metadata. The recording demonstrates the automated run only; it is not a substitute for a human playability review. See `docs/VERIFICATION_REPORT.md` for exact candidate scope and limits.
+`.github/workflows/ntsc-longplay.yml` builds the ROM in GitHub Actions and records a 305-second Stella session with audio and automated joystick/Fire inputs. It extracts an initial title-screen frame, gameplay screenshots, and emulator metadata. The recording demonstrates the automated run only; it is not a substitute for a human playability review. See `docs/VERIFICATION_REPORT.md` for exact candidate scope and limits.

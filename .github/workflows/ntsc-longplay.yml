@@ -42,15 +42,10 @@ jobs:
           export SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=pulseaudio
           "$STELLA" -fullscreen 1 "$PWD/build/rom/WRONG_TRACK_NTSC.bin" >capture/stella.log 2>&1 &
           EMU=$!
-          sleep 10
+          sleep 5
           kill -0 "$EMU"
-          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1) || true
-          if [ -z "$WIN" ]; then WIN=$(xdotool search --onlyvisible --name '.*' | tail -1) || true; fi
-          if [ -z "$WIN" ]; then
-            cat capture/stella.log
-            xwininfo -root -tree
-            exit 1
-          fi
+          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1) || WIN=$(xdotool search --onlyvisible --name Stella | tail -1)
+          test -n "$WIN"
           xdotool windowfocus "$WIN"
           xdotool mousemove 799 599
           ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -f pulse -i gamecapture.monitor -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 128k -t 305 capture/WRONG_TRACK_NTSC_LONGPLAY.mp4 >capture/ffmpeg.log 2>&1 &
@@ -97,7 +92,7 @@ jobs:
           assert any(s['codec_type']=='audio' for s in d['streams'])
           json.dump({'duration_seconds':duration,'audio':True,'video':True},open('capture/capture_check.json','w'),indent=2)
           PY
-          for sec in 3 30 90 180 300; do
+          for sec in 0.5 3 30 90 180 300; do
             ffmpeg -hide_banner -loglevel error -ss "$sec" -i capture/WRONG_TRACK_NTSC_LONGPLAY.mp4 -frames:v 1 "capture/frame_${sec}s.png"
           done
       - uses: actions/upload-artifact@v4

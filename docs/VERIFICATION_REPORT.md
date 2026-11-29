@@ -4,7 +4,7 @@
 
 - Target: Atari 2600, NTSC, F6 mapper.
 - ROM size: 16,384 bytes (four distinct 4,096-byte banks).
-- Candidate SHA-256: `b7d01185772d4f64c6ac8575370f4a326c7a9a98548819761892e364f9319514`.
+- Candidate SHA-256: `ccdee580aa24c0c89eeeaa1e01e4b2b807f09483e03a7acda084cf53e6fe6ef6`.
 - Region status: NTSC only. PAL work remains paused.
 
 ## Build and route checks
@@ -15,9 +15,9 @@ The scripted safe route passed two freight pickups and deliveries. Score advance
 
 ## Visual kernel change
 
-The HUD raster was expanded from five to ten scanlines by doubling each 3x5 glyph row. It retains the five-character title and four-digit score plus streak digit. The NTSC visible kernel remains 192 scanlines with 26 overscan lines and 37 nominal VBlank lines (11 lines are used by the game kernel's adjusted wait).
+The HUD raster was expanded from five to ten scanlines by doubling each 3x5 glyph row. It retains the five-character title and four-digit score; its fifth digit alternates between selected route and delivery streak. The HUD and locomotive turn gold while a switch is armed. The NTSC visible kernel remains 192 scanlines with 26 overscan lines and 37 nominal VBlank lines (11 lines are used by the game kernel's adjusted wait).
 
-A five-minute Stella capture is required after this exact candidate is published; the previously captured video belongs to the preceding ROM hash and must not be presented as footage of this build.
+A 305-second Stella capture on the exact candidate is still required; the previously captured video belongs to a preceding ROM hash and must not be presented as footage of this build.
 
 ## Resource budget
 

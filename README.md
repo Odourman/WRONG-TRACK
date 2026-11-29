@@ -1,6 +1,6 @@
 # WRONG TRACK!
 
-A fast four-route NTSC Atari 2600 railway arcade game. The locomotive moves automatically. Read the freight and hazard markers, set a route with Up/Down, then press Fire once to arm the next switch. Pick up freight, tow it to the depot, and build a delivery streak. Four deliveries advance the round, change the track palette, and award a life; later rounds accelerate the train.
+A fast four-route NTSC Atari 2600 railway arcade game. The locomotive moves automatically. Read the freight and hazard markers, set a route with Up/Down, then press Fire once to arm the next switch. Pick up freight, tow it to the depot, and build a delivery streak. The enlarged HUD alternates its final digit between your selected route and streak; the HUD and locomotive glow when the switch is armed. Four deliveries advance the round, change the track palette, and award a life; later rounds accelerate the train.
 
 ## Controls
 
