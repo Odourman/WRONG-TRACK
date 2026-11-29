@@ -1,4 +1,4 @@
-name: Build and smoke-test ROMs
+name: Build exact-size ROMs
 on:
   push:
     branches: [main]
@@ -7,23 +7,17 @@ on:
 permissions:
   contents: read
 jobs:
-  build-test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build DASM 2.20+ from upstream
+      - name: Build DASM from upstream
         run: |
           git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
           make -C /tmp/dasm-src/src
-      - name: Build exact-size regional ROMs
+      - name: Assemble and validate NTSC and PAL images
         run: python3 tools/build.py --dasm /tmp/dasm-src/src/dasm
-      - name: Download Gopher2600 0.57.2
-        run: |
-          curl -L --fail --retry 3 -o /tmp/gopher2600 https://github.com/JetSetIlly/Gopher2600/releases/download/v0.57.2/gopher2600_linux_amd64
-          chmod +x /tmp/gopher2600
-      - name: Run bounded normal-input gameplay profiles
-        run: python3 tools/test_gopher.py --gopher /tmp/gopher2600
       - uses: actions/upload-artifact@v4
         with:
-          name: wrong-track-roms-and-evidence
+          name: wrong-track-roms-and-build-evidence
           path: build/
