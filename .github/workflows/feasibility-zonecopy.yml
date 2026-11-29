@@ -1,0 +1,51 @@
+name: WRONG TRACK TIA zone and copy microtest
+on:
+  push:
+    branches: [lab/feasibility-tia-zonecopy-20261129]
+permissions:
+  contents: read
+jobs:
+  micro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xdotool ffmpeg
+      - name: Build native 16K diagnostic
+        run: |
+          mkdir -p lab/evidence
+          dasm lab/zonecopy.asm -f3 -olab/evidence/bank.bin -llab/evidence/zonecopy.lst -slab/evidence/zonecopy.sym
+          python3 lab/pack.py
+          mv lab/evidence/WRONG_TRACK_GRID_NTSC.bin lab/evidence/WRONG_TRACK_ZONECOPY_NTSC.bin
+          sha256sum lab/evidence/WRONG_TRACK_ZONECOPY_NTSC.bin | tee lab/evidence/SHA256.txt
+      - name: Stella microtest recording
+        run: |
+          set -euxo pipefail
+          Xvfb :99 -screen 0 800x600x24 -ac >lab/evidence/xvfb.log 2>&1 &
+          export DISPLAY=:99 SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy
+          sleep 2
+          STELLA=$(command -v stella || find /usr -type f -name stella -executable -print -quit)
+          "$STELLA" -fullscreen 1 -type F6 "$PWD/lab/evidence/WRONG_TRACK_ZONECOPY_NTSC.bin" >lab/evidence/stella.log 2>&1 &
+          EMU=$!
+          WIN=""
+          for i in $(seq 1 20); do
+            kill -0 "$EMU"
+            WIN=$(xdotool search --onlyvisible --pid "$EMU" 2>/dev/null | tail -1 || true)
+            if [ -n "$WIN" ]; then break; fi
+            sleep 1
+          done
+          test -n "$WIN"
+          xdotool windowfocus "$WIN"
+          ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 3 lab/evidence/zonecopy.mp4 >lab/evidence/ffmpeg.log 2>&1
+          ffmpeg -hide_banner -loglevel error -ss 1 -i lab/evidence/zonecopy.mp4 -frames:v 1 lab/evidence/zonecopy.png
+          kill "$EMU" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wrong-track-zonecopy-microtest
+          path: |
+            lab/zonecopy.asm
+            lab/pack.py
+            lab/evidence/
