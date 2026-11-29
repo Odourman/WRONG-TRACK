@@ -729,6 +729,11 @@ MakeHud:
         sta Hud+5
         rts
 PositionX:
+        cpx #2
+        bcc PlayerBias
+        clc
+        adc #1
+PlayerBias:
         cmp #3
         bcs PosClampOK
         lda #3
