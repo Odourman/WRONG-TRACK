@@ -1,0 +1,53 @@
+name: Lab II Gopher source instrumentation
+on:
+  push:
+    branches: [lab/feasibility-ii-instrument-20261129, lab/feasibility-ii-hybrid-20261129]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - policy: directed
+            count: 4000
+            variant: hybrid
+          - policy: stress
+            count: 100000
+            variant: hybrid
+          - policy: directed
+            count: 4000
+            variant: pfonly
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm
+          mkdir -p lab2/evidence
+          DEF=""
+          if [ "${{ matrix.variant }}" = pfonly ]; then DEF="-DPFONLY=1"; fi
+          dasm lab2/hybrid.asm $DEF -f3 -olab2/evidence/bank.bin -llab2/evidence/hybrid.lst -slab2/evidence/hybrid.sym
+          python3 lab2/pack.py lab2/evidence/WRONG_TRACK_LABII_NTSC.bin lab2/evidence/bank.bin | tee lab2/evidence/SHA256.txt
+      - name: Build Gopher2600 instrumentation from pinned source
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD | tee lab2/evidence/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp lab2/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Actual ROM frames and raster measurement
+        run: |
+          /tmp/wtprobe "$PWD/lab2/evidence/WRONG_TRACK_LABII_NTSC.bin" "$PWD/lab2/graph.json" "$PWD/lab2/evidence" "${{ matrix.policy }}" "${{ matrix.count }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labii-gopher-${{ matrix.variant }}-${{ matrix.policy }}
+          path: lab2/
