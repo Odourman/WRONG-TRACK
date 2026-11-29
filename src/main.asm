@@ -338,7 +338,7 @@ HudBuildRow:
         ldx HUD0
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -349,7 +349,7 @@ HudBuildRow:
         ldx HUD1
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -360,7 +360,7 @@ HudBuildRow:
         ldx HUD2
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         ora TEMP
@@ -368,7 +368,7 @@ HudBuildRow:
         ldx HUD3
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         asl
@@ -379,7 +379,7 @@ HudBuildRow:
         ldx HUD4
         lda FontBaseLo,x
         clc
-        adc HudY,y
+        adc HudRows,y
         tax
         lda FontRows,x
         ora TEMP
@@ -390,7 +390,7 @@ HudBuildRow:
         rts
 
 DrawHudRow:
-        ldx HudY,y
+        ldx HudDisplayY,y
         lda HUDPF0,x
         sta PF0
         lda HUDPF1,x
@@ -809,7 +809,9 @@ NoXor:
 ; Static four-line railway board, repeated over the visible area.
 FontBaseLo:
         .byte 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70
-HudY:
+HudRows:
+        .byte 0,1,2,3,4
+HudDisplayY:
         .byte 0,0,1,1,2,2,3,3,4,4
 FontRows:
         .byte $07,$05,$05,$05,$07,$02,$06,$02,$02,$07,$07,$01,$07,$04,$07,$07,$01,$07,$01,$07,$05,$05,$07,$01,$01
