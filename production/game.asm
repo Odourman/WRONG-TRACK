@@ -967,7 +967,7 @@ Position:
         beq NormalHeadX
         lda HeadX
         sec
-        sbc #4
+        sbc #5
         jmp HeadPosition
 NormalHeadX:
         lda HeadX

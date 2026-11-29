@@ -13,7 +13,11 @@ jobs:
       matrix:
         include:
           - policy: directed
-            count: 3000
+            count: 18000
+          - policy: stress
+            count: 100000
+          - policy: expert
+            count: 16000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
