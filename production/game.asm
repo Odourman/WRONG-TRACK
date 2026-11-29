@@ -52,6 +52,7 @@ HudA=$BA
 HudB=$BB
 HudReverse=$BC
 HeadDir=$BD
+LevelGlyph=$BE
 M0Ptr=$86
 M1Ptr=$88
 M0G=$8A
@@ -104,6 +105,8 @@ ClearRAM:
         sta $80,x
         dex
         bpl ClearRAM
+        lda #$A5
+        sta Slot
         jsr Init
         lda #0
         sta GameState
@@ -134,12 +137,12 @@ Frame:
         bne NoFlash
         lda DeliveryFlash
         beq BGReady
-        lda #$C2
+        lda #$C0
         sta COLUBK
 BGReady:
         lda Flash
         beq NoFlash
-        lda #$42
+        lda #$40
         sta COLUBK
 NoFlash:
         lda #0
@@ -211,14 +214,16 @@ SRow:
         sta G0
         dey
         sta WSYNC
-        lda (ColorPtr),y
-        sta COLUPF
         lda Rail0,y
         sta PF0
         lda Rail1,y
         sta PF1
         lda Rail2,y
         sta PF2
+        nop
+        nop
+        nop
+        nop
         nop
         nop
         nop
@@ -245,7 +250,6 @@ SRow:
         nop
         nop
         nop
-        nop
         lda Rail3,y
         sta PF0
         lda Rail4,y
@@ -253,11 +257,14 @@ SRow:
         lda Rail5,y
         sta PF2
         iny
-        cpy #48
+        lda (ColorPtr),y
+        sta COLUPF
+        cpy #43
         beq EndS
         jmp SRow
 EndS:
-        jmp VisibleEnd
+        ldx #0
+        jmp BottomRow
 DRow:
         sta WSYNC
         lda G0
@@ -339,7 +346,6 @@ DRow:
         nop
         nop
         nop
-        nop
         lda Hud+15,x
         sta PF0
         lda Hud+20,x
@@ -352,7 +358,93 @@ DRow:
         beq EndD
         jmp DRow
 EndD:
+        lda (ColorPtr),y
+        sta COLUPF
         jmp SRow
+BottomRow:
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        inx
+        cpy #48
+        beq BottomEnd
+        jmp BottomRow
+BottomEnd:
+        jmp VisibleEnd
 VisibleEnd:
         sta WSYNC
         lda #2
@@ -369,7 +461,6 @@ WaitOver:
         sta WSYNC
         jmp Frame
 Init:
-        jsr InitPath
         lda #1
         sta GameState
         sta Level
@@ -394,7 +485,7 @@ Init:
         sta Flash
         sta CrashKind
         sta DeliveryFlash
-        rts
+        jmp InitPath
 InitPath:
         lda #$23
         sta Hist
@@ -904,7 +995,29 @@ HudCargoLoop:
         lda #<Hud+25
         sta HudPtr
         lda HighLo
-        jmp HudPair
+        jsr HudPair
+        lda GameState
+        cmp #1
+        beq LevelVisible
+        lda #0
+        ldx #4
+NoLevel:
+        sta LevelGlyph,x
+        dex
+        bpl NoLevel
+        rts
+LevelVisible:
+        ldx Level
+        ldy DigOffset,x
+        ldx #0
+LevelLoop:
+        lda FontHigh,y
+        sta LevelGlyph,x
+        iny
+        inx
+        cpx #5
+        bne LevelLoop
+        rts
 HudPair:
         sta HudTmp
         lda #0

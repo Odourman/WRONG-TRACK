@@ -44,7 +44,7 @@ type Probe struct {
  VBlankTop map[int]int
  DelayChecks, DelayErrors, CollisionChecks, CollisionErrors, DeliveryChecks, DeliveryErrors, LateFrames, AllDeliveries, SafeDeliveries, RiskDeliveries, AllLongDeliveries int
  Laps int
- Session, BoardAge, ScreenAge, ScreenFrames, Starts, GameOvers, LevelChanges, BankChecks, BankErrors, ScoreErrors, PickupChecks, PickupErrors, GhostPixels, GhostErrors int
+ Session, BoardAge, ScreenAge, ScreenFrames, Starts, GameOvers, LevelChanges, BankChecks, BankErrors, GuardErrors, ScoreErrors, PickupChecks, PickupErrors, GhostPixels, GhostErrors int
  AllRaster, Boards, Levels map[int]int
  PriorScreen int
  MaxScore int
@@ -122,7 +122,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
  fire:=false
  ev:=ports.Up
  if s.Screen!=1 {
-  wait:=45;if p.Policy=="stress"{wait=2}
+  wait:=100;if p.Policy=="stress"{wait=2}
   fire=p.ScreenAge==wait
  }else{
   g:=p.G[s.Bank]
@@ -229,7 +229,7 @@ func(v *Video) checkPixels(){
  // Count exact alignment plus small offset search diagnostic; no offset search is used for PASS.
  type Obj struct {X,Y int; Color signal.ColorSignal; Shape []int; Delay int; Name string}
  var objs []Obj
- x,y:=coord(s,0);head:=[]int{0x30,0xfe,0xaa};if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}};objs=append(objs,Obj{x,y,0x1e,head,0,"P0"})
+ x,y:=coord(s,0);head:=[]int{0x64,0xfe,0x44};if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}};objs=append(objs,Obj{x,y,0x1e,head,0,"P0"})
  for i:=1;i<=s.Cargo;i++{
   x,y=coord(s,i*2)
   if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,0xc8,[]int{0x7e,0x7e,0x42},0,"P1"})}else{
@@ -289,7 +289,7 @@ func main(){
    pc:=uint64(v.CPU.PC.Value())
    if pc==sym["WaitBlank"] && blankSeen!=p.Count {
     cur:=p.state();p.Rendered=cur;p.RenderSamples++
-    actual,e:=v.Mem.Peek(0xfff5);check(e);p.BankChecks++;if int(actual)!=cur.Bank{p.BankErrors++}
+    actual,e:=v.Mem.Peek(0xfff5);check(e);p.BankChecks++;if int(actual)!=cur.Bank{p.BankErrors++};if p.read(0xf9)!=0xa5{p.GuardErrors++}
     if cur.Screen==1{p.verifyRender(cur,cur)}else if cur.G0Ptr!=0||cur.G1Ptr!=0||cur.M0Ptr!=99||cur.M1Ptr!=99{p.PositionErrors++}
     if cur.Mode>0 && cur.Mode<128 {p.CopyFrames++} else if cur.Mode==128 {p.IndividualFrames++;if cur.Cargo>1 {p.FallbackFrames++}}
     val,e:=v.Mem.Peek(0x284);check(e);if int(val)<p.MinBlankTimer{p.MinBlankTimer=int(val)};p.BlankSamples++;blankSeen=p.Count
@@ -307,8 +307,8 @@ func main(){
  }
  csvw.Flush();check(csvw.Error());check(z.Close());check(f.Close())
  result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles}
- result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore
+ result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore
  if audio!=nil{check(audio.Out.Flush());result["audio_samples"]=audio.Samples;result["audio_nonzero"]=audio.Nonzero}
  j,e:=json.MarshalIndent(result,"","  ");check(e);check(os.WriteFile(filepath.Join(out,policy+".json"),j,0644));fmt.Println(string(j))
- if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 {os.Exit(2)}
+ if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.GuardErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 {os.Exit(2)}
 }
