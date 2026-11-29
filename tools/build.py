@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """Build the NTSC-only 16 KiB F6 ROM from four distinct 4 KiB banks."""
 from __future__ import annotations
-import argparse, hashlib, json, os, shutil, subprocess, zipfile
+import argparse, hashlib, json, os, shutil, subprocess, zipfile, tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'build'
 def sha(b): return hashlib.sha256(b).hexdigest()
 def main():
- ap=argparse.ArgumentParser(); ap.add_argument('--dasm',default=os.environ.get('DASM',shutil.which('dasm'))); args=ap.parse_args()
+ ap=argparse.ArgumentParser(); ap.add_argument('--dasm',default=os.environ.get('DASM',shutil.which('dasm'))); ap.add_argument('--preserve-evidence',action='store_true',help='retain build/evidence files while rebuilding and packaging'); args=ap.parse_args()
  if not args.dasm or not Path(args.dasm).exists(): raise SystemExit('DASM not found')
+ backup=None
+ if args.preserve_evidence and (OUT/'evidence').exists():
+  backup=Path(tempfile.mkdtemp(prefix='wrong-track-evidence-'))/'evidence'; shutil.copytree(OUT/'evidence',backup)
+ if OUT.exists(): shutil.rmtree(OUT)
+ OUT.mkdir(parents=True,exist_ok=True)
+ if backup: shutil.copytree(backup,OUT/'evidence')
  work=OUT/'ntsc'; work.mkdir(parents=True,exist_ok=True); banks=[]; builds=[]
  for n in range(4):
   path=work/f'bank{n}.bin'; lst=work/f'bank{n}.lst'; sym=work/f'bank{n}.sym'

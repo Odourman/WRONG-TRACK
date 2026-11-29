@@ -75,6 +75,7 @@ SCOREHI = $8B
 HISCORELO = $B9
 HISCOREHI = $BA
 HAZSTART = $BB
+HAZEND   = $BC
 DELIVER = $8C
 ROUND   = $8D
 RNG     = $8E
@@ -232,11 +233,9 @@ DrawTrackRow:
         and #$F0
         sta PF0
         lda TrackColors,y
-        ldx HAZSTART
-        tya
-        sec
-        sbc HAZSTART
-        cmp #8
+        cpy HAZSTART
+        bcc HazardColorDone
+        cpy HAZEND
         bcs HazardColorDone
         lda #$46
 HazardColorDone:
@@ -452,6 +451,9 @@ CargoPtr:
         ldx HAZARD
         lda HazardStart,x
         sta HAZSTART
+        clc
+        adc #8
+        sta HAZEND
         lda HazardPtrLo,x
         sta PTR2
         lda HazardPtrHi,x
