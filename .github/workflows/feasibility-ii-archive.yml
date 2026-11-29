@@ -1,0 +1,50 @@
+name: Archive LAB II H4 evidence
+on:
+  push:
+    branches: [lab/feasibility-ii-evidence-20261129]
+    paths: ['.github/workflows/feasibility-ii-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact H4 run artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir -p lab2/final-evidence
+          cd lab2/final-evidence
+          gh run download 46313191983 -n labii-native -D native
+          gh run download 46313191983 -n labii-stella -D stella
+          gh run download 46313191968 -n labii-gopher-hybrid-directed -D directed
+          for i in $(seq 1 90); do
+            if gh run download 46313191968 -n labii-gopher-hybrid-stress -D stress; then break; fi
+            sleep 8
+          done
+          test -f stress/evidence/stress.json
+          python3 - <<'PY'
+          import pathlib,hashlib,json
+          expected='cf96bce3bcf6bbb456e7b82c7e04ca231d2bb8c0c58f20bf82d84f5d77113a0d'
+          roms=list(pathlib.Path('.').rglob('WRONG_TRACK_LABII_NTSC.bin'))
+          assert len(roms)==4
+          for r in roms:
+              assert len(r.read_bytes())==16384 and hashlib.sha256(r.read_bytes()).hexdigest()==expected
+          for n,frames in [('directed',7600),('stress',100000)]:
+              d=json.loads((pathlib.Path(n)/'evidence'/f'{n}.json').read_text())
+              assert d['rom_sha256']==expected and d['active_frames']==frames and d['raster_histogram']=={'262':frames}
+              assert not any(v for k,v in d.items() if k.endswith('_errors'))
+          files=sorted(p for p in pathlib.Path('.').rglob('*') if p.is_file())
+          pathlib.Path('SHA256SUMS.txt').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.as_posix()}\n' for p in files))
+          PY
+      - name: Preserve evidence in the laboratory evidence branch only
+        run: |
+          git config user.name "wrong-track-lab"
+          git config user.email "wrong-track-lab@users.noreply.github.com"
+          git add lab2/final-evidence
+          git commit -m "Archive exact H4 ROM, both emulator recordings and measured evidence"
+          git push origin HEAD:refs/heads/lab/feasibility-ii-evidence-20261129
