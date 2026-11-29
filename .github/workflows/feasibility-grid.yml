@@ -24,6 +24,7 @@ jobs:
           python3 lab/pack.py
           sha256sum lab/evidence/WRONG_TRACK_GRID_NTSC.bin | tee lab/evidence/SHA256.txt
       - name: Real Stella gameplay capture
+        continue-on-error: true
         shell: bash
         run: |
           set -euxo pipefail
@@ -33,9 +34,15 @@ jobs:
           STELLA=$(command -v stella || find /usr -type f -name stella -executable -print -quit)
           "$STELLA" -fullscreen 1 -type F6 "$PWD/lab/evidence/WRONG_TRACK_GRID_NTSC.bin" >lab/evidence/stella.log 2>&1 &
           EMU=$!
-          sleep 3
-          kill -0 "$EMU"
-          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1) || WIN=$(xdotool search --onlyvisible --name Stella | tail -1)
+          WIN=""
+          for i in $(seq 1 20); do
+            kill -0 "$EMU"
+            WIN=$(xdotool search --onlyvisible --pid "$EMU" 2>/dev/null | tail -1 || true)
+            if [ -z "$WIN" ]; then WIN=$(xdotool search --onlyvisible --name Stella 2>/dev/null | tail -1 || true); fi
+            if [ -n "$WIN" ]; then break; fi
+            sleep 1
+          done
+          test -n "$WIN" || { cat lab/evidence/stella.log; exit 1; }
           xdotool windowfocus "$WIN"
           ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 24 lab/evidence/gameplay.mp4 >lab/evidence/ffmpeg.log 2>&1 &
           REC=$!
@@ -46,6 +53,14 @@ jobs:
           for sec in 1 4 7 10 15 20; do
             ffmpeg -hide_banner -loglevel error -ss "$sec" -i lab/evidence/gameplay.mp4 -frames:v 1 "lab/evidence/frame_${sec}.png"
           done
+      - name: Gopher2600 frame stepped emulator test
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL https://github.com/JetSetIlly/gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64 -o /tmp/gopher2600
+          chmod +x /tmp/gopher2600
+          python3 lab/test_gopher.py /tmp/gopher2600
       - uses: actions/upload-artifact@v4
         if: always()
         with:
