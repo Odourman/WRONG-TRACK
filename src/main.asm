@@ -76,6 +76,7 @@ HISCORELO = $B9
 HISCOREHI = $BA
 HAZSTART = $BB
 HAZEND   = $BC
+STREAK   = $BD
 DELIVER = $8C
 ROUND   = $8D
 RNG     = $8E
@@ -96,7 +97,6 @@ HUD1    = $9C
 HUD2    = $9D
 HUD3    = $9E
 HUD4    = $A9
-STREAK  = $BD
 HUDPF0  = $AA
 HUDPF1  = $AF
 HUDPF2  = $B4
@@ -120,7 +120,7 @@ ClearRAM:
         bpl ClearRAM
         lda #$F4
         sta COLUP0
-        lda #$C6
+        lda #$0E
         sta COLUP1
         lda #$0E
         sta COLUPF
@@ -128,9 +128,9 @@ ClearRAM:
         sta COLUBK
         lda #$20
         sta CTRLPF
-        lda #$00
+        lda #$05
         sta NUSIZ0
-        lda #$00
+        lda #$05
         sta NUSIZ1
         lda #$03
         sta AUDC0
@@ -148,6 +148,7 @@ ClearRAM:
         sta XPOS
         sta CARS
         sta WAGSHIFT
+        sta STREAK
         lda #1
         sta TARGET
         lda #3
