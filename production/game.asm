@@ -488,7 +488,9 @@ AdvancePhase:
         inc Phase
         lda Phase
         cmp #8
-        bcc CheckCollision
+        bcs AdvanceNode
+        jmp CheckCollision
+AdvanceNode:
         lda #0
         sta Phase
         ldx #5
