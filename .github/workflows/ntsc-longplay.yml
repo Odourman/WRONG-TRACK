@@ -42,10 +42,15 @@ jobs:
           export SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=pulseaudio
           "$STELLA" -fullscreen 1 "$PWD/build/rom/WRONG_TRACK_NTSC.bin" >capture/stella.log 2>&1 &
           EMU=$!
-          sleep 5
+          sleep 10
           kill -0 "$EMU"
-          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1) || WIN=$(xdotool search --onlyvisible --name Stella | tail -1)
-          test -n "$WIN"
+          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1) || true
+          if [ -z "$WIN" ]; then WIN=$(xdotool search --onlyvisible --name '.*' | tail -1) || true; fi
+          if [ -z "$WIN" ]; then
+            cat capture/stella.log
+            xwininfo -root -tree
+            exit 1
+          fi
           xdotool windowfocus "$WIN"
           xdotool mousemove 799 599
           ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -f pulse -i gamecapture.monitor -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 128k -t 305 capture/WRONG_TRACK_NTSC_LONGPLAY.mp4 >capture/ffmpeg.log 2>&1 &
