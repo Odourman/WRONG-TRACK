@@ -29,9 +29,28 @@ SWCHB   = $0282
 INPT4   = $000C
 RESBL   = $14
 ENABL   = $1F
+HMP0    = $20
+HMP1    = $21
+HMBL    = $23
+CTRLPF  = $0A
 
         IFNCONST NTSC
 NTSC    = 1
+        ENDIF
+        IFNCONST BANK
+BANK    = 0
+        ENDIF
+        IF BANK = 0
+BANKBG  = $C2
+        ENDIF
+        IF BANK = 1
+BANKBG  = $34
+        ENDIF
+        IF BANK = 2
+BANKBG  = $82
+        ENDIF
+        IF BANK = 3
+BANKBG  = $46
         ENDIF
         IF NTSC
 VBLANK_LINES = 37
@@ -53,6 +72,9 @@ HAZARD  = $88
 LIVES   = $89
 SCORELO = $8A
 SCOREHI = $8B
+HISCORELO = $B9
+HISCOREHI = $BA
+HAZSTART = $BB
 DELIVER = $8C
 ROUND   = $8D
 RNG     = $8E
@@ -65,6 +87,17 @@ PTR1H   = $94
 PTR2    = $95
 PTR2H   = $96
 EXTRALINES = $97
+XPOS    = $98
+CARS    = $99
+WAGSHIFT = $9A
+HUD0    = $9B
+HUD1    = $9C
+HUD2    = $9D
+HUD3    = $9E
+HUD4    = $A9
+HUDPF0  = $AA
+HUDPF1  = $AF
+HUDPF2  = $B4
 
         org $F000
 Reset:
@@ -83,15 +116,17 @@ ClearRAM:
         sta $80,x
         dex
         bpl ClearRAM
-        lda #$36
+        lda #$F4
         sta COLUP0
-        lda #$1C
+        lda #$C6
         sta COLUP1
         lda #$0E
         sta COLUPF
-        lda #$00
+        lda #$C2
         sta COLUBK
-        lda #$03
+        lda #$20
+        sta CTRLPF
+        lda #$00
         sta NUSIZ0
         lda #$00
         sta NUSIZ1
@@ -107,6 +142,10 @@ ClearRAM:
         sta LIVES
         lda #$5D
         sta RNG
+        lda #0
+        sta XPOS
+        sta CARS
+        sta WAGSHIFT
         lda #1
         sta TARGET
         lda #3
@@ -127,6 +166,9 @@ NewGame:
         sta SCOREHI
         sta DELIVER
         sta ROUND
+        sta XPOS
+        sta CARS
+        sta WAGSHIFT
         lda #3
         sta LIVES
         lda #$2D
@@ -160,10 +202,11 @@ OverColor:
         lda #$42
         bne SetFrameColor
 FrameColor:
-        lda #$00
+        lda #BANKBG
 SetFrameColor:
         sta COLUBK
         jsr UpdateGame
+        jsr UpdateHud
         lda #VBLANK_LINES
         sec
         sbc EXTRALINES
@@ -178,17 +221,33 @@ WaitVBlank:
         ldy #0
 DrawLine:
         sta WSYNC
+        cpy #5
+        bcs DrawTrackRow
+        jsr DrawHudRow
+        jmp DrawLineTail
+DrawTrackRow:
         lda TrackLines,y
         sta PF1
         sta PF2
         and #$F0
         sta PF0
+        lda TrackColors,y
+        ldx HAZSTART
+        tya
+        sec
+        sbc HAZSTART
+        cmp #8
+        bcs HazardColorDone
+        lda #$46
+HazardColorDone:
+        sta COLUPF
         lda (PTR0),y
         sta GRP0
         lda (PTR1),y
         sta GRP1
         lda (PTR2),y
         sta ENABL
+DrawLineTail:
         iny
         cpy #192
         bne DrawLine
@@ -200,6 +259,157 @@ WaitOverscan:
         dex
         bne WaitOverscan
         jmp Frame
+
+; Four-digit decimal score or the WRONG title, drawn in the playfield strip.
+UpdateHud:
+        lda MODE
+        bne HudScore
+        lda #10
+        sta HUD0
+        lda #11
+        sta HUD1
+        lda #12
+        sta HUD2
+        lda #13
+        sta HUD3
+        lda #14
+        sta HUD4
+        jmp HudBuild
+HudScore:
+        lda MODE
+        cmp #2
+        bne HudLiveScore
+        lda HISCOREHI
+        lsr
+        lsr
+        lsr
+        lsr
+        sta HUD0
+        lda HISCOREHI
+        and #$0F
+        sta HUD1
+        lda HISCORELO
+        lsr
+        lsr
+        lsr
+        lsr
+        sta HUD2
+        lda HISCORELO
+        and #$0F
+        sta HUD3
+        lda #0
+        sta HUD4
+        jmp HudBuild
+HudLiveScore:
+        lda SCOREHI
+        lsr
+        lsr
+        lsr
+        lsr
+        sta HUD0
+        lda SCOREHI
+        and #$0F
+        sta HUD1
+        lda SCORELO
+        lsr
+        lsr
+        lsr
+        lsr
+        sta HUD2
+        lda SCORELO
+        and #$0F
+        sta HUD3
+        lda #0
+        sta HUD4
+HudBuild:
+        ldy #0
+HudBuildRow:
+        ldx HUD0
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        asl
+        asl
+        asl
+        sta TEMP
+        ldx HUD1
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        asl
+        asl
+        asl
+        ora TEMP
+        sta HUDPF0,y
+        ldx HUD1
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        asl
+        asl
+        asl
+        asl
+        sta TEMP
+        ldx HUD2
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        ora TEMP
+        sta HUDPF1,y
+        ldx HUD3
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        asl
+        asl
+        asl
+        asl
+        sta TEMP
+        ldx HUD4
+        lda FontBaseLo,x
+        clc
+        adc HudY,y
+        tax
+        lda FontRows,x
+        asl
+        ora TEMP
+        sta HUDPF2,y
+        iny
+        cpy #5
+        bne HudBuildRow
+        rts
+
+DrawHudRow:
+        lda HUDPF0,y
+        sta PF0
+        lda HUDPF1,y
+        sta PF1
+        lda HUDPF2,y
+        sta PF2
+        lda MODE
+        bne HudScoreColor
+        lda #$F4
+        bne HudColor
+HudScoreColor:
+        lda #$0E
+HudColor:
+        sta COLUPF
+        rts
 
 ; Position the two player objects in fixed columns.  Their vertical positions
 ; select the locomotive route and the next cargo/hazard route.
@@ -217,7 +427,7 @@ TwoLivesColor:
         lda #$16
         bne SetLocoColor
 LocoColor:
-        lda #$36
+        lda #$F4
         bne SetLocoColor
 ArmedColor:
         lda #$C6
@@ -228,42 +438,94 @@ SetLocoColor:
         sta PTR0
         lda TrainPtrHi,x
         sta PTR0H
+        lda CARS
+        beq CargoTarget
+        ldx LANE
+        jmp CargoPtr
+CargoTarget:
         ldx TARGET
+CargoPtr:
         lda CargoPtrLo,x
         sta PTR1
         lda CargoPtrHi,x
         sta PTR1H
         ldx HAZARD
+        lda HazardStart,x
+        sta HAZSTART
         lda HazardPtrLo,x
         sta PTR2
         lda HazardPtrHi,x
         sta PTR2H
+        ; Reset the locomotive at the left edge only at the start of a run.
+        lda XPOS
+        bne KeepTrainPosition
+        lda #0
+        sta WSYNC
+        REPEAT 13
+        nop
+        REPEND
+        sta RESP0
+KeepTrainPosition:
+        ; A red ball marks the hazard near the center of the route.
         lda #0
         sta WSYNC
         REPEAT 24
         nop
         REPEND
-        sta RESP0
         sta RESBL
-        REPEAT 4
+        ; The freight marker sits at the station end. Once collected, P1
+        ; keeps its position and shares the locomotive's motion as a wagon.
+        lda CARS
+        bne WagonMotion
+        lda #0
+        sta HMP1
+        sta WSYNC
+        REPEAT 31
         nop
         REPEND
         sta RESP1
+        jmp SetTrainMotion
+WagonMotion:
+        lda WAGSHIFT
+        beq FollowTrain
+        lda #$80
+        sta HMP1
+        dec WAGSHIFT
+        jmp SetTrainMotion
+FollowTrain:
+        lda #$10
+        ldx ROUND
+        cpx #2
+        bcc WagonSpeedReady
+        lda #$20
+WagonSpeedReady:
+        sta HMP1
+SetTrainMotion:
+        lda #$10
+        ldx ROUND
+        cpx #2
+        bcc TrainSpeedReady
+        lda #$20
+TrainSpeedReady:
+        sta HMP0
+        lda #0
+        sta HMBL
         sta WSYNC
         sta HMOVE
-        sta RESBL
         rts
 
 ; One route decision every fixed interval.  Up/down selects the switch branch;
 ; FIRE arms the next junction.  A successful cargo pickup advances the round.
 UpdateGame:
-        lda #0
+        lda #11
         sta EXTRALINES
         lda #0
         sta AUDV0
         lda MODE
         cmp #1
         beq GameInput
+        lda #16
+        sta EXTRALINES
         jmp MenuInput
 GameInput:
         lda JOYWAIT
@@ -299,74 +561,162 @@ CheckFire:
         lda INPT4
         bmi FireReleased
         lda LASTFIRE
-        bne TickLogic
+        bne AdvanceTrain
         lda #1
         sta LASTFIRE
         lda SWITCH
         eor #1
         sta SWITCH
-        jmp TickLogic
+        lda #$0C
+        sta AUDF0
+        lda #8
+        sta AUDV0
+        jmp AdvanceTrain
 FireReleased:
         lda #0
         sta LASTFIRE
-TickLogic:
-        lda TICK
-        beq Junction
-        dec TICK
-        rts
-Junction:
-        lda #2
-        sta EXTRALINES
+AdvanceTrain:
+        inc XPOS
         lda ROUND
-        cmp #$1D
-        bcs FastRound
-        lda #$2D
-        sec
-        sbc ROUND
-        jmp TickReset
-FastRound:
-        lda #$20
-TickReset:
-        sta TICK
+        cmp #2
+        bcc RouteSpeedReady
+        inc XPOS
+RouteSpeedReady:
+        lda XPOS
+        cmp #50
+        beq SwitchPoint
+        cmp #76
+        beq HazardPoint
+        cmp #110
+        beq FreightPoint
+        cmp #124
+        beq DepotPoint
+        cmp #130
+        bne RouteNotDone
+        jmp EndRoute
+RouteNotDone:
+        rts
+SwitchPoint:
         lda SWITCH
-        beq StraightRoute
+        bne SwitchSelected
+        rts
+SwitchSelected:
         lda SWLANE
         sta LANE
-StraightRoute:
         lda #0
         sta SWITCH
+        lda #$0A
+        sta AUDF0
+        lda #8
+        sta AUDV0
+        rts
+HazardPoint:
         lda LANE
         cmp HAZARD
-        beq Crash
+        bne HazardSafe
+        jmp Crash
+HazardSafe:
+        rts
+FreightPoint:
+        lda CARS
+        beq FreightEmpty
+        rts
+FreightEmpty:
+        lda LANE
         cmp TARGET
-        bne MakeNext
-        inc DELIVER
-        clc
-        lda SCORELO
-        adc #$05
-        sta SCORELO
-        lda SCOREHI
-        adc #0
-        sta SCOREHI
+        beq FreightMatch
+        rts
+FreightMatch:
+        lda #1
+        sta CARS
+        lda #1
+        sta WAGSHIFT
         lda #$08
         sta AUDF0
         lda #$0C
         sta AUDV0
+        rts
+DepotPoint:
+        lda CARS
+        bne DepotHasCargo
+        rts
+DepotHasCargo:
+        lda #0
+        sta CARS
+        clc
+        lda SCORELO
+        adc #$05
+        sta SCORELO
+        and #$0F
+        cmp #$0A
+        bcc ScoreUnitsOK
+        lda SCORELO
+        clc
+        adc #$06
+        sta SCORELO
+ScoreUnitsOK:
+        lda SCORELO
+        and #$F0
+        cmp #$A0
+        bcc ScoreBCDOK
+        lda SCORELO
+        clc
+        adc #$60
+        sta SCORELO
+        inc SCOREHI
+        lda SCOREHI
+        and #$0F
+        cmp #$0A
+        bcc ScoreBCDOK
+        lda SCOREHI
+        clc
+        adc #$06
+        sta SCOREHI
+ScoreBCDOK:
+        lda SCOREHI
+        cmp HISCOREHI
+        bcc KeepHighScore
+        bne SaveHighScore
+        lda SCORELO
+        cmp HISCORELO
+        bcc KeepHighScore
+        beq KeepHighScore
+SaveHighScore:
+        lda SCOREHI
+        sta HISCOREHI
+        lda SCORELO
+        sta HISCORELO
+KeepHighScore:
+        inc DELIVER
+        lda #$04
+        sta AUDF0
+        lda #$0E
+        sta AUDV0
         lda DELIVER
         cmp #4
-        bcc MakeNext
+        bcc ContinueRoute
         lda #0
         sta DELIVER
         inc ROUND
         lda ROUND
         and #3
-        bne MakeNext
+        tax
+        lda #0
+        sta $FFF6,x
         lda LIVES
         cmp #5
-        bcs MakeNext
+        bcs ContinueRoute
         inc LIVES
-MakeNext:
+        rts
+EndRoute:
+        lda #0
+        sta XPOS
+        sta CARS
+        sta WAGSHIFT
+        lda LANE
+        sta SWLANE
         jsr NextPattern
+ContinueRoute:
         rts
 Crash:
         dec LIVES
@@ -377,7 +727,16 @@ Crash:
         lda #$0F
         sta AUDV0
         lda LIVES
-        bne MakeNext
+        beq GameOver
+        lda #0
+        sta XPOS
+        sta CARS
+        sta WAGSHIFT
+        lda LANE
+        sta SWLANE
+        jsr NextPattern
+        rts
+GameOver:
         lda #2
         sta MODE
         rts
@@ -418,13 +777,35 @@ NoXor:
         rts
 
 ; Static four-line railway board, repeated over the visible area.
+FontBaseLo:
+        .byte 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70
+HudY:
+        .byte 0,1,2,3,4
+FontRows:
+        .byte $07,$05,$05,$05,$07,$02,$06,$02,$02,$07,$07,$01,$07,$04,$07,$07,$01,$07,$01,$07,$05,$05,$07,$01,$01
+        .byte $07,$04,$07,$01,$07,$07,$04,$07,$05,$07,$07,$01,$01,$01,$01,$07,$05,$07,$05,$07,$07,$05,$07,$01,$07
+        .byte $05,$07,$05,$05,$05,$06,$05,$06,$05,$05,$07,$05,$05,$05,$07,$05,$07,$07,$07,$05,$07,$04,$05,$05,$07
 TrackLines:
         ; Filled to exactly 192 scanline entries by the generator below.
         include "src/tracklines.inc"
+TrackColors:
+        IF BANK = 0
+        include "src/trackcolors0.inc"
+        ENDIF
+        IF BANK = 1
+        include "src/trackcolors1.inc"
+        ENDIF
+        IF BANK = 2
+        include "src/trackcolors2.inc"
+        ENDIF
+        IF BANK = 3
+        include "src/trackcolors3.inc"
+        ENDIF
 TrainPtrLo: .byte <TrainRaster0,<TrainRaster1,<TrainRaster2,<TrainRaster3
 TrainPtrHi: .byte >TrainRaster0,>TrainRaster1,>TrainRaster2,>TrainRaster3
 CargoPtrLo: .byte <CargoRaster0,<CargoRaster1,<CargoRaster2,<CargoRaster3
 CargoPtrHi: .byte >CargoRaster0,>CargoRaster1,>CargoRaster2,>CargoRaster3
+HazardStart: .byte 36,78,120,162
 HazardPtrLo: .byte <HazardRaster0,<HazardRaster1,<HazardRaster2,<HazardRaster3
 HazardPtrHi: .byte >HazardRaster0,>HazardRaster1,>HazardRaster2,>HazardRaster3
         include "src/spriterasters.inc"

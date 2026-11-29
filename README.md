@@ -1,22 +1,26 @@
 # WRONG TRACK!
 
-**Keep the freight moving!** A four-route Atari 2600 arcade game. The locomotive runs automatically between junctions. Set a branch with Up/Down, arm it with Fire, collect the marked freight, and avoid the hazard. Each junction is a short timing decision; the interval shrinks as rounds advance.
+A four-route NTSC Atari 2600 rail arcade game. Keep the locomotive moving, set a junction with Up/Down, and arm the selected line with Fire. Pick up the freight marker, then reach the depot before the route loops. A red warning lane is a collision risk. Four deliveries advance the round and award an extra life; from the second round the train and decision clock accelerate. The score is shown as four decimal digits; Game Over shows the record score.
 
 ## Controls
 
-- Up / Down: select one of four routes.
-- Fire: arm the selected route for the next junction. The input is edge-triggered, so holding Fire does not repeatedly toggle it.
-- Reset: restart the console/game.
-- At the title or Game Over screen, press Fire to start a new game.
+- Up / Down: select a line at the next junction.
+- Fire: arm that junction (press once; holding it does not repeat).
+- Fire at the title/Game Over screen: start a game.
+- Console Reset: restart.
 
-The visible board uses four horizontal rails, the locomotive, a freight marker, and a hazard marker. A correct route adds freight and score; four deliveries advance the round. A route through the hazard costs a life. The game ends at zero lives. Difficulty increases to a fixed minimum junction interval. An 8-bit pseudorandom sequence chooses freight and hazard lanes.
+The train moves continuously from right to left. Four horizontally separated routes let the player make frequent decisions while the freight car attaches behind the locomotive and follows it until delivery. The four F6 banks use distinct scenery palettes; every four deliveries advances the palette.
 
 ## Build
 
-Install DASM 2.20 or newer and Python 3.10+, then run `make DASM=/path/to/dasm`. The build creates an NTSC and PAL image, each exactly 16,384 bytes, with four identical 4 KiB banks and reset vectors in each bank. The current image does not issue bank switches; duplicate banks provide a conservative F6-compatible cartridge layout.
+Install DASM 2.20+ and Python 3.10+, then run:
 
-ROMs and the source/build evidence are placed in `build/`. The package is `build/WRONG_TRACK_PARTIAL_CANDIDATE_2026-11-29.zip`.
+```sh
+make DASM=/path/to/dasm
+```
 
-## Status
+The build emits one NTSC image of exactly 16,384 bytes. It contains four distinct 4 KiB F6 banks and reset vectors in every bank. PAL output is intentionally paused. See [docs/BUILD.md](docs/BUILD.md).
 
-This is a playable development candidate, not a final release. Gopher2600 HEADLESS normal-input checks cover one successful freight junction and one hazard collision in both regions, with measured 262/312 scanline frames. Human playtesting, longer sessions, physical hardware, sound review, and Stella are still outstanding. Numeric HUD and title text are not implemented. See `docs/VERIFICATION_REPORT.md` and `docs/KNOWN_LIMITATIONS.md`.
+## Verification
+
+`tools/test_gopher.py` checks F6 recognition and Fire-to-game start under Gopher2600 HEADLESS. The GitHub Actions Stella workflow records a five-minute NTSC play session with game audio and saves extracted screenshots, logs, ROM hash, and emulator metadata. Full current findings and limitations are in [docs/VERIFICATION_REPORT.md](docs/VERIFICATION_REPORT.md).

@@ -1,12 +1,12 @@
-# Known limitations
+# Known limitations and review gates
 
-- This is a playable development candidate. It is not a finished, human-tested release.
-- Current Gopher2600 0.57.2 HEADLESS coverage is bounded to one successful freight junction and one hazard collision in each TV region. Restart after Game Over, repeated rounds, long sessions, and unusual input sequences remain untested.
-- No Stella run or physical Atari 2600/RetroN 77 hardware run has been completed.
-- The title and Game Over screens have no readable text. Score, lives, round, and delivery progress are not rendered numerically; game logic tracks these values in RAM.
-- The current playfield is a fixed four-lane route board. The locomotive does not visibly travel horizontally, wagons are not simulated, and the design does not include stations or moving traffic.
-- The freight and hazard are static markers between junctions; only their lanes are selected by the pseudorandom sequence. The hazard is a small ball sprite and needs visual fairness review.
-- Input uses Up/Down to choose a lane and Fire to arm that lane for the next junction. There is no separate on-screen switch geometry or lane label.
-- Junctions are counted in rendered frames. PAL gameplay therefore advances more slowly in real time than NTSC; region speed compensation is not implemented.
-- Audio register values are written, but sound quality and event audibility have not been reviewed.
-- No cycle histogram, stack high-water measurement, or extended RAM stress test is included.
+- The ROM has not yet been played by a human or on physical Atari hardware.
+- The automated Stella capture is intended to demonstrate ordinary controls, audio, repeated play, and video timing. It cannot establish that the game is enjoyable for a person over a long session.
+- Gopher2600 0.57.2 HEADLESS identifies the F6 image and starts game mode, but its current stepped screenshots are incomplete/black. It is used only for mapper/start-path smoke checks; visual review must use the Stella capture frames.
+- The title is a compact 3x5 playfield word and the scoreboard is four decimal digits, which is deliberately sparse to fit the Atari display kernel.
+- High score persists only until console reset because the Atari 2600 has no battery-backed RAM in this cartridge.
+- The 8-bit route sequence and fixed initial route cadence are small and can repeat. The locomotive speed increases in later rounds, but human balance review is needed.
+- Wagon attachment uses the P1 sprite and horizontal motion registers; the precise visible gap between locomotive and wagon needs review in the actual Stella footage.
+- The game uses one primary sound channel. Sound effects are brief register-driven cues, without music.
+- No physical console, human player, or independent external verifier was available during this run.
+- PAL development is paused; no PAL ROM is built or delivered by this work.

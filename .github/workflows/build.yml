@@ -1,7 +1,7 @@
-name: Build exact-size ROMs
+name: Build NTSC F6 ROM
 on:
   push:
-    branches: [main]
+    branches: [main, development/gameplay-reconstruction-20261129]
   pull_request:
     branches: [main]
 permissions:
@@ -11,13 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build DASM from upstream
+      - name: Build DASM
         run: |
           git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
           make -C /tmp/dasm-src/src
-      - name: Assemble and validate NTSC and PAL images
+      - name: Assemble and validate 16 KiB NTSC image
         run: python3 tools/build.py --dasm /tmp/dasm-src/src/dasm
       - uses: actions/upload-artifact@v4
         with:
-          name: wrong-track-roms-and-build-evidence
+          name: wrong-track-ntsc-rom-and-source
           path: build/
