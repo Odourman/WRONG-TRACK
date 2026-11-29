@@ -96,6 +96,7 @@ HUD1    = $9C
 HUD2    = $9D
 HUD3    = $9E
 HUD4    = $A9
+STREAK  = $BD
 HUDPF0  = $AA
 HUDPF1  = $AF
 HUDPF2  = $B4
@@ -170,6 +171,7 @@ NewGame:
         sta XPOS
         sta CARS
         sta WAGSHIFT
+        sta STREAK
         lda #3
         sta LIVES
         lda #$2D
@@ -318,7 +320,7 @@ HudLiveScore:
         lda SCORELO
         and #$0F
         sta HUD3
-        lda #0
+        lda STREAK
         sta HUD4
 HudBuild:
         ldy #0
@@ -629,13 +631,29 @@ FreightMatch:
 DepotPoint:
         lda CARS
         bne DepotHasCargo
+        lda #0
+        sta STREAK
         rts
 DepotHasCargo:
         lda #0
         sta CARS
+        inc STREAK
+        lda STREAK
+        cmp #5
+        bcc KeepStreak
+        lda #4
+        sta STREAK
+KeepStreak:
+        lda #$05
+        ldx STREAK
+        cpx #1
+        beq SetDeliveryPoints
+        lda #$0A
+SetDeliveryPoints:
+        sta TEMP
         clc
         lda SCORELO
-        adc #$05
+        adc TEMP
         sta SCORELO
         and #$0F
         cmp #$0A
@@ -710,6 +728,8 @@ ContinueRoute:
         rts
 Crash:
         dec LIVES
+        lda #0
+        sta STREAK
         lda #$03
         sta AUDC0
         lda #$04
