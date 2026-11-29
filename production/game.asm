@@ -249,7 +249,6 @@ SRow:
         nop
         nop
         nop
-        nop
         lda Rail3,y
         sta PF0
         lda Rail4,y
@@ -340,7 +339,6 @@ DRow:
         sta PF1
         lda Hud+10,x
         sta PF2
-        nop
         nop
         nop
         nop
@@ -818,8 +816,6 @@ Render:
         lda #$30
         sta NUSIZ0
         sta NUSIZ1
-        lda #>RailColor
-        sta ColorPtr+1
         ldx Armed
         lda Clock
         and #$7F
@@ -827,9 +823,15 @@ Render:
         bcc GateOpen
         inx
         inx
+        cmp GateLimit
+        bcc GateOpen
+        inx
+        inx
 GateOpen:
         lda ColorOffsets,x
         sta ColorPtr
+        lda ColorHigh,x
+        sta ColorPtr+1
         lda #>Shape0
         sta G0Ptr+1
         lda #>Shape1

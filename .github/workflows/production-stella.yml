@@ -34,7 +34,9 @@ jobs:
           ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 35 $P/stella.mp4 >$P/stella-ffmpeg.log 2>&1 &
           REC=$!
           sleep 2
-          xdotool key space
+          xdotool keydown space
+          sleep .25
+          xdotool keyup space
           for i in $(seq 1 6); do xdotool keydown Down; sleep 2; xdotool keyup Down; xdotool keydown Up; sleep 2; xdotool keyup Up; done
           wait "$REC"
           kill "$EMU" || true

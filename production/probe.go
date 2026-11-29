@@ -44,7 +44,7 @@ type Probe struct {
  VBlankTop map[int]int
  DelayChecks, DelayErrors, CollisionChecks, CollisionErrors, DeliveryChecks, DeliveryErrors, LateFrames, AllDeliveries, SafeDeliveries, RiskDeliveries, AllLongDeliveries int
  Laps int
- Session, BoardAge, ScreenAge, ScreenFrames, Starts, GameOvers, LevelChanges, BankChecks, BankErrors, GuardErrors, ScoreErrors, PickupChecks, PickupErrors, GhostPixels, GhostErrors int
+ Session, BoardAge, ScreenAge, ScreenFrames, Starts, GameOvers, LevelChanges, BankChecks, BankErrors, GuardErrors, ScoreErrors, ExpectedCollisionChecks, ExpectedCollisionErrors, HudChecks, HudErrors, PickupChecks, PickupErrors, GhostPixels, GhostErrors int
  AllRaster, Boards, Levels map[int]int
  PriorScreen int
  MaxScore int
@@ -79,6 +79,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    if prev.Screen==1 && s.Screen==2 {p.GameOvers++;if s.Lives!=0||s.Cargo!=0 {p.ScoreErrors++}}
    if prev.Screen==1 {
     p.verifyEvents(prev,s)
+    p.verifyExpectedCollision(prev,s)
     if s.Screen==1 && s.Bank==prev.Bank{
      p.BoardAge++
      if s.Phase!=(prev.Phase+1)%8 {p.PhaseErrors++}
@@ -129,7 +130,8 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
   if s.Dest==0x20+g.A&&s.Phase==0 {
    p.Laps++;p.RNG=p.RNG*1664525+1013904223
    p.Risk=(p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
-   if p.Policy=="stress" {
+   if p.Policy=="expert" {p.Risk=false;p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
+   }else if p.Policy=="stress" {
     // Directed stress mix: risk-heavy, safe, deliberately late and outer hazards.
     p.Risk=p.Laps%5!=0;p.FirstTurn=p.Laps%13!=0;p.ThirdTurn=p.Laps%26!=0;p.Late=!p.FirstTurn
    }else{
@@ -174,6 +176,39 @@ func(p *Probe) verifyRender(prev,s State){
  }else{p.PositionChecks++;if s.G1Ptr!=0{p.PositionErrors++}}
  if straight || prev.Cargo<2 {p.PositionChecks++;if s.M0Ptr!=99{p.PositionErrors++}}
  if straight || prev.Cargo<3 {p.PositionChecks++;if s.M1Ptr!=99{p.PositionErrors++}}
+}
+func(p *Probe) verifyExpectedCollision(prev,s State){
+ if s.Screen==1 && s.Bank!=prev.Bank{return}
+ if prev.Flash>1{return}
+ cargo:=prev.Cargo
+ if prev.Phase==7{
+  if (prev.Dest==0x56||prev.Dest==0x89||prev.Dest==0x8b)&&cargo<3{cargo++}
+  if prev.Dest==0x5d||prev.Dest==0x8e{cargo=0}
+ }
+ want:=0
+ for i:=0;i<=cargo;i++{
+  h:=s.H[i*2]
+  if h==0x2c||(h==0x8a&&s.Clock&127>=s.Gate){want=i+1;break}
+ }
+ p.ExpectedCollisionChecks++
+ actual:=0;if s.Flash==24&&prev.Flash!=24{actual=s.Crash}
+ if want!=actual{p.ExpectedCollisionErrors++}
+}
+func(p *Probe) verifyHUD(s State){
+ font:=[][]int{{7,5,5,5,7},{2,6,2,2,7},{6,1,7,4,7},{6,1,3,1,6},{5,5,7,1,1},{7,4,6,1,6},{3,4,7,5,7},{7,1,2,2,2},{7,5,7,5,7},{7,5,7,1,6}}
+ rev:=func(x int)int{return (x&4)>>2|(x&2)|(x&1)<<2}
+ pair:=func(a,b,row int,reversed bool)int{
+  x,y:=font[a][row],font[b][row]
+  if reversed{return rev(x)|(rev(y)<<4)};return x<<5|y<<1
+ }
+ vals:=[]int{s.Score/1000,s.Score/100%10,s.Score/10%10,s.Score%10,s.High/1000,s.High/100%10,s.High/10%10,s.High%10}
+ pip:=[]int{0,0x10,0x30,0x70}
+ for row:=0;row<5;row++{
+  expect:=[]int{pip[s.Lives],pair(vals[0],vals[1],row,false),pair(vals[2],vals[3],row,true),pip[s.Cargo],pair(vals[4],vals[5],row,false),pair(vals[6],vals[7],row,true)}
+  for col,v:=range expect{p.HudChecks++;if p.read(0x90+5*col+row)!=v{p.HudErrors++}}
+  level:=0;if s.Screen==1{level=font[s.Level][row]<<5}
+  p.HudChecks++;if p.read(0xbe+row)!=level{p.HudErrors++}
+ }
 }
 func(p *Probe) verifyEvents(prev,s State){
  if s.Flash==24&&prev.Flash!=24{
@@ -289,7 +324,7 @@ func main(){
    pc:=uint64(v.CPU.PC.Value())
    if pc==sym["WaitBlank"] && blankSeen!=p.Count {
     cur:=p.state();p.Rendered=cur;p.RenderSamples++
-    actual,e:=v.Mem.Peek(0xfff5);check(e);p.BankChecks++;if int(actual)!=cur.Bank{p.BankErrors++};if p.read(0xf9)!=0xa5{p.GuardErrors++}
+    actual,e:=v.Mem.Peek(0xfff5);check(e);p.BankChecks++;if int(actual)!=cur.Bank{p.BankErrors++};if p.read(0xf9)!=0xa5{p.GuardErrors++};p.verifyHUD(cur)
     if cur.Screen==1{p.verifyRender(cur,cur)}else if cur.G0Ptr!=0||cur.G1Ptr!=0||cur.M0Ptr!=99||cur.M1Ptr!=99{p.PositionErrors++}
     if cur.Mode>0 && cur.Mode<128 {p.CopyFrames++} else if cur.Mode==128 {p.IndividualFrames++;if cur.Cargo>1 {p.FallbackFrames++}}
     val,e:=v.Mem.Peek(0x284);check(e);if int(val)<p.MinBlankTimer{p.MinBlankTimer=int(val)};p.BlankSamples++;blankSeen=p.Count
@@ -307,8 +342,8 @@ func main(){
  }
  csvw.Flush();check(csvw.Error());check(z.Close());check(f.Close())
  result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles}
- result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore
+ result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["expected_collision_checks"]=p.ExpectedCollisionChecks;result["expected_collision_errors"]=p.ExpectedCollisionErrors;result["hud_checks"]=p.HudChecks;result["hud_errors"]=p.HudErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore
  if audio!=nil{check(audio.Out.Flush());result["audio_samples"]=audio.Samples;result["audio_nonzero"]=audio.Nonzero}
  j,e:=json.MarshalIndent(result,"","  ");check(e);check(os.WriteFile(filepath.Join(out,policy+".json"),j,0644));fmt.Println(string(j))
- if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.GuardErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 {os.Exit(2)}
+ if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.GuardErrors+p.ExpectedCollisionErrors+p.HudErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 || (p.Policy=="expert" && (len(p.Levels)!=9 || p.GameOvers!=0)) {os.Exit(2)}
 }
