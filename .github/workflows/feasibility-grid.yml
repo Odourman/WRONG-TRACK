@@ -8,7 +8,7 @@ permissions:
 jobs:
   grid:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Native assembler and Stella
@@ -24,7 +24,6 @@ jobs:
           python3 lab/pack.py
           sha256sum lab/evidence/WRONG_TRACK_GRID_NTSC.bin | tee lab/evidence/SHA256.txt
       - name: Real Stella gameplay capture
-        continue-on-error: true
         shell: bash
         run: |
           set -euxo pipefail
@@ -54,7 +53,6 @@ jobs:
             ffmpeg -hide_banner -loglevel error -ss "$sec" -i lab/evidence/gameplay.mp4 -frames:v 1 "lab/evidence/frame_${sec}.png"
           done
       - name: Gopher2600 frame stepped emulator test
-        continue-on-error: true
         shell: bash
         run: |
           set -euxo pipefail

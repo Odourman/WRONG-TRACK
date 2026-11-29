@@ -59,10 +59,10 @@ Frame:
         jsr Render
         lda Armed
         beq NotArmed
-        lda #$82
+        lda #$84
         bne SetBG
 NotArmed:
-        lda #$02
+        lda #$00
 SetBG:
         ldx Flash
         beq NoFlash
@@ -105,7 +105,7 @@ Top:
         bne Top
         lda MarkColor,y
         sta COLUPF
-        ldx #2
+        ldx #3
 Upper:
         sta WSYNC
         lda MarkA0,y
@@ -131,7 +131,7 @@ Upper:
         bne Upper
         lda #$1E
         sta COLUPF
-        ldx #6
+        ldx #4
 Body:
         sta WSYNC
         lda Buf+0,y
@@ -155,9 +155,9 @@ Body:
         sta PF2
         dex
         bne Body
-        lda #$C8
+        lda MarkColorB,y
         sta COLUPF
-        ldx #2
+        ldx #3
 Lower:
         sta WSYNC
         lda MarkB0,y
@@ -349,17 +349,12 @@ Crash:
 Render:
         ldy #11
 ClearBuf:
-        lda Vertical0,y
+        lda #0
         sta Buf+0,y
-        lda Vertical1,y
         sta Buf+12,y
-        lda Vertical2,y
         sta Buf+24,y
-        lda Vertical3,y
         sta Buf+36,y
-        lda Vertical4,y
         sta Buf+48,y
-        lda Vertical5,y
         sta Buf+60,y
         dey
         bpl ClearBuf
@@ -492,6 +487,8 @@ CarMask:
         .byte $40,$80,$20,$08,$02,$01,$04,$10,$40,$10,$40,$80,$20,$08,$02,$01
 MarkColor:
         .byte $08,$08,$46,$08,$08,$08,$08,$08,$86,$08,$08,$08
+MarkColorB:
+        .byte $08,$08,$C8,$08,$08,$C8,$08,$08,$08,$08,$08,$08
 Points:
         .byte $00,$01,$04,$09
 CargoBar:
