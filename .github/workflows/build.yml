@@ -11,15 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build DASM 2.20.12
+      - name: Build pinned DASM source
         run: |
-          git clone --depth 1 --branch 2.20.12 https://github.com/cprieto/dasm.git /tmp/dasm-src || git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
+          git clone https://github.com/cprieto/dasm.git /tmp/dasm-src
+          git -C /tmp/dasm-src checkout 2fa8541440f3d96cdeb256489a2a7aa6ece5d53
           make -C /tmp/dasm-src/src
       - name: Build exact-size regional ROMs
         run: python3 tools/build.py --dasm /tmp/dasm-src/src/dasm
-      - name: Download Gopher2600
+      - name: Download Gopher2600 0.57.2
         run: |
-          curl -L --fail --retry 3 -o /tmp/gopher2600 https://github.com/JetSetIlly/Gopher2600/releases/download/v0.57.2/gopher2600-linux-amd64
+          curl -L --fail --retry 3 -o /tmp/gopher2600 https://github.com/JetSetIlly/Gopher2600/releases/download/v0.57.2/gopher2600_linux_amd64
           chmod +x /tmp/gopher2600
       - name: Run bounded normal-input gameplay profiles
         run: python3 tools/test_gopher.py --gopher /tmp/gopher2600
