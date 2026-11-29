@@ -51,7 +51,13 @@ Cell=$F0
 Tmp=$F1
 Tmp2=$F2
 Row=$F3
+DeliveryFlash=$F8
 Slot=$F9
+        IFCONST PFONLY
+STRIDE=6
+        ELSE
+STRIDE=5
+        ENDIF
 ColorPtr=$F4
 HeadX=$F6
 CarX=$F7
@@ -91,9 +97,9 @@ Frame:
         sta COLUP1
         lda #0
         sta COLUBK
-        lda Armed
+        lda DeliveryFlash
         beq BGReady
-        lda #$82
+        lda #$C2
         sta COLUBK
 BGReady:
         lda Flash
@@ -119,6 +125,9 @@ WaitBlank:
         sta VBLANK
         ldy #0
         ldx Map,y
+        bmi BeginStatic
+        jmp DRow
+BeginStatic:
         jmp SRow
 SRow:
         sta WSYNC
@@ -139,19 +148,15 @@ SRow:
         sta PF1
         lda Rail5,y
         sta PF2
+        sta WSYNC
         lda (ColorPtr),y
         sta COLUPF
-        sta WSYNC
         lda Rail0,y
         sta PF0
         lda Rail1,y
         sta PF1
         lda Rail2,y
         sta PF2
-        nop
-        nop
-        nop
-        nop
         nop
         nop
         nop
@@ -226,51 +231,48 @@ DRow:
         sta GRP0
         lda G1
         sta GRP1
-        lda Dyn+0,x
+        lda Dyn+0*STRIDE,x
         sta PF0
-        lda Dyn+6,x
+        lda Dyn+1*STRIDE,x
         sta PF1
-        lda Dyn+12,x
+        lda Dyn+2*STRIDE,x
         sta PF2
         nop
-        lda Dyn+18,x
+        lda Dyn+3*STRIDE,x
         sta PF0
-        lda Dyn+24,x
+        lda Dyn+4*STRIDE,x
         sta PF1
-        lda Dyn+30,x
+        lda Dyn+5*STRIDE,x
         sta PF2
-        lda (ColorPtr),y
-        sta COLUPF
         sta WSYNC
-        lda Dyn+0,x
+        lda #$CA
+        sta COLUPF
+        lda Dyn+0*STRIDE,x
         sta PF0
-        lda Dyn+6,x
+        lda Dyn+1*STRIDE,x
         sta PF1
-        lda Dyn+12,x
+        lda Dyn+2*STRIDE,x
         sta PF2
         nop
         nop
         nop
         nop
-        nop
-        nop
-        nop
-        lda Dyn+18,x
+        lda Dyn+3*STRIDE,x
         sta PF0
-        lda Dyn+24,x
+        lda Dyn+4*STRIDE,x
         sta PF1
-        lda Dyn+30,x
+        lda Dyn+5*STRIDE,x
         sta PF2
         iny
         lda (G0Ptr),y
         sta G0
         dey
         sta WSYNC
-        lda Dyn+0,x
+        lda Dyn+0*STRIDE,x
         sta PF0
-        lda Dyn+6,x
+        lda Dyn+1*STRIDE,x
         sta PF1
-        lda Dyn+12,x
+        lda Dyn+2*STRIDE,x
         sta PF2
         nop
         nop
@@ -279,22 +281,22 @@ DRow:
         nop
         nop
         nop
-        lda Dyn+18,x
+        lda Dyn+3*STRIDE,x
         sta PF0
-        lda Dyn+24,x
+        lda Dyn+4*STRIDE,x
         sta PF1
-        lda Dyn+30,x
+        lda Dyn+5*STRIDE,x
         sta PF2
         iny
         lda (G1Ptr),y
         sta G1
         dey
         sta WSYNC
-        lda Dyn+0,x
+        lda Dyn+0*STRIDE,x
         sta PF0
-        lda Dyn+6,x
+        lda Dyn+1*STRIDE,x
         sta PF1
-        lda Dyn+12,x
+        lda Dyn+2*STRIDE,x
         sta PF2
         nop
         nop
@@ -303,11 +305,11 @@ DRow:
         nop
         nop
         nop
-        lda Dyn+18,x
+        lda Dyn+3*STRIDE,x
         sta PF0
-        lda Dyn+24,x
+        lda Dyn+4*STRIDE,x
         sta PF1
-        lda Dyn+30,x
+        lda Dyn+5*STRIDE,x
         sta PF2
         iny
         cpy #48
@@ -324,7 +326,7 @@ VisibleEnd:
         sta WSYNC
         lda #2
         sta VBLANK
-        lda #33
+        lda #35
         sta TIM64T
         jsr Update
 WaitOver:
@@ -360,6 +362,7 @@ Init:
         sta Clock
         sta Flash
         sta CrashKind
+        sta DeliveryFlash
         rts
 Update:
         lda SWCHB
@@ -368,6 +371,10 @@ Update:
         jmp Init
 NoReset:
         inc Clock
+        lda DeliveryFlash
+        beq NoDeliveryDec
+        dec DeliveryFlash
+NoDeliveryDec:
         lda Flash
         beq NoDec
         dec Flash
@@ -436,6 +443,10 @@ NodeEvents:
         cmp #$8E
         bne CheckCollision
 Deliver:
+        lda Cargo
+        beq CheckCollision
+        lda #12
+        sta DeliveryFlash
         ldx Cargo
         lda Points,x
         clc
@@ -574,16 +585,19 @@ ClearMap:
         sta NUSIZ1
         lda #>RailColor
         sta ColorPtr+1
+        ldx Armed
         lda Clock
         and #$7F
         cmp #112
         bcc GateOpen
-        lda #<RailColorClosed
-        jmp ColorReady
+        inx
+        inx
 GateOpen:
-        lda #<RailColor
-ColorReady:
+        lda ColorOffsets,x
         sta ColorPtr
+        IFNCONST PFONLY
+        jsr MakeHud
+        ENDIF
         lda #>Shape0
         sta G0Ptr+1
         lda #>Shape1
@@ -648,8 +662,28 @@ CopyCoord:
         sta G1Ptr
         jmp Position
 Fallback:
+        IFCONST PFONLY
         lda #2
         sta Idx
+        ELSE
+        ; Independent first wagon on P1 when geometry cannot use NUSIZ.
+        lda #$80
+        sta Mode
+        ldx #2
+        jsr Coord
+        lda ObjX
+        sta CarX
+        lda #48
+        sec
+        sbc ObjY
+        sta G1Ptr
+        lda #4
+        sta Idx
+        lda Cargo
+        cmp #2
+        bcs CarLoop
+        jmp Position
+        ENDIF
 CarLoop:
         ldx Idx
         jsr Coord
@@ -678,6 +712,33 @@ Position:
         sta WSYNC
         sta HMOVE
         rts
+MakeHud:
+        lda #0
+        sta Map
+        sta Map+1
+        ldx Lives
+        lda HudLives,x
+        sta Dyn
+        lda #0
+        sta Dyn+STRIDE
+        lda Score
+        lsr
+        lsr
+        lsr
+        lsr
+        lsr
+        tax
+        lda HudBars,x
+        sta Dyn+2*STRIDE
+        lda #0
+        sta Dyn+3*STRIDE
+        sta Dyn+4*STRIDE
+        ldx Cargo
+        lda HudCargo,x
+        sta Dyn+5*STRIDE
+        lda #1
+        sta Slots
+        rts
 PositionX:
         sta WSYNC
         sec
@@ -702,17 +763,17 @@ DrawCarRow:
         sta Map,y
         inc Slots
         lda Rail0,y
-        sta Dyn+0,x
+        sta Dyn+0*STRIDE,x
         lda Rail1,y
-        sta Dyn+6,x
+        sta Dyn+1*STRIDE,x
         lda Rail2,y
-        sta Dyn+12,x
+        sta Dyn+2*STRIDE,x
         lda Rail3,y
-        sta Dyn+18,x
+        sta Dyn+3*STRIDE,x
         lda Rail4,y
-        sta Dyn+24,x
+        sta Dyn+4*STRIDE,x
         lda Rail5,y
-        sta Dyn+30,x
+        sta Dyn+5*STRIDE,x
 GotSlot:
         stx Slot
         ldy Cell
@@ -779,13 +840,23 @@ Rail3:
         .byte $00,$00,$f0,$00,$00,$00,$f0,$00,$00,$00,$f0,$00,$00,$00,$00,$00
         align 256
 RailColor:
-        .byte $08,$08,$08,$08,$08,$1a,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
-        .byte $08,$1a,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$86
+        .byte $08,$08,$08,$08,$08,$08,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
+        .byte $08,$08,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$86
+        .byte $08,$08,$08,$86,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08
+RailColorArmed:
+        .byte $08,$08,$08,$08,$08,$1e,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
+        .byte $08,$1e,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$86
         .byte $08,$08,$08,$86,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08
 RailColorClosed:
-        .byte $08,$08,$08,$08,$08,$1a,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
-        .byte $08,$1a,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$46
+        .byte $08,$08,$08,$08,$08,$08,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
+        .byte $08,$08,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$46
         .byte $08,$08,$08,$86,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08
+RailColorClosedArmed:
+        .byte $08,$08,$08,$08,$08,$1e,$08,$46,$08,$08,$08,$08,$08,$08,$08,$08
+        .byte $08,$1e,$08,$c8,$08,$08,$08,$86,$08,$08,$08,$08,$08,$86,$08,$46
+        .byte $08,$08,$08,$86,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08,$08
+ColorOffsets:
+        .byte <RailColor,<RailColorArmed,<RailColorClosed,<RailColorClosedArmed
         align 256
 Rail4:
         .byte $00,$00,$00,$00,$00,$00,$ff,$f2,$02,$02,$ff,$02,$02,$02,$02,$02
@@ -795,14 +866,27 @@ Rail5:
         .byte $00,$00,$00,$00,$00,$00,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02
         .byte $02,$02,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02,$02,$02,$03,$02
         .byte $02,$02,$03,$02,$02,$02,$03,$02,$02,$02,$03,$00,$00,$00,$00,$00
+        IFCONST PFONLY
 CellCol:
         .byte $00,$00,$00,$00,$06,$06,$06,$06,$06,$06,$06,$06,$0c,$0c,$0c,$0c
         .byte $0c,$0c,$0c,$0c,$12,$12,$12,$12,$18,$18,$18,$18,$18,$18,$18,$18
         .byte $1e,$1e,$1e,$1e,$1e,$1e,$1e,$1e
+        ELSE
+CellCol:
+        .byte $00,$00,$00,$00,$05,$05,$05,$05,$05,$05,$05,$05,$0a,$0a,$0a,$0a
+        .byte $0a,$0a,$0a,$0a,$0f,$0f,$0f,$0f,$14,$14,$14,$14,$14,$14,$14,$14
+        .byte $19,$19,$19,$19,$19,$19,$19,$19
+        ENDIF
 CellMask:
         .byte $10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01,$01,$02,$04,$08
         .byte $10,$20,$40,$80,$10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01
         .byte $01,$02,$04,$08,$10,$20,$40,$80
+HudLives:
+        .byte $00,$10,$50,$d0
+HudCargo:
+        .byte $00,$01,$05,$15
+HudBars:
+        .byte $00,$01,$03,$07,$0f,$1f,$3f,$7f
 Points:
         .byte $00,$01,$04,$09
 CopyModes:
@@ -821,7 +905,7 @@ Shape1:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        .byte $7e,$66,$24,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $7e,$7e,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00
