@@ -1,0 +1,66 @@
+name: NTSC gameplay capture
+on:
+  push:
+    branches: [capture/ntsc-longplay-20261129]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install emulator and capture tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stella xvfb xdotool ffmpeg pulseaudio
+      - name: Capture actual NTSC gameplay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p capture
+          sha256sum build/rom/WRONG_TRACK_NTSC.bin | tee capture/ROM_SHA256.txt
+          test "$(stat -c%s build/rom/WRONG_TRACK_NTSC.bin)" = 16384
+          Xvfb :99 -screen 0 800x600x24 -ac >capture/xvfb.log 2>&1 &
+          export DISPLAY=:99
+          sleep 2
+          pulseaudio --start --exit-idle-time=-1 || true
+          pactl load-module module-null-sink sink_name=gamecapture
+          pactl set-default-sink gamecapture
+          export PULSE_SINK=gamecapture
+          /usr/games/stella -fullscreen 1 -video software -sound 1 -format NTSC -type F6 build/rom/WRONG_TRACK_NTSC.bin >capture/stella.log 2>&1 &
+          EMU=$!
+          sleep 5
+          kill -0 "$EMU"
+          WIN=$(xdotool search --onlyvisible --pid "$EMU" | tail -1)
+          xdotool windowfocus "$WIN"
+          xdotool mousemove 799 599
+          ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -f pulse -i gamecapture.monitor -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 128k -t 120 capture/WRONG_TRACK_NTSC_LONGPLAY.mp4 >capture/ffmpeg.log 2>&1 &
+          REC=$!
+          python3 - <<'PY' | tee capture/input_log.txt
+          import subprocess,time,random
+          def key(name,seconds=.065):
+              subprocess.run(['xdotool','keydown',name],check=True)
+              time.sleep(seconds)
+              subprocess.run(['xdotool','keyup',name],check=True)
+          start=time.monotonic()
+          rng=random.Random(20261129)
+          time.sleep(2)
+          key('space')
+          for i in range(155):
+              if time.monotonic()-start > 115: break
+              # Ordinary joystick input only, no RAM writes. Multiple play attempts.
+              k=rng.choice(['Up','Down','Down','Up'])
+              key(k,rng.choice([.08,.16,.28]))
+              key('space')
+              print(round(time.monotonic()-start,3),k,'FIRE',flush=True)
+              time.sleep(rng.uniform(.25,.48))
+          PY
+          wait "$REC"
+          kill "$EMU" || true
+          ffprobe -v error -show_format -show_streams capture/WRONG_TRACK_NTSC_LONGPLAY.mp4 >capture/ffprobe.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wrong-track-ntsc-longplay
+          path: capture/
