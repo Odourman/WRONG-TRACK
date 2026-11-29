@@ -1,0 +1,45 @@
+name: Archive verified production P4a evidence
+on:
+  push:
+    branches: [production/h4-arcade-evidence-20261130]
+    paths: ['.github/workflows/production-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact verified artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          P=production/final-evidence/P4a
+          mkdir -p "$P"
+          gh run download 46325298335 -n production-native -D "$P/native"
+          gh run download 46325298326 -n production-stella -D "$P/stella"
+          for policy in directed stress expert; do gh run download 46325298330 -n "production-$policy" -D "$P/$policy"; done
+          python - <<'PY'
+          import pathlib,hashlib,json
+          p=pathlib.Path('production/final-evidence/P4a')
+          target='88c1ec32e305401f782fbcfe239436176dddf0359bc21ce5e22ddc754ec4947e'
+          for mode in ['native','stella','directed','stress','expert']:
+              r=p/mode/'evidence/WRONG_TRACK_NTSC.bin'
+              assert r.stat().st_size==16384
+              assert hashlib.sha256(r.read_bytes()).hexdigest()==target
+          for mode,count in [('directed',18000),('stress',100000),('expert',16000)]:
+              j=json.loads((p/mode/'evidence'/f'{mode}.json').read_text())
+              assert j['active_frames']==count and j['rom_sha256']==target
+              assert j['raster_histogram']=={'262':count}
+              assert set(j['all_raster_histogram'])=={'262'}
+              assert all(v==0 for k,v in j.items() if k.endswith('_errors'))
+          files=sorted(x for x in p.rglob('*') if x.is_file())
+          (p/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+str(x.relative_to(p))+'\n' for x in files))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$P"
+          git commit -m "Archive P4a native ROM and actual emulator acceptance evidence"
+          git push origin HEAD:production/h4-arcade-evidence-20261130
