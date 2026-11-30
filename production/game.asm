@@ -1209,11 +1209,11 @@ PosLoop:
         sta HMP0,x
         sta RESP0,x
         rts
-        align 256
 EngineColors:
         .byte $1E,$1E,$26,$A8
 WagonColors:
         .byte $C8,$C8,$3A,$9A
+        align 256
         include "production/tables.inc"
         org $FFF5
         .byte BANK
