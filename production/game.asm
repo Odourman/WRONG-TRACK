@@ -934,7 +934,8 @@ RenderActive:
 WideHead:
         lda #1
         sta HeadWide
-        lda #$35
+        ; Keep one clean locomotive instead of tiled duplicate copies.
+        lda #$30
         sta NUSIZ0
 HeadCoord:
         ldx #0
@@ -1038,7 +1039,7 @@ Position:
         beq NormalHeadX
         lda HeadX
         sec
-        sbc #5
+        sbc #3
         jmp HeadPosition
 NormalHeadX:
         lda HeadX

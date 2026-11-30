@@ -99,7 +99,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
     }else if s.Screen==1 {
      p.LevelChanges++;p.BoardAge=0
      want:=prev.Level+1;if want>9{want=9}
-     if s.Level!=want||s.Bank!=(prev.Bank+1)&3||s.H[0]!=0x23||s.Dest!=0x24||s.Cargo!=0||s.Phase!=0||prev.Delivered!=2 {p.ScoreErrors++}
+     if s.Level!=want||s.Bank!=((s.Level-1)&1)||s.H[0]!=0x23||s.Dest!=0x24||s.Cargo!=0||s.Phase!=0||prev.Delivered!=2 {p.ScoreErrors++}
     }
     if s.Cargo>prev.Cargo {p.Grows++;p.PickupChecks++;if s.Cargo!=prev.Cargo+1||s.Phase!=0||(s.H[0]!=0x56&&s.H[0]!=0x89&&s.H[0]!=0x8b){p.PickupErrors++}}
     if s.Cargo<prev.Cargo {p.Shrinks++}
@@ -134,7 +134,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    p.Risk=(p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
    switch p.Policy {
    case "expert":
-    p.Risk=false;p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
+    p.Risk=(p.Lives>=2&&p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
    case "cautious":
     p.Risk=false;p.FirstTurn=true;p.ThirdTurn=true;p.Late=p.Laps%7==0
    case "aggressive":
@@ -284,13 +284,13 @@ func(v *Video) checkPixels(){
  engineColors:=[]signal.ColorSignal{0x1e,0x1e,0x26,0xa8}
  wagonColors:=[]signal.ColorSignal{0xc8,0xc8,0x3a,0x9a}
  engineColor:=engineColors[s.Bank];wagonColor:=wagonColors[s.Bank]
- x,y:=coord(s,0);head:=[]int{0x38,0x7c,0x54};width:=1
- if s.HeadWide!=0{head=[]int{0x18,0x7e,0xdb};width=2;x-=4}
+ x,y:=coord(s,0);head:=[]int{0x38,0x3c,0x7e,0x7e,0x3c,0x66};width:=1
+ if s.HeadWide!=0{head=[]int{0x02,0x06,0xe7,0xff,0xfe,0xaa};x-=3}
  if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
  objs=append(objs,Obj{x,y,engineColor,head,0,"P0",width})
  for i:=1;i<=s.Cargo;i++{
   x,y=coord(s,i*2)
-  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,wagonColor,[]int{0x7e,0xa5,0x7e},0,"P1",1})}else{
+  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,wagonColor,[]int{0xfe,0x81,0x81,0x81,0xff,0x54},0,"P1",1})}else{
    color:=engineColor;name:="M0";if i==3{color=wagonColor;name="M1"}
    objs=append(objs,Obj{x,y,color,[]int{255,255},1,name,1})
   }

@@ -1,0 +1,86 @@
+{
+  "scenes": {
+    "old_active_bank2": {
+      "rail_pixels": 31562,
+      "green_fill_pixels": 355687,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "old_active_bank3": {
+      "rail_pixels": 806,
+      "green_fill_pixels": 17750,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "fixed_level1": {
+      "rail_pixels": 157157,
+      "green_fill_pixels": 4477,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "fixed_level2": {
+      "rail_pixels": 155989,
+      "green_fill_pixels": 3749,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "fixed_active_forced2": {
+      "rail_pixels": 157157,
+      "green_fill_pixels": 4477,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "fixed_active_forced3": {
+      "rail_pixels": 157157,
+      "green_fill_pixels": 4477,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "title": {
+      "rail_pixels": 806,
+      "green_fill_pixels": 17646,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    },
+    "gameover": {
+      "rail_pixels": 32316,
+      "green_fill_pixels": 17488,
+      "shape": [
+        495,
+        810,
+        3
+      ]
+    }
+  },
+  "checks": {
+    "negative_bank2_is_not_map0": 0.5979922683626387,
+    "negative_bank3_is_not_map0": 0.6086569397680509,
+    "fixed_active_bank2_matches_map0": 1.0,
+    "fixed_active_bank3_matches_map0": 1.0,
+    "level1_vs_level2_difference": 0.13680009976306273,
+    "title_vs_map0": 0.6086569397680509,
+    "gameover_vs_map0": 0.5973438084549195
+  },
+  "pass": true
+}

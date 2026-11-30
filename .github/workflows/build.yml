@@ -1,7 +1,7 @@
 name: Build NTSC F6 ROM
 on:
   push:
-    branches: [main, development/gameplay-reconstruction-20261129]
+    branches: [main, development/gameplay-reconstruction-20261129, production/romdev-iv-critical-bank-graphics-20261130]
   pull_request:
     branches: [main]
 permissions:
