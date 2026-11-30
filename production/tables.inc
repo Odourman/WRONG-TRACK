@@ -87,8 +87,8 @@ HudCargo:
         .byte $00,$10,$30,$70
 Points:
         .byte $00,$10,$40,$90
-RiskBonus:
-        .byte $00,$10,$20,$30
+RiskPoints:
+        .byte $00,$20,$60,$20
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -246,8 +246,8 @@ HudCargo:
         .byte $00,$10,$30,$70
 Points:
         .byte $00,$10,$40,$90
-RiskBonus:
-        .byte $00,$10,$20,$30
+RiskPoints:
+        .byte $00,$20,$60,$20
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -405,8 +405,8 @@ HudCargo:
         .byte $00,$10,$30,$70
 Points:
         .byte $00,$10,$40,$90
-RiskBonus:
-        .byte $00,$10,$20,$30
+RiskPoints:
+        .byte $00,$20,$60,$20
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -564,8 +564,8 @@ HudCargo:
         .byte $00,$10,$30,$70
 Points:
         .byte $00,$10,$40,$90
-RiskBonus:
-        .byte $00,$10,$20,$30
+RiskPoints:
+        .byte $00,$20,$60,$20
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
