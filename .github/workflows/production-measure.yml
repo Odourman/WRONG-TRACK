@@ -1,7 +1,7 @@
 name: WRONG TRACK production measured gameplay
 on:
   push:
-    branches: [production/p5-locomotive-20261130]
+    branches: [production/p5-locomotive-20261130, production/romdev-iii-final-polish-20261130]
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,14 @@ jobs:
             count: 100000
           - policy: expert
             count: 16000
+          - policy: novice
+            count: 18000
+          - policy: cautious
+            count: 16000
+          - policy: aggressive
+            count: 18000
+          - policy: random
+            count: 18000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -56,3 +64,4 @@ jobs:
         with:
           name: production-${{ matrix.policy }}
           path: production/
+

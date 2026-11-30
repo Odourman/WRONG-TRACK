@@ -54,6 +54,7 @@ HudReverse=$BC
 HeadDir=$BD
 LevelGlyph=$BE
 HeadWide=$C3
+RiskAward=$C4
 M0Ptr=$86
 M1Ptr=$88
 M0G=$8A
@@ -127,18 +128,29 @@ Frame:
         lda #43
         sta TIM64T
         jsr Render
-        lda #$1E
+        ldx Bank
+        lda EngineColors,x
         sta COLUP0
-        lda #$C8
+        lda WagonColors,x
         sta COLUP1
         lda BoardBG
         sta COLUBK
         lda GameState
         cmp #1
-        bne NoFlash
+        beq ActiveScene
+        lda #0
+        sta COLUBK
+        jmp NoFlash
+ActiveScene:
         lda DeliveryFlash
         beq BGReady
+        lda RiskAward
+        beq NormalDeliveryFlash
+        lda #$E8
+        bne SetDeliveryFlashColor
+NormalDeliveryFlash:
         lda #$C0
+SetDeliveryFlashColor:
         sta COLUBK
 BGReady:
         lda Flash
@@ -484,6 +496,7 @@ Init:
         sta Flash
         sta CrashKind
         sta DeliveryFlash
+        sta RiskAward
         jmp InitPath
 InitPath:
         lda #$23
@@ -540,6 +553,9 @@ ActiveUpdate:
         lda DeliveryFlash
         beq NoDeliveryDec
         dec DeliveryFlash
+        bne NoDeliveryDec
+        lda #0
+        sta RiskAward
 NoDeliveryDec:
         lda Flash
         beq NoDec
@@ -609,15 +625,20 @@ Shift:
 NodeEvents:
         lda Hist
         cmp #$56
-        beq Pickup
+        beq PickupEvent
         cmp #$89
-        beq Pickup
+        beq PickupEvent
         cmp #$8B
-        beq Pickup
+        beq PickupEvent
         cmp #$5D
-        beq Deliver
+        beq DeliveryEvent
         cmp #$8E
-        bne CheckCollision
+        beq DeliveryEvent
+        jmp CheckCollision
+PickupEvent:
+        jmp Pickup
+DeliveryEvent:
+        jmp Deliver
 Deliver:
         lda Cargo
         bne HasDelivery
@@ -625,7 +646,25 @@ Deliver:
 HasDelivery:
         lda #12
         sta DeliveryFlash
+        lda Hist
+        cmp #$8E
+        beq RiskDelivery
+        lda #0
+        sta RiskAward
+        jmp DeliveryClassReady
+RiskDelivery:
+        lda #1
+        sta RiskAward
+        lda #18
+        sta DeliveryFlash
+DeliveryClassReady:
+        lda RiskAward
+        beq SafeDeliverySound
+        lda #5
+        bne DeliverySoundReady
+SafeDeliverySound:
         lda #2
+DeliverySoundReady:
         sta Sfx
         lda #20
         sta SfxTimer
@@ -642,7 +681,28 @@ HasDelivery:
         sta Score
 ScoreOK:
         sta ScoreHi
+        lda RiskAward
+        bne ApplyRiskBonus
         cld
+        jmp ScoreBaseReady
+ApplyRiskBonus:
+        ldx Cargo
+        sed
+        clc
+        lda Score
+        adc RiskBonus,x
+        sta Score
+        lda ScoreHi
+        adc #0
+        bcc RiskBonusReady
+        lda #$99
+        sta Score
+        lda #$99
+RiskBonusReady:
+        sta ScoreHi
+        cld
+ScoreBaseReady:
+        lda ScoreHi
         cmp HighHi
         bcc HighDone
         bne NewHigh
@@ -674,8 +734,9 @@ LevelCap:
         sec
         sbc #16
         sta GateWarn
+        inc Bank
         lda Bank
-        eor #1
+        and #3
         sta Bank
         jsr InitPath
         rts
@@ -1149,6 +1210,10 @@ PosLoop:
         sta RESP0,x
         rts
         align 256
+EngineColors:
+        .byte $1E,$1E,$26,$A8
+WagonColors:
+        .byte $C8,$C8,$3A,$9A
         include "production/tables.inc"
         org $FFF5
         .byte BANK

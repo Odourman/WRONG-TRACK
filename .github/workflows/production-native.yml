@@ -1,7 +1,7 @@
 name: WRONG TRACK production native build
 on:
   push:
-    branches: [production/p5-locomotive-20261130]
+    branches: [production/p5-locomotive-20261130, production/romdev-iii-final-polish-20261130]
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,4 @@ jobs:
         with:
           name: production-native
           path: production/
+
