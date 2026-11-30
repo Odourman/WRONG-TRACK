@@ -11,14 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Remove tracked legacy build output
-        run: rm -rf build
-      - name: Build DASM
-        run: |
-          git clone --depth 1 https://github.com/cprieto/dasm.git /tmp/dasm-src
-          make -C /tmp/dasm-src/src
+      - name: Verify pinned native DASM 2.20.14.1
+        run: sha256sum --check tools/DASM_SHA256.txt
       - name: Assemble and validate 16 KiB NTSC image
-        run: python3 tools/build.py --dasm /tmp/dasm-src/src/dasm
+        run: python3 tools/build.py --dasm tools/dasm
       - uses: actions/upload-artifact@v4
         with:
           name: wrong-track-ntsc-rom-and-source

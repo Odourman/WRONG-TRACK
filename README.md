@@ -4,10 +4,12 @@ A targeted NTSC correction candidate for Atari 2600, based on ROM Development II
 
 ## Build
 
-Requires native DASM. From the package root:
+The repository CI uses the included native DASM 2.20.14.1 binary and verifies its SHA-256. Locally, from the package root, use a compatible native DASM:
 
 ```sh
 DASM=/path/to/dasm bash production/build.sh
+# Or reproduce the GitHub Actions build:
+python3 tools/build.py --dasm tools/dasm
 ```
 
 The build assembles four 4 KiB F6 banks, compares repeat builds, concatenates them in bank order, and rejects a final image that is not exactly 16,384 bytes. The verified ROM is `production/evidence/WRONG_TRACK_NTSC.bin`.
