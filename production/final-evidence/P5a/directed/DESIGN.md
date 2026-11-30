@@ -1,0 +1,1 @@
+H4 exact base. Two route geometries, two presentation banks, 4 digit BCD score and session best, 3 deliveries per level, increasing gate closure, chuff and four event sounds. Up main, Down diverge, Fire toggles switch / starts. F6 switches at shared frame entry. H4 locomotive/car topology retained. Native build must prove timing before acceptance.

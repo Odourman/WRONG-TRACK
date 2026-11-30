@@ -1,0 +1,1 @@
+P2 directed: 18000 active, all 262, 12 switch edges, 38 deliveries, 24 three-wagon, 10 rear hits, 6 game overs, no logic/position/pixel/ghost errors; gate failed min SP 249. P3 replaces nested InitPath call with tail jump, adds guard at F9, new locomotive mask, darker two themes, tied rails, level digit, spaced title and late-row color latch. Full regressions required.

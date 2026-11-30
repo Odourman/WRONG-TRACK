@@ -1,0 +1,1 @@
+Visual experiment from P4a. Double-width P0 only on horizontal segments; independent 8px locomotive front on vertical segments, west reflection, same logical positions. M0/P1/M1 unchanged. Probe predicts raw 2x pixel mask and tests ghosts. Black night theme on first board. Do not promote without full regression.

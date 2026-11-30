@@ -1,0 +1,1788 @@
+------- FILE production/game.asm LEVEL 1 PASS 2
+      1  fffe					      processor	6502
+      2  fffe		       00 00	   VSYNC      =	$00
+      3  fffe		       00 01	   VBLANK     =	$01
+      4  fffe		       00 02	   WSYNC      =	$02
+      5  fffe		       00 04	   NUSIZ0     =	$04
+      6  fffe		       00 05	   NUSIZ1     =	$05
+      7  fffe		       00 06	   COLUP0     =	$06
+      8  fffe		       00 07	   COLUP1     =	$07
+      9  fffe		       00 08	   COLUPF     =	$08
+     10  fffe		       00 09	   COLUBK     =	$09
+     11  fffe		       00 0a	   CTRLPF     =	$0A
+     12  fffe		       00 0d	   PF0	      =	$0D
+     13  fffe		       00 0e	   PF1	      =	$0E
+     14  fffe		       00 0f	   PF2	      =	$0F
+     15  fffe		       00 10	   RESP0      =	$10
+     16  fffe		       00 11	   RESP1      =	$11
+     17  fffe		       00 1b	   GRP0       =	$1B
+     18  fffe		       00 1c	   GRP1       =	$1C
+     19  fffe		       00 1d	   ENAM0      =	$1D
+     20  fffe		       00 1e	   ENAM1      =	$1E
+     21  fffe		       00 20	   HMP0       =	$20
+     22  fffe		       00 21	   HMP1       =	$21
+     23  fffe		       00 2a	   HMOVE      =	$2A
+     24  fffe		       00 2b	   HMCLR      =	$2B
+     25  fffe		       02 80	   SWCHA      =	$0280
+     26  fffe		       02 82	   SWCHB      =	$0282
+     27  fffe		       00 0c	   INPT4      =	$0C
+     28  fffe		       02 84	   INTIM      =	$0284
+     29  fffe		       02 96	   TIM64T     =	$0296
+     30  fffe		       00 0b	   REFP0      =	$0B
+     31  fffe		       00 15	   AUDC0      =	$15
+     32  fffe		       00 16	   AUDC1      =	$16
+     33  fffe		       00 17	   AUDF0      =	$17
+     34  fffe		       00 18	   AUDF1      =	$18
+     35  fffe		       00 19	   AUDV0      =	$19
+     36  fffe		       00 1a	   AUDV1      =	$1A
+     37  fffe		       00 90	   Hud	      =	$90
+     38  fffe		       00 8e	   HudPtr     =	$8E
+     39  fffe		       00 ae	   GameState  =	$AE
+     40  fffe		       00 af	   Bank       =	$AF
+     41  fffe		       00 b0	   Level      =	$B0
+     42  fffe		       00 b1	   Delivered  =	$B1
+     43  fffe		       00 b2	   ScoreHi    =	$B2
+     44  fffe		       00 b3	   HighLo     =	$B3
+     45  fffe		       00 b4	   HighHi     =	$B4
+     46  fffe		       00 b5	   GateLimit  =	$B5
+     47  fffe		       00 b6	   GateWarn   =	$B6
+     48  fffe		       00 b7	   Sfx	      =	$B7
+     49  fffe		       00 b8	   SfxTimer   =	$B8
+     50  fffe		       00 b9	   HudTmp     =	$B9
+     51  fffe		       00 ba	   HudA       =	$BA
+     52  fffe		       00 bb	   HudB       =	$BB
+     53  fffe		       00 bc	   HudReverse =	$BC
+     54  fffe		       00 bd	   HeadDir    =	$BD
+     55  fffe		       00 be	   LevelGlyph =	$BE
+     56  fffe		       00 c3	   HeadWide   =	$C3
+     57  fffe		       00 86	   M0Ptr      =	$86
+     58  fffe		       00 88	   M1Ptr      =	$88
+     59  fffe		       00 8a	   M0G	      =	$8A
+     60  fffe		       00 8b	   M1G	      =	$8B
+     61  fffe		       00 8c	   M0X	      =	$8C
+     62  fffe		       00 8d	   M1X	      =	$8D
+     63  fffe		       00 d4	   Hist       =	$D4
+     64  fffe		       00 db	   Dest       =	$DB
+     65  fffe		       00 dc	   Phase      =	$DC
+     66  fffe		       00 dd	   Cargo      =	$DD
+     67  fffe		       00 de	   Score      =	$DE
+     68  fffe		       00 df	   Lives      =	$DF
+     69  fffe		       00 e0	   Armed      =	$E0
+     70  fffe		       00 e1	   FirePrev   =	$E1
+     71  fffe		       00 e2	   Flash      =	$E2
+     72  fffe		       00 e3	   Clock      =	$E3
+     73  fffe		       00 e4	   CrashKind  =	$E4
+     74  fffe		       00 e5	   Mode       =	$E5
+     75  fffe		       00 e6	   G0Ptr      =	$E6
+     76  fffe		       00 e8	   G1Ptr      =	$E8
+     77  fffe		       00 ea	   G0	      =	$EA
+     78  fffe		       00 eb	   G1	      =	$EB
+     79  fffe		       00 ec	   ObjX       =	$EC
+     80  fffe		       00 ed	   ObjY       =	$ED
+     81  fffe		       00 ee	   Idx	      =	$EE
+     82  fffe		       00 ef	   Slots      =	$EF
+     83  fffe		       00 f0	   Cell       =	$F0
+     84  fffe		       00 f1	   Tmp	      =	$F1
+     85  fffe		       00 f2	   Tmp2       =	$F2
+     86  fffe		       00 f3	   Row	      =	$F3
+     87  fffe		       00 f8	   DeliveryFlash =	$F8
+     88  fffe		       00 f9	   Slot       =	$F9
+     89  fffe		       00 f4	   ColorPtr   =	$F4
+     90  fffe		       00 f6	   HeadX      =	$F6
+     91  fffe		       00 f7	   CarX       =	$F7
+     92  f000					      org	$F000
+     93  f000				   Reset
+     94  f000		       78		      sei
+     95  f001		       d8		      cld
+     96  f002		       a2 ff		      ldx	#$FF
+     97  f004		       9a		      txs
+     98  f005		       a9 00		      lda	#0
+     99  f007		       a2 2c		      ldx	#$2C
+    100  f009				   ClearTIA
+    101  f009		       95 00		      sta	$00,x
+    102  f00b		       ca		      dex
+    103  f00c		       10 fb		      bpl	ClearTIA
+    104  f00e		       a2 7f		      ldx	#$7F
+    105  f010				   ClearRAM
+    106  f010		       95 80		      sta	$80,x
+    107  f012		       ca		      dex
+    108  f013		       10 fb		      bpl	ClearRAM
+    109  f015		       a9 a5		      lda	#$A5
+    110  f017		       85 f9		      sta	Slot
+    111  f019		       20 d0 f2 	      jsr	Init
+    112  f01c		       a9 00		      lda	#0
+    113  f01e		       85 ae		      sta	GameState
+    114  f020		       a9 03		      lda	#3
+    115  f022		       85 af		      sta	Bank
+    116  f024				   Frame
+    117  f024		       a6 af		      ldx	Bank
+    118  f026		       bd f6 ff 	      lda	$FFF6,x
+    119  f029		       a9 02		      lda	#2
+    120  f02b		       85 01		      sta	VBLANK
+    121  f02d		       85 00		      sta	VSYNC
+    122  f02f		       85 02		      sta	WSYNC
+    123  f031		       85 02		      sta	WSYNC
+    124  f033		       85 02		      sta	WSYNC
+    125  f035		       a9 00		      lda	#0
+    126  f037		       85 00		      sta	VSYNC
+    127  f039		       a9 2b		      lda	#43
+    128  f03b		       8d 96 02 	      sta	TIM64T
+    129  f03e		       20 1a f5 	      jsr	Render
+    130  f041		       a9 1e		      lda	#$1E
+    131  f043		       85 06		      sta	COLUP0
+    132  f045		       a9 c8		      lda	#$C8
+    133  f047		       85 07		      sta	COLUP1
+    134  f049		       ad 84 fc 	      lda	BoardBG
+    135  f04c		       85 09		      sta	COLUBK
+    136  f04e		       a5 ae		      lda	GameState
+    137  f050		       c9 01		      cmp	#1
+    138  f052		       d0 10		      bne	NoFlash
+    139  f054		       a5 f8		      lda	DeliveryFlash
+    140  f056		       f0 04		      beq	BGReady
+    141  f058		       a9 c0		      lda	#$C0
+    142  f05a		       85 09		      sta	COLUBK
+    143  f05c				   BGReady
+    144  f05c		       a5 e2		      lda	Flash
+    145  f05e		       f0 04		      beq	NoFlash
+    146  f060		       a9 40		      lda	#$40
+    147  f062		       85 09		      sta	COLUBK
+    148  f064				   NoFlash
+    149  f064		       a9 00		      lda	#0
+    150  f066		       85 1b		      sta	GRP0
+    151  f068		       85 1c		      sta	GRP1
+    152  f06a		       85 1d		      sta	ENAM0
+    153  f06c		       85 1e		      sta	ENAM1
+    154  f06e		       85 8a		      sta	M0G
+    155  f070		       85 8b		      sta	M1G
+    156  f072		       85 ea		      sta	G0
+    157  f074		       85 eb		      sta	G1
+    158  f076		       85 0d		      sta	PF0
+    159  f078		       85 0e		      sta	PF1
+    160  f07a		       85 0f		      sta	PF2
+    161  f07c		       a9 0e		      lda	#$0E
+    162  f07e		       85 08		      sta	COLUPF
+    163  f080				   WaitBlank
+    164  f080		       ad 84 02 	      lda	INTIM
+    165  f083		       d0 fb		      bne	WaitBlank
+    166  f085		       85 02		      sta	WSYNC
+    167  f087		       a9 00		      lda	#0
+    168  f089		       85 01		      sta	VBLANK
+    169  f08b		       a0 00		      ldy	#0
+    170  f08d		       a2 00		      ldx	#0
+    171  f08f		       4c 55 f1 	      jmp	DRow
+    172  f092				   SRow
+    173  f092		       85 02		      sta	WSYNC
+    174  f094		       a5 ea		      lda	G0
+    175  f096		       85 1b		      sta	GRP0
+    176  f098		       a5 eb		      lda	G1
+    177  f09a		       85 1c		      sta	GRP1
+    178  f09c		       b9 00 fa 	      lda	Rail0,y
+    179  f09f		       85 0d		      sta	PF0
+    180  f0a1		       b9 30 fa 	      lda	Rail1,y
+    181  f0a4		       85 0e		      sta	PF1
+    182  f0a6		       b9 60 fa 	      lda	Rail2,y
+    183  f0a9		       85 0f		      sta	PF2
+    184  f0ab		       ea		      nop
+    185  f0ac		       b9 90 fa 	      lda	Rail3,y
+    186  f0af		       85 0d		      sta	PF0
+    187  f0b1		       b9 00 fc 	      lda	Rail4,y
+    188  f0b4		       85 0e		      sta	PF1
+    189  f0b6		       b9 30 fc 	      lda	Rail5,y
+    190  f0b9		       85 0f		      sta	PF2
+    191  f0bb		       b1 86		      lda	(M0Ptr),y
+    192  f0bd		       85 8a		      sta	M0G
+    193  f0bf		       b1 88		      lda	(M1Ptr),y
+    194  f0c1		       85 8b		      sta	M1G
+    195  f0c3		       85 02		      sta	WSYNC
+    196  f0c5		       a5 8a		      lda	M0G
+    197  f0c7		       85 1d		      sta	ENAM0
+    198  f0c9		       a5 8b		      lda	M1G
+    199  f0cb		       85 1e		      sta	ENAM1
+    200  f0cd		       b9 00 fa 	      lda	Rail0,y
+    201  f0d0		       85 0d		      sta	PF0
+    202  f0d2		       b9 30 fa 	      lda	Rail1,y
+    203  f0d5		       85 0e		      sta	PF1
+    204  f0d7		       b9 60 fa 	      lda	Rail2,y
+    205  f0da		       85 0f		      sta	PF2
+    206  f0dc		       ea		      nop
+    207  f0dd		       b9 90 fa 	      lda	Rail3,y
+    208  f0e0		       85 0d		      sta	PF0
+    209  f0e2		       b9 00 fc 	      lda	Rail4,y
+    210  f0e5		       85 0e		      sta	PF1
+    211  f0e7		       b9 30 fc 	      lda	Rail5,y
+    212  f0ea		       85 0f		      sta	PF2
+    213  f0ec		       c8		      iny
+    214  f0ed		       b1 e6		      lda	(G0Ptr),y
+    215  f0ef		       85 ea		      sta	G0
+    216  f0f1		       88		      dey
+    217  f0f2		       85 02		      sta	WSYNC
+    218  f0f4		       b9 00 fa 	      lda	Rail0,y
+    219  f0f7		       85 0d		      sta	PF0
+    220  f0f9		       b9 30 fa 	      lda	Rail1,y
+    221  f0fc		       85 0e		      sta	PF1
+    222  f0fe		       b9 60 fa 	      lda	Rail2,y
+    223  f101		       85 0f		      sta	PF2
+    224  f103		       ea		      nop
+    225  f104		       ea		      nop
+    226  f105		       ea		      nop
+    227  f106		       ea		      nop
+    228  f107		       ea		      nop
+    229  f108		       ea		      nop
+    230  f109		       ea		      nop
+    231  f10a		       b9 90 fa 	      lda	Rail3,y
+    232  f10d		       85 0d		      sta	PF0
+    233  f10f		       b9 00 fc 	      lda	Rail4,y
+    234  f112		       85 0e		      sta	PF1
+    235  f114		       b9 30 fc 	      lda	Rail5,y
+    236  f117		       85 0f		      sta	PF2
+    237  f119		       c8		      iny
+    238  f11a		       b1 e8		      lda	(G1Ptr),y
+    239  f11c		       85 eb		      sta	G1
+    240  f11e		       88		      dey
+    241  f11f		       85 02		      sta	WSYNC
+    242  f121		       b9 00 fa 	      lda	Rail0,y
+    243  f124		       85 0d		      sta	PF0
+    244  f126		       b9 30 fa 	      lda	Rail1,y
+    245  f129		       85 0e		      sta	PF1
+    246  f12b		       b9 60 fa 	      lda	Rail2,y
+    247  f12e		       85 0f		      sta	PF2
+    248  f130		       ea		      nop
+    249  f131		       ea		      nop
+    250  f132		       ea		      nop
+    251  f133		       ea		      nop
+    252  f134		       ea		      nop
+    253  f135		       b9 90 fa 	      lda	Rail3,y
+    254  f138		       85 0d		      sta	PF0
+    255  f13a		       b9 00 fc 	      lda	Rail4,y
+    256  f13d		       85 0e		      sta	PF1
+    257  f13f		       b9 30 fc 	      lda	Rail5,y
+    258  f142		       85 0f		      sta	PF2
+    259  f144		       c8		      iny
+    260  f145		       b1 f4		      lda	(ColorPtr),y
+    261  f147		       85 08		      sta	COLUPF
+    262  f149		       c0 2b		      cpy	#43
+    263  f14b		       f0 03		      beq	EndS
+    264  f14d		       4c 92 f0 	      jmp	SRow
+    265  f150				   EndS
+    266  f150		       a2 00		      ldx	#0
+    267  f152		       4c 00 f2 	      jmp	BottomRow
+    268  f155				   DRow
+    269  f155		       85 02		      sta	WSYNC
+    270  f157		       a5 ea		      lda	G0
+    271  f159		       85 1b		      sta	GRP0
+    272  f15b		       a5 eb		      lda	G1
+    273  f15d		       85 1c		      sta	GRP1
+    274  f15f		       b5 90		      lda	Hud+0,x
+    275  f161		       85 0d		      sta	PF0
+    276  f163		       b5 95		      lda	Hud+5,x
+    277  f165		       85 0e		      sta	PF1
+    278  f167		       b5 9a		      lda	Hud+10,x
+    279  f169		       85 0f		      sta	PF2
+    280  f16b		       ea		      nop
+    281  f16c		       b5 9f		      lda	Hud+15,x
+    282  f16e		       85 0d		      sta	PF0
+    283  f170		       b5 a4		      lda	Hud+20,x
+    284  f172		       85 0e		      sta	PF1
+    285  f174		       b5 a9		      lda	Hud+25,x
+    286  f176		       85 0f		      sta	PF2
+    287  f178		       b1 86		      lda	(M0Ptr),y
+    288  f17a		       85 8a		      sta	M0G
+    289  f17c		       b1 88		      lda	(M1Ptr),y
+    290  f17e		       85 8b		      sta	M1G
+    291  f180		       85 02		      sta	WSYNC
+    292  f182		       a5 8a		      lda	M0G
+    293  f184		       85 1d		      sta	ENAM0
+    294  f186		       a5 8b		      lda	M1G
+    295  f188		       85 1e		      sta	ENAM1
+    296  f18a		       b5 90		      lda	Hud+0,x
+    297  f18c		       85 0d		      sta	PF0
+    298  f18e		       b5 95		      lda	Hud+5,x
+    299  f190		       85 0e		      sta	PF1
+    300  f192		       b5 9a		      lda	Hud+10,x
+    301  f194		       85 0f		      sta	PF2
+    302  f196		       ea		      nop
+    303  f197		       b5 9f		      lda	Hud+15,x
+    304  f199		       85 0d		      sta	PF0
+    305  f19b		       b5 a4		      lda	Hud+20,x
+    306  f19d		       85 0e		      sta	PF1
+    307  f19f		       b5 a9		      lda	Hud+25,x
+    308  f1a1		       85 0f		      sta	PF2
+    309  f1a3		       c8		      iny
+    310  f1a4		       b1 e6		      lda	(G0Ptr),y
+    311  f1a6		       85 ea		      sta	G0
+    312  f1a8		       88		      dey
+    313  f1a9		       85 02		      sta	WSYNC
+    314  f1ab		       a9 0e		      lda	#$0E
+    315  f1ad		       85 08		      sta	COLUPF
+    316  f1af		       b5 90		      lda	Hud+0,x
+    317  f1b1		       85 0d		      sta	PF0
+    318  f1b3		       b5 95		      lda	Hud+5,x
+    319  f1b5		       85 0e		      sta	PF1
+    320  f1b7		       b5 9a		      lda	Hud+10,x
+    321  f1b9		       85 0f		      sta	PF2
+    322  f1bb		       ea		      nop
+    323  f1bc		       ea		      nop
+    324  f1bd		       ea		      nop
+    325  f1be		       ea		      nop
+    326  f1bf		       b5 9f		      lda	Hud+15,x
+    327  f1c1		       85 0d		      sta	PF0
+    328  f1c3		       b5 a4		      lda	Hud+20,x
+    329  f1c5		       85 0e		      sta	PF1
+    330  f1c7		       b5 a9		      lda	Hud+25,x
+    331  f1c9		       85 0f		      sta	PF2
+    332  f1cb		       c8		      iny
+    333  f1cc		       b1 e8		      lda	(G1Ptr),y
+    334  f1ce		       85 eb		      sta	G1
+    335  f1d0		       88		      dey
+    336  f1d1		       85 02		      sta	WSYNC
+    337  f1d3		       b5 90		      lda	Hud+0,x
+    338  f1d5		       85 0d		      sta	PF0
+    339  f1d7		       b5 95		      lda	Hud+5,x
+    340  f1d9		       85 0e		      sta	PF1
+    341  f1db		       b5 9a		      lda	Hud+10,x
+    342  f1dd		       85 0f		      sta	PF2
+    343  f1df		       ea		      nop
+    344  f1e0		       ea		      nop
+    345  f1e1		       ea		      nop
+    346  f1e2		       ea		      nop
+    347  f1e3		       ea		      nop
+    348  f1e4		       b5 9f		      lda	Hud+15,x
+    349  f1e6		       85 0d		      sta	PF0
+    350  f1e8		       b5 a4		      lda	Hud+20,x
+    351  f1ea		       85 0e		      sta	PF1
+    352  f1ec		       b5 a9		      lda	Hud+25,x
+    353  f1ee		       85 0f		      sta	PF2
+    354  f1f0		       c8		      iny
+    355  f1f1		       e8		      inx
+    356  f1f2		       c0 05		      cpy	#5
+    357  f1f4		       f0 03		      beq	EndD
+    358  f1f6		       4c 55 f1 	      jmp	DRow
+    359  f1f9				   EndD
+    360  f1f9		       b1 f4		      lda	(ColorPtr),y
+    361  f1fb		       85 08		      sta	COLUPF
+    362  f1fd		       4c 92 f0 	      jmp	SRow
+    363  f200				   BottomRow
+    364  f200		       85 02		      sta	WSYNC
+    365  f202		       b1 f4		      lda	(ColorPtr),y
+    366  f204		       85 08		      sta	COLUPF
+    367  f206		       b9 00 fa 	      lda	Rail0,y
+    368  f209		       85 0d		      sta	PF0
+    369  f20b		       b9 30 fa 	      lda	Rail1,y
+    370  f20e		       85 0e		      sta	PF1
+    371  f210		       b9 60 fa 	      lda	Rail2,y
+    372  f213		       85 0f		      sta	PF2
+    373  f215		       ea		      nop
+    374  f216		       ea		      nop
+    375  f217		       ea		      nop
+    376  f218		       b9 90 fa 	      lda	Rail3,y
+    377  f21b		       85 0d		      sta	PF0
+    378  f21d		       b9 00 fc 	      lda	Rail4,y
+    379  f220		       15 be		      ora	LevelGlyph,x
+    380  f222		       85 0e		      sta	PF1
+    381  f224		       b9 30 fc 	      lda	Rail5,y
+    382  f227		       85 0f		      sta	PF2
+    383  f229		       85 02		      sta	WSYNC
+    384  f22b		       b1 f4		      lda	(ColorPtr),y
+    385  f22d		       85 08		      sta	COLUPF
+    386  f22f		       b9 00 fa 	      lda	Rail0,y
+    387  f232		       85 0d		      sta	PF0
+    388  f234		       b9 30 fa 	      lda	Rail1,y
+    389  f237		       85 0e		      sta	PF1
+    390  f239		       b9 60 fa 	      lda	Rail2,y
+    391  f23c		       85 0f		      sta	PF2
+    392  f23e		       ea		      nop
+    393  f23f		       ea		      nop
+    394  f240		       ea		      nop
+    395  f241		       b9 90 fa 	      lda	Rail3,y
+    396  f244		       85 0d		      sta	PF0
+    397  f246		       b9 00 fc 	      lda	Rail4,y
+    398  f249		       15 be		      ora	LevelGlyph,x
+    399  f24b		       85 0e		      sta	PF1
+    400  f24d		       b9 30 fc 	      lda	Rail5,y
+    401  f250		       85 0f		      sta	PF2
+    402  f252		       85 02		      sta	WSYNC
+    403  f254		       b1 f4		      lda	(ColorPtr),y
+    404  f256		       85 08		      sta	COLUPF
+    405  f258		       b9 00 fa 	      lda	Rail0,y
+    406  f25b		       85 0d		      sta	PF0
+    407  f25d		       b9 30 fa 	      lda	Rail1,y
+    408  f260		       85 0e		      sta	PF1
+    409  f262		       b9 60 fa 	      lda	Rail2,y
+    410  f265		       85 0f		      sta	PF2
+    411  f267		       ea		      nop
+    412  f268		       ea		      nop
+    413  f269		       ea		      nop
+    414  f26a		       b9 90 fa 	      lda	Rail3,y
+    415  f26d		       85 0d		      sta	PF0
+    416  f26f		       b9 00 fc 	      lda	Rail4,y
+    417  f272		       15 be		      ora	LevelGlyph,x
+    418  f274		       85 0e		      sta	PF1
+    419  f276		       b9 30 fc 	      lda	Rail5,y
+    420  f279		       85 0f		      sta	PF2
+    421  f27b		       85 02		      sta	WSYNC
+    422  f27d		       b1 f4		      lda	(ColorPtr),y
+    423  f27f		       85 08		      sta	COLUPF
+    424  f281		       b9 00 fa 	      lda	Rail0,y
+    425  f284		       85 0d		      sta	PF0
+    426  f286		       b9 30 fa 	      lda	Rail1,y
+    427  f289		       85 0e		      sta	PF1
+    428  f28b		       b9 60 fa 	      lda	Rail2,y
+    429  f28e		       85 0f		      sta	PF2
+    430  f290		       ea		      nop
+    431  f291		       ea		      nop
+    432  f292		       ea		      nop
+    433  f293		       b9 90 fa 	      lda	Rail3,y
+    434  f296		       85 0d		      sta	PF0
+    435  f298		       b9 00 fc 	      lda	Rail4,y
+    436  f29b		       15 be		      ora	LevelGlyph,x
+    437  f29d		       85 0e		      sta	PF1
+    438  f29f		       b9 30 fc 	      lda	Rail5,y
+    439  f2a2		       85 0f		      sta	PF2
+    440  f2a4		       c8		      iny
+    441  f2a5		       e8		      inx
+    442  f2a6		       c0 30		      cpy	#48
+    443  f2a8		       f0 03		      beq	BottomEnd
+    444  f2aa		       4c 00 f2 	      jmp	BottomRow
+    445  f2ad				   BottomEnd
+    446  f2ad		       4c b0 f2 	      jmp	VisibleEnd
+    447  f2b0				   VisibleEnd
+    448  f2b0		       85 02		      sta	WSYNC
+    449  f2b2		       a9 02		      lda	#2
+    450  f2b4		       85 01		      sta	VBLANK
+    451  f2b6		       a9 23		      lda	#35
+    452  f2b8		       8d 96 02 	      sta	TIM64T
+    453  f2bb		       20 2a f3 	      jsr	Update
+    454  f2be		       20 69 f6 	      jsr	MakeHud
+    455  f2c1		       20 13 f7 	      jsr	AudioTick
+    456  f2c4				   WaitOver
+    457  f2c4		       ad 84 02 	      lda	INTIM
+    458  f2c7		       d0 fb		      bne	WaitOver
+    459  f2c9		       85 02		      sta	WSYNC
+    460  f2cb		       85 02		      sta	WSYNC
+    461  f2cd		       4c 24 f0 	      jmp	Frame
+    462  f2d0				   Init
+    463  f2d0		       a9 01		      lda	#1
+    464  f2d2		       85 ae		      sta	GameState
+    465  f2d4		       85 b0		      sta	Level
+    466  f2d6		       a9 00		      lda	#0
+    467  f2d8		       85 af		      sta	Bank
+    468  f2da		       85 b2		      sta	ScoreHi
+    469  f2dc		       85 b1		      sta	Delivered
+    470  f2de		       85 b7		      sta	Sfx
+    471  f2e0		       85 b8		      sta	SfxTimer
+    472  f2e2		       a9 70		      lda	#112
+    473  f2e4		       85 b5		      sta	GateLimit
+    474  f2e6		       a9 60		      lda	#96
+    475  f2e8		       85 b6		      sta	GateWarn
+    476  f2ea		       a9 03		      lda	#3
+    477  f2ec		       85 df		      sta	Lives
+    478  f2ee		       a9 00		      lda	#0
+    479  f2f0		       85 dd		      sta	Cargo
+    480  f2f2		       85 de		      sta	Score
+    481  f2f4		       85 e0		      sta	Armed
+    482  f2f6		       85 e1		      sta	FirePrev
+    483  f2f8		       85 e3		      sta	Clock
+    484  f2fa		       85 e2		      sta	Flash
+    485  f2fc		       85 e4		      sta	CrashKind
+    486  f2fe		       85 f8		      sta	DeliveryFlash
+    487  f300		       4c 03 f3 	      jmp	InitPath
+    488  f303				   InitPath
+    489  f303		       a9 23		      lda	#$23
+    490  f305		       85 d4		      sta	Hist
+    491  f307		       a9 22		      lda	#$22
+    492  f309		       85 d5		      sta	Hist+1
+    493  f30b		       a9 32		      lda	#$32
+    494  f30d		       85 d6		      sta	Hist+2
+    495  f30f		       a9 42		      lda	#$42
+    496  f311		       85 d7		      sta	Hist+3
+    497  f313		       a9 52		      lda	#$52
+    498  f315		       85 d8		      sta	Hist+4
+    499  f317		       a9 62		      lda	#$62
+    500  f319		       85 d9		      sta	Hist+5
+    501  f31b		       a9 72		      lda	#$72
+    502  f31d		       85 da		      sta	Hist+6
+    503  f31f		       a9 24		      lda	#$24
+    504  f321		       85 db		      sta	Dest
+    505  f323		       a9 00		      lda	#0
+    506  f325		       85 dc		      sta	Phase
+    507  f327		       85 e0		      sta	Armed
+    508  f329		       60		      rts
+    509  f32a				   Update
+    510  f32a		       ad 82 02 	      lda	SWCHB
+    511  f32d		       29 01		      and	#1
+    512  f32f		       d0 10		      bne	CheckScreen
+    513  f331		       20 d0 f2 	      jsr	Init
+    514  f334		       a9 00		      lda	#0
+    515  f336		       85 ae		      sta	GameState
+    516  f338		       a9 03		      lda	#3
+    517  f33a		       85 af		      sta	Bank
+    518  f33c		       a9 01		      lda	#1
+    519  f33e		       85 e1		      sta	FirePrev
+    520  f340		       60		      rts
+    521  f341				   CheckScreen
+    522  f341		       a5 ae		      lda	GameState
+    523  f343		       c9 01		      cmp	#1
+    524  f345		       f0 15		      beq	ActiveUpdate
+    525  f347		       a5 0c		      lda	INPT4
+    526  f349		       30 0c		      bmi	IdleRelease
+    527  f34b		       a5 e1		      lda	FirePrev
+    528  f34d		       d0 07		      bne	IdleDone
+    529  f34f		       20 d0 f2 	      jsr	Init
+    530  f352		       a9 01		      lda	#1
+    531  f354		       85 e1		      sta	FirePrev
+    532  f356				   IdleDone
+    533  f356		       60		      rts
+    534  f357				   IdleRelease
+    535  f357		       a9 00		      lda	#0
+    536  f359		       85 e1		      sta	FirePrev
+    537  f35b		       60		      rts
+    538  f35c				   ActiveUpdate
+    539  f35c		       e6 e3		      inc	Clock
+    540  f35e		       a5 f8		      lda	DeliveryFlash
+    541  f360		       f0 02		      beq	NoDeliveryDec
+    542  f362		       c6 f8		      dec	DeliveryFlash
+    543  f364				   NoDeliveryDec
+    544  f364		       a5 e2		      lda	Flash
+    545  f366		       f0 02		      beq	NoDec
+    546  f368		       c6 e2		      dec	Flash
+    547  f36a				   NoDec
+    548  f36a		       ad 80 02 	      lda	SWCHA
+    549  f36d		       29 10		      and	#$10
+    550  f36f		       d0 04		      bne	NoUp
+    551  f371		       a9 00		      lda	#0
+    552  f373		       85 e0		      sta	Armed
+    553  f375				   NoUp
+    554  f375		       ad 80 02 	      lda	SWCHA
+    555  f378		       29 20		      and	#$20
+    556  f37a		       d0 04		      bne	NoDown
+    557  f37c		       a9 01		      lda	#1
+    558  f37e		       85 e0		      sta	Armed
+    559  f380				   NoDown
+    560  f380		       a5 0c		      lda	INPT4
+    561  f382		       30 19		      bmi	FireOff
+    562  f384		       a5 e1		      lda	FirePrev
+    563  f386		       d0 19		      bne	AdvancePhase
+    564  f388		       a9 01		      lda	#1
+    565  f38a		       85 e1		      sta	FirePrev
+    566  f38c		       a5 e0		      lda	Armed
+    567  f38e		       49 01		      eor	#1
+    568  f390		       85 e0		      sta	Armed
+    569  f392		       a9 03		      lda	#3
+    570  f394		       85 b7		      sta	Sfx
+    571  f396		       a9 05		      lda	#5
+    572  f398		       85 b8		      sta	SfxTimer
+    573  f39a		       4c a1 f3 	      jmp	AdvancePhase
+    574  f39d				   FireOff
+    575  f39d		       a9 00		      lda	#0
+    576  f39f		       85 e1		      sta	FirePrev
+    577  f3a1				   AdvancePhase
+    578  f3a1		       e6 dc		      inc	Phase
+    579  f3a3		       a5 dc		      lda	Phase
+    580  f3a5		       c9 08		      cmp	#8
+    581  f3a7		       b0 03		      bcs	AdvanceNode
+    582  f3a9		       4c 6f f4 	      jmp	CheckCollision
+    583  f3ac				   AdvanceNode
+    584  f3ac		       a9 00		      lda	#0
+    585  f3ae		       85 dc		      sta	Phase
+    586  f3b0		       a2 05		      ldx	#5
+    587  f3b2				   Shift
+    588  f3b2		       b5 d4		      lda	Hist,x
+    589  f3b4		       95 d5		      sta	Hist+1,x
+    590  f3b6		       ca		      dex
+    591  f3b7		       10 f9		      bpl	Shift
+    592  f3b9		       a5 db		      lda	Dest
+    593  f3bb		       85 d4		      sta	Hist
+    594  f3bd		       aa		      tax
+    595  f3be		       bd 00 f8 	      lda	Next,x
+    596  f3c1		       85 db		      sta	Dest
+    597  f3c3		       bd 00 f9 	      lda	Alt,x
+    598  f3c6		       c9 ff		      cmp	#$FF
+    599  f3c8		       f0 12		      beq	NodeEvents
+    600  f3ca		       a4 e0		      ldy	Armed
+    601  f3cc		       f0 0e		      beq	NodeEvents
+    602  f3ce		       85 db		      sta	Dest
+    603  f3d0		       a9 00		      lda	#0
+    604  f3d2		       85 e0		      sta	Armed
+    605  f3d4		       a9 03		      lda	#3
+    606  f3d6		       85 b7		      sta	Sfx
+    607  f3d8		       a9 05		      lda	#5
+    608  f3da		       85 b8		      sta	SfxTimer
+    609  f3dc				   NodeEvents
+    610  f3dc		       a5 d4		      lda	Hist
+    611  f3de		       c9 56		      cmp	#$56
+    612  f3e0		       f0 7d		      beq	Pickup
+    613  f3e2		       c9 89		      cmp	#$89
+    614  f3e4		       f0 79		      beq	Pickup
+    615  f3e6		       c9 8b		      cmp	#$8B
+    616  f3e8		       f0 75		      beq	Pickup
+    617  f3ea		       c9 5d		      cmp	#$5D
+    618  f3ec		       f0 04		      beq	Deliver
+    619  f3ee		       c9 8e		      cmp	#$8E
+    620  f3f0		       d0 7d		      bne	CheckCollision
+    621  f3f2				   Deliver
+    622  f3f2		       a5 dd		      lda	Cargo
+    623  f3f4		       d0 03		      bne	HasDelivery
+    624  f3f6		       4c 6f f4 	      jmp	CheckCollision
+    625  f3f9				   HasDelivery
+    626  f3f9		       a9 0c		      lda	#12
+    627  f3fb		       85 f8		      sta	DeliveryFlash
+    628  f3fd		       a9 02		      lda	#2
+    629  f3ff		       85 b7		      sta	Sfx
+    630  f401		       a9 14		      lda	#20
+    631  f403		       85 b8		      sta	SfxTimer
+    632  f405		       a6 dd		      ldx	Cargo
+    633  f407		       f8		      sed
+    634  f408		       18		      clc
+    635  f409		       a5 de		      lda	Score
+    636  f40b		       7d 68 fc 	      adc	Points,x
+    637  f40e		       85 de		      sta	Score
+    638  f410		       a5 b2		      lda	ScoreHi
+    639  f412		       69 00		      adc	#0
+    640  f414		       90 04		      bcc	ScoreOK
+    641  f416		       a9 99		      lda	#$99
+    642  f418		       85 de		      sta	Score
+    643  f41a				   ScoreOK
+    644  f41a		       85 b2		      sta	ScoreHi
+    645  f41c		       d8		      cld
+    646  f41d		       c5 b4		      cmp	HighHi
+    647  f41f		       90 10		      bcc	HighDone
+    648  f421		       d0 06		      bne	NewHigh
+    649  f423		       a5 de		      lda	Score
+    650  f425		       c5 b3		      cmp	HighLo
+    651  f427		       90 08		      bcc	HighDone
+    652  f429				   NewHigh
+    653  f429		       a5 de		      lda	Score
+    654  f42b		       85 b3		      sta	HighLo
+    655  f42d		       a5 b2		      lda	ScoreHi
+    656  f42f		       85 b4		      sta	HighHi
+    657  f431				   HighDone
+    658  f431		       a9 00		      lda	#0
+    659  f433		       85 dd		      sta	Cargo
+    660  f435		       e6 b1		      inc	Delivered
+    661  f437		       a5 b1		      lda	Delivered
+    662  f439		       c9 03		      cmp	#3
+    663  f43b		       90 32		      bcc	CheckCollision
+    664  f43d		       a9 00		      lda	#0
+    665  f43f		       85 b1		      sta	Delivered
+    666  f441		       a5 b0		      lda	Level
+    667  f443		       c9 09		      cmp	#9
+    668  f445		       b0 02		      bcs	LevelCap
+    669  f447		       e6 b0		      inc	Level
+    670  f449				   LevelCap
+    671  f449		       a6 b0		      ldx	Level
+    672  f44b		       bd 70 fc 	      lda	GateLimits,x
+    673  f44e		       85 b5		      sta	GateLimit
+    674  f450		       38		      sec
+    675  f451		       e9 10		      sbc	#16
+    676  f453		       85 b6		      sta	GateWarn
+    677  f455		       a5 af		      lda	Bank
+    678  f457		       49 01		      eor	#1
+    679  f459		       85 af		      sta	Bank
+    680  f45b		       20 03 f3 	      jsr	InitPath
+    681  f45e		       60		      rts
+    682  f45f				   Pickup
+    683  f45f		       a5 dd		      lda	Cargo
+    684  f461		       c9 03		      cmp	#3
+    685  f463		       b0 0a		      bcs	CheckCollision
+    686  f465		       e6 dd		      inc	Cargo
+    687  f467		       a9 01		      lda	#1
+    688  f469		       85 b7		      sta	Sfx
+    689  f46b		       a9 0a		      lda	#10
+    690  f46d		       85 b8		      sta	SfxTimer
+    691  f46f				   CheckCollision
+    692  f46f		       a5 e2		      lda	Flash
+    693  f471		       d0 21		      bne	UpdateDone
+    694  f473		       a5 dd		      lda	Cargo
+    695  f475		       0a		      asl
+    696  f476		       85 f1		      sta	Tmp
+    697  f478		       a2 00		      ldx	#0
+    698  f47a				   CheckEach
+    699  f47a		       b5 d4		      lda	Hist,x
+    700  f47c		       c9 2c		      cmp	#$2C
+    701  f47e		       f0 15		      beq	Crash
+    702  f480		       c9 8a		      cmp	#$8A
+    703  f482		       d0 08		      bne	NextCheck
+    704  f484		       a5 e3		      lda	Clock
+    705  f486		       29 7f		      and	#$7F
+    706  f488		       c5 b5		      cmp	GateLimit
+    707  f48a		       b0 09		      bcs	Crash
+    708  f48c				   NextCheck
+    709  f48c		       e8		      inx
+    710  f48d		       e8		      inx
+    711  f48e		       e4 f1		      cpx	Tmp
+    712  f490		       90 e8		      bcc	CheckEach
+    713  f492		       f0 e6		      beq	CheckEach
+    714  f494				   UpdateDone
+    715  f494		       60		      rts
+    716  f495				   Crash
+    717  f495		       8a		      txa
+    718  f496		       4a		      lsr
+    719  f497		       18		      clc
+    720  f498		       69 01		      adc	#1
+    721  f49a		       85 e4		      sta	CrashKind
+    722  f49c		       a9 00		      lda	#0
+    723  f49e		       85 dd		      sta	Cargo
+    724  f4a0		       a9 18		      lda	#24
+    725  f4a2		       85 e2		      sta	Flash
+    726  f4a4		       a9 04		      lda	#4
+    727  f4a6		       85 b7		      sta	Sfx
+    728  f4a8		       a9 1c		      lda	#28
+    729  f4aa		       85 b8		      sta	SfxTimer
+    730  f4ac		       c6 df		      dec	Lives
+    731  f4ae		       d0 e4		      bne	UpdateDone
+    732  f4b0		       a9 02		      lda	#2
+    733  f4b2		       85 ae		      sta	GameState
+    734  f4b4		       85 af		      sta	Bank
+    735  f4b6		       a9 01		      lda	#1
+    736  f4b8		       85 e1		      sta	FirePrev
+    737  f4ba		       60		      rts
+    738  f4bb
+    739  f4bb							; X = 0,2,4,6; interpolate along the actual committed segment.
+    740  f4bb				   Coord
+    741  f4bb		       b5 d4		      lda	Hist,x
+    742  f4bd		       85 f1		      sta	Tmp
+    743  f4bf		       e0 00		      cpx	#0
+    744  f4c1		       d0 05		      bne	CarDest
+    745  f4c3		       a5 db		      lda	Dest
+    746  f4c5		       4c ca f4 	      jmp	HaveDest
+    747  f4c8				   CarDest
+    748  f4c8		       b5 d3		      lda	Hist-1,x
+    749  f4ca				   HaveDest
+    750  f4ca		       38		      sec
+    751  f4cb		       e5 f1		      sbc	Tmp
+    752  f4cd		       85 f2		      sta	Tmp2
+    753  f4cf		       a5 f1		      lda	Tmp
+    754  f4d1		       29 0f		      and	#$0F
+    755  f4d3		       0a		      asl
+    756  f4d4		       0a		      asl
+    757  f4d5		       0a		      asl
+    758  f4d6		       18		      clc
+    759  f4d7		       69 04		      adc	#4
+    760  f4d9		       85 ec		      sta	ObjX
+    761  f4db		       a5 f1		      lda	Tmp
+    762  f4dd		       4a		      lsr
+    763  f4de		       4a		      lsr
+    764  f4df		       29 3c		      and	#$3C
+    765  f4e1		       38		      sec
+    766  f4e2		       e9 01		      sbc	#1
+    767  f4e4		       85 ed		      sta	ObjY
+    768  f4e6		       a5 f2		      lda	Tmp2
+    769  f4e8		       c9 01		      cmp	#1
+    770  f4ea		       d0 08		      bne	NotEast
+    771  f4ec		       a5 ec		      lda	ObjX
+    772  f4ee		       18		      clc
+    773  f4ef		       65 dc		      adc	Phase
+    774  f4f1		       85 ec		      sta	ObjX
+    775  f4f3		       60		      rts
+    776  f4f4				   NotEast
+    777  f4f4		       c9 ff		      cmp	#$FF
+    778  f4f6		       d0 08		      bne	NotWest
+    779  f4f8		       a5 ec		      lda	ObjX
+    780  f4fa		       38		      sec
+    781  f4fb		       e5 dc		      sbc	Phase
+    782  f4fd		       85 ec		      sta	ObjX
+    783  f4ff		       60		      rts
+    784  f500				   NotWest
+    785  f500		       c9 10		      cmp	#$10
+    786  f502		       d0 09		      bne	North
+    787  f504		       a5 dc		      lda	Phase
+    788  f506		       4a		      lsr
+    789  f507		       18		      clc
+    790  f508		       65 ed		      adc	ObjY
+    791  f50a		       85 ed		      sta	ObjY
+    792  f50c		       60		      rts
+    793  f50d				   North
+    794  f50d		       a5 dc		      lda	Phase
+    795  f50f		       4a		      lsr
+    796  f510		       85 f2		      sta	Tmp2
+    797  f512		       a5 ed		      lda	ObjY
+    798  f514		       38		      sec
+    799  f515		       e5 f2		      sbc	Tmp2
+    800  f517		       85 ed		      sta	ObjY
+    801  f519		       60		      rts
+    802  f51a
+    803  f51a				   Render
+    804  f51a		       a9 00		      lda	#0
+    805  f51c		       85 e5		      sta	Mode
+    806  f51e		       85 ef		      sta	Slots
+    807  f520		       85 e8		      sta	G1Ptr
+    808  f522		       a9 63		      lda	#<ShapeM
+    809  f524		       85 86		      sta	M0Ptr
+    810  f526		       85 88		      sta	M1Ptr
+    811  f528		       a9 00		      lda	#0
+    812  f52a		       85 8c		      sta	M0X
+    813  f52c		       85 8d		      sta	M1X
+    814  f52e		       a9 ff		      lda	#>ShapeM
+    815  f530		       85 87		      sta	M0Ptr+1
+    816  f532		       85 89		      sta	M1Ptr+1
+    817  f534		       a9 30		      lda	#$30
+    818  f536		       85 04		      sta	NUSIZ0
+    819  f538		       85 05		      sta	NUSIZ1
+    820  f53a		       a6 e0		      ldx	Armed
+    821  f53c		       a5 e3		      lda	Clock
+    822  f53e		       29 7f		      and	#$7F
+    823  f540		       c5 b6		      cmp	GateWarn
+    824  f542		       90 08		      bcc	GateOpen
+    825  f544		       e8		      inx
+    826  f545		       e8		      inx
+    827  f546		       c5 b5		      cmp	GateLimit
+    828  f548		       90 02		      bcc	GateOpen
+    829  f54a		       e8		      inx
+    830  f54b		       e8		      inx
+    831  f54c				   GateOpen
+    832  f54c		       bd c0 fb 	      lda	ColorOffsets,x
+    833  f54f		       85 f4		      sta	ColorPtr
+    834  f551		       bd c6 fb 	      lda	ColorHigh,x
+    835  f554		       85 f5		      sta	ColorPtr+1
+    836  f556		       a9 fe		      lda	#>Shape0
+    837  f558		       85 e7		      sta	G0Ptr+1
+    838  f55a		       a9 ff		      lda	#>Shape1
+    839  f55c		       85 e9		      sta	G1Ptr+1
+    840  f55e		       a9 00		      lda	#0
+    841  f560		       85 0b		      sta	REFP0
+    842  f562		       85 bd		      sta	HeadDir
+    843  f564		       85 c3		      sta	HeadWide
+    844  f566		       a5 ae		      lda	GameState
+    845  f568		       c9 01		      cmp	#1
+    846  f56a		       f0 0b		      beq	RenderActive
+    847  f56c		       a9 00		      lda	#0
+    848  f56e		       85 e6		      sta	G0Ptr
+    849  f570		       85 f6		      sta	HeadX
+    850  f572		       85 f7		      sta	CarX
+    851  f574		       4c 3c f6 	      jmp	Position
+    852  f577				   RenderActive
+    853  f577		       a5 db		      lda	Dest
+    854  f579		       38		      sec
+    855  f57a		       e5 d4		      sbc	Hist
+    856  f57c		       c9 01		      cmp	#1
+    857  f57e		       f0 0a		      beq	WideHead
+    858  f580		       c9 ff		      cmp	#$FF
+    859  f582		       d0 0e		      bne	HeadCoord
+    860  f584		       a9 08		      lda	#8
+    861  f586		       85 0b		      sta	REFP0
+    862  f588		       85 bd		      sta	HeadDir
+    863  f58a				   WideHead
+    864  f58a		       a9 01		      lda	#1
+    865  f58c		       85 c3		      sta	HeadWide
+    866  f58e		       a9 35		      lda	#$35
+    867  f590		       85 04		      sta	NUSIZ0
+    868  f592				   HeadCoord
+    869  f592		       a2 00		      ldx	#0
+    870  f594		       20 bb f4 	      jsr	Coord
+    871  f597		       a5 ec		      lda	ObjX
+    872  f599		       85 f6		      sta	HeadX
+    873  f59b		       a5 c3		      lda	HeadWide
+    874  f59d		       f0 04		      beq	VerticalHead
+    875  f59f		       a9 30		      lda	#48
+    876  f5a1		       d0 02		      bne	HeadPointer
+    877  f5a3				   VerticalHead
+    878  f5a3		       a9 93		      lda	#<Shape0V+48
+    879  f5a5				   HeadPointer
+    880  f5a5		       38		      sec
+    881  f5a6		       e5 ed		      sbc	ObjY
+    882  f5a8		       85 e6		      sta	G0Ptr
+    883  f5aa		       a5 dd		      lda	Cargo
+    884  f5ac		       d0 03		      bne	HasCars
+    885  f5ae		       4c 3c f6 	      jmp	Position
+    886  f5b1				   HasCars
+    887  f5b1							; Every occupied segment must share exactly the same horizontal direction.
+    888  f5b1		       a5 db		      lda	Dest
+    889  f5b3		       38		      sec
+    890  f5b4		       e5 d4		      sbc	Hist
+    891  f5b6		       c9 01		      cmp	#1
+    892  f5b8		       f0 04		      beq	DirOK
+    893  f5ba		       c9 ff		      cmp	#$FF
+    894  f5bc		       d0 3e		      bne	Fallback
+    895  f5be				   DirOK
+    896  f5be		       85 f2		      sta	Tmp2
+    897  f5c0		       a5 dd		      lda	Cargo
+    898  f5c2		       0a		      asl
+    899  f5c3		       aa		      tax
+    900  f5c4				   StraightCheck
+    901  f5c4		       b5 d3		      lda	Hist-1,x
+    902  f5c6		       38		      sec
+    903  f5c7		       f5 d4		      sbc	Hist,x
+    904  f5c9		       c5 f2		      cmp	Tmp2
+    905  f5cb		       d0 2f		      bne	Fallback
+    906  f5cd		       ca		      dex
+    907  f5ce		       d0 f4		      bne	StraightCheck
+    908  f5d0		       a5 dd		      lda	Cargo
+    909  f5d2		       85 e5		      sta	Mode
+    910  f5d4		       aa		      tax
+    911  f5d5		       bd 6c fc 	      lda	CopyModes,x
+    912  f5d8		       09 30		      ora	#$30
+    913  f5da		       85 05		      sta	NUSIZ1
+    914  f5dc		       a5 f2		      lda	Tmp2
+    915  f5de		       c9 01		      cmp	#1
+    916  f5e0		       d0 07		      bne	CopyWest
+    917  f5e2		       a5 dd		      lda	Cargo
+    918  f5e4		       0a		      asl
+    919  f5e5		       aa		      tax
+    920  f5e6		       4c eb f5 	      jmp	CopyCoord
+    921  f5e9				   CopyWest
+    922  f5e9		       a2 02		      ldx	#2
+    923  f5eb				   CopyCoord
+    924  f5eb		       20 bb f4 	      jsr	Coord
+    925  f5ee		       a5 ec		      lda	ObjX
+    926  f5f0		       85 f7		      sta	CarX
+    927  f5f2		       a9 30		      lda	#48
+    928  f5f4		       38		      sec
+    929  f5f5		       e5 ed		      sbc	ObjY
+    930  f5f7		       85 e8		      sta	G1Ptr
+    931  f5f9		       4c 3c f6 	      jmp	Position
+    932  f5fc				   Fallback
+    933  f5fc		       a9 80		      lda	#$80
+    934  f5fe		       85 e5		      sta	Mode
+    935  f600		       a2 02		      ldx	#2
+    936  f602		       20 bb f4 	      jsr	Coord
+    937  f605		       a5 ec		      lda	ObjX
+    938  f607		       85 f7		      sta	CarX
+    939  f609		       a9 30		      lda	#48
+    940  f60b		       38		      sec
+    941  f60c		       e5 ed		      sbc	ObjY
+    942  f60e		       85 e8		      sta	G1Ptr
+    943  f610		       a5 dd		      lda	Cargo
+    944  f612		       c9 02		      cmp	#2
+    945  f614		       90 26		      bcc	Position
+    946  f616		       a2 04		      ldx	#4
+    947  f618		       20 bb f4 	      jsr	Coord
+    948  f61b		       a5 ec		      lda	ObjX
+    949  f61d		       85 8c		      sta	M0X
+    950  f61f		       a9 93		      lda	#<ShapeM+48
+    951  f621		       38		      sec
+    952  f622		       e5 ed		      sbc	ObjY
+    953  f624		       85 86		      sta	M0Ptr
+    954  f626		       a5 dd		      lda	Cargo
+    955  f628		       c9 03		      cmp	#3
+    956  f62a		       90 10		      bcc	Position
+    957  f62c		       a2 06		      ldx	#6
+    958  f62e		       20 bb f4 	      jsr	Coord
+    959  f631		       a5 ec		      lda	ObjX
+    960  f633		       85 8d		      sta	M1X
+    961  f635		       a9 93		      lda	#<ShapeM+48
+    962  f637		       38		      sec
+    963  f638		       e5 ed		      sbc	ObjY
+    964  f63a		       85 88		      sta	M1Ptr
+    965  f63c				   Position
+    966  f63c		       a5 c3		      lda	HeadWide
+    967  f63e		       f0 08		      beq	NormalHeadX
+    968  f640		       a5 f6		      lda	HeadX
+    969  f642		       38		      sec
+    970  f643		       e9 05		      sbc	#5
+    971  f645		       4c 4a f6 	      jmp	HeadPosition
+    972  f648				   NormalHeadX
+    973  f648		       a5 f6		      lda	HeadX
+    974  f64a				   HeadPosition
+    975  f64a		       a2 00		      ldx	#0
+    976  f64c		       20 59 f7 	      jsr	PositionX
+    977  f64f		       a5 f7		      lda	CarX
+    978  f651		       a2 01		      ldx	#1
+    979  f653		       20 59 f7 	      jsr	PositionX
+    980  f656		       a5 8c		      lda	M0X
+    981  f658		       a2 02		      ldx	#2
+    982  f65a		       20 59 f7 	      jsr	PositionX
+    983  f65d		       a5 8d		      lda	M1X
+    984  f65f		       a2 03		      ldx	#3
+    985  f661		       20 59 f7 	      jsr	PositionX
+    986  f664		       85 02		      sta	WSYNC
+    987  f666		       85 2a		      sta	HMOVE
+    988  f668		       60		      rts
+    989  f669				   MakeHud
+    990  f669		       a6 df		      ldx	Lives
+    991  f66b		       bd 60 fc 	      lda	HudLives,x
+    992  f66e		       a2 04		      ldx	#4
+    993  f670				   HudLifeLoop
+    994  f670		       95 90		      sta	Hud,x
+    995  f672		       ca		      dex
+    996  f673		       10 fb		      bpl	HudLifeLoop
+    997  f675		       a6 dd		      ldx	Cargo
+    998  f677		       bd 64 fc 	      lda	HudCargo,x
+    999  f67a		       a2 04		      ldx	#4
+   1000  f67c				   HudCargoLoop
+   1001  f67c		       95 9f		      sta	Hud+15,x
+   1002  f67e		       ca		      dex
+   1003  f67f		       10 fb		      bpl	HudCargoLoop
+   1004  f681		       a9 00		      lda	#0
+   1005  f683		       85 bc		      sta	HudReverse
+   1006  f685		       a9 95		      lda	#<Hud+5
+   1007  f687		       85 8e		      sta	HudPtr
+   1008  f689		       a5 b2		      lda	ScoreHi
+   1009  f68b		       20 d0 f6 	      jsr	HudPair
+   1010  f68e		       a9 a4		      lda	#<Hud+20
+   1011  f690		       85 8e		      sta	HudPtr
+   1012  f692		       a5 b4		      lda	HighHi
+   1013  f694		       20 d0 f6 	      jsr	HudPair
+   1014  f697		       a9 01		      lda	#1
+   1015  f699		       85 bc		      sta	HudReverse
+   1016  f69b		       a9 9a		      lda	#<Hud+10
+   1017  f69d		       85 8e		      sta	HudPtr
+   1018  f69f		       a5 de		      lda	Score
+   1019  f6a1		       20 d0 f6 	      jsr	HudPair
+   1020  f6a4		       a9 a9		      lda	#<Hud+25
+   1021  f6a6		       85 8e		      sta	HudPtr
+   1022  f6a8		       a5 b3		      lda	HighLo
+   1023  f6aa		       20 d0 f6 	      jsr	HudPair
+   1024  f6ad		       a5 ae		      lda	GameState
+   1025  f6af		       c9 01		      cmp	#1
+   1026  f6b1		       f0 0a		      beq	LevelVisible
+   1027  f6b3		       a9 00		      lda	#0
+   1028  f6b5		       a2 04		      ldx	#4
+   1029  f6b7				   NoLevel
+   1030  f6b7		       95 be		      sta	LevelGlyph,x
+   1031  f6b9		       ca		      dex
+   1032  f6ba		       10 fb		      bpl	NoLevel
+   1033  f6bc		       60		      rts
+   1034  f6bd				   LevelVisible
+   1035  f6bd		       a6 b0		      ldx	Level
+   1036  f6bf		       bc 85 fc 	      ldy	DigOffset,x
+   1037  f6c2		       a2 00		      ldx	#0
+   1038  f6c4				   LevelLoop
+   1039  f6c4		       b9 00 fd 	      lda	FontHigh,y
+   1040  f6c7		       95 be		      sta	LevelGlyph,x
+   1041  f6c9		       c8		      iny
+   1042  f6ca		       e8		      inx
+   1043  f6cb		       e0 05		      cpx	#5
+   1044  f6cd		       d0 f5		      bne	LevelLoop
+   1045  f6cf		       60		      rts
+   1046  f6d0				   HudPair
+   1047  f6d0		       85 b9		      sta	HudTmp
+   1048  f6d2		       a9 00		      lda	#0
+   1049  f6d4		       85 8f		      sta	HudPtr+1
+   1050  f6d6		       a5 b9		      lda	HudTmp
+   1051  f6d8		       29 0f		      and	#$0F
+   1052  f6da		       aa		      tax
+   1053  f6db		       bd 85 fc 	      lda	DigOffset,x
+   1054  f6de		       85 bb		      sta	HudB
+   1055  f6e0		       a5 b9		      lda	HudTmp
+   1056  f6e2		       4a		      lsr
+   1057  f6e3		       4a		      lsr
+   1058  f6e4		       4a		      lsr
+   1059  f6e5		       4a		      lsr
+   1060  f6e6		       aa		      tax
+   1061  f6e7		       bd 85 fc 	      lda	DigOffset,x
+   1062  f6ea		       85 ba		      sta	HudA
+   1063  f6ec		       a0 00		      ldy	#0
+   1064  f6ee				   HudPairLoop
+   1065  f6ee		       a6 ba		      ldx	HudA
+   1066  f6f0		       a5 bc		      lda	HudReverse
+   1067  f6f2		       d0 0b		      bne	ReversePair
+   1068  f6f4		       bd 00 fd 	      lda	FontHigh,x
+   1069  f6f7		       a6 bb		      ldx	HudB
+   1070  f6f9		       1d 32 fd 	      ora	FontLow,x
+   1071  f6fc		       4c 07 f7 	      jmp	StorePair
+   1072  f6ff				   ReversePair
+   1073  f6ff		       bd 64 fd 	      lda	FontRevLow,x
+   1074  f702		       a6 bb		      ldx	HudB
+   1075  f704		       1d 96 fd 	      ora	FontRevHigh,x
+   1076  f707				   StorePair
+   1077  f707		       91 8e		      sta	(HudPtr),y
+   1078  f709		       e6 ba		      inc	HudA
+   1079  f70b		       e6 bb		      inc	HudB
+   1080  f70d		       c8		      iny
+   1081  f70e		       c0 05		      cpy	#5
+   1082  f710		       d0 dc		      bne	HudPairLoop
+   1083  f712		       60		      rts
+   1084  f713				   AudioTick
+   1085  f713		       a5 ae		      lda	GameState
+   1086  f715		       c9 01		      cmp	#1
+   1087  f717		       d0 16		      bne	MuteMotor
+   1088  f719		       a9 08		      lda	#8
+   1089  f71b		       85 15		      sta	AUDC0
+   1090  f71d		       a9 11		      lda	#17
+   1091  f71f		       85 17		      sta	AUDF0
+   1092  f721		       a5 dc		      lda	Phase
+   1093  f723		       29 03		      and	#3
+   1094  f725		       f0 04		      beq	MotorBeat
+   1095  f727		       a9 01		      lda	#1
+   1096  f729		       d0 06		      bne	MotorVol
+   1097  f72b				   MotorBeat
+   1098  f72b		       a9 03		      lda	#3
+   1099  f72d		       d0 02		      bne	MotorVol
+   1100  f72f				   MuteMotor
+   1101  f72f		       a9 00		      lda	#0
+   1102  f731				   MotorVol
+   1103  f731		       85 19		      sta	AUDV0
+   1104  f733		       a5 b8		      lda	SfxTimer
+   1105  f735		       f0 1d		      beq	MuteEffect
+   1106  f737		       c6 b8		      dec	SfxTimer
+   1107  f739		       a6 b7		      ldx	Sfx
+   1108  f73b		       bd 7a fc 	      lda	SfxType,x
+   1109  f73e		       85 16		      sta	AUDC1
+   1110  f740		       bd 7f fc 	      lda	SfxPitch,x
+   1111  f743		       18		      clc
+   1112  f744		       65 b8		      adc	SfxTimer
+   1113  f746		       29 1f		      and	#31
+   1114  f748		       85 18		      sta	AUDF1
+   1115  f74a		       a5 b8		      lda	SfxTimer
+   1116  f74c		       4a		      lsr
+   1117  f74d		       4a		      lsr
+   1118  f74e		       18		      clc
+   1119  f74f		       69 02		      adc	#2
+   1120  f751		       85 1a		      sta	AUDV1
+   1121  f753		       60		      rts
+   1122  f754				   MuteEffect
+   1123  f754		       a9 00		      lda	#0
+   1124  f756		       85 1a		      sta	AUDV1
+   1125  f758		       60		      rts
+   1126  f759				   PositionX
+   1127  f759		       e0 02		      cpx	#2
+   1128  f75b		       90 03		      bcc	PlayerBias
+   1129  f75d		       18		      clc
+   1130  f75e		       69 01		      adc	#1
+   1131  f760				   PlayerBias
+   1132  f760		       c9 03		      cmp	#3
+   1133  f762		       b0 02		      bcs	PosClampOK
+   1134  f764		       a9 03		      lda	#3
+   1135  f766				   PosClampOK
+   1136  f766		       38		      sec
+   1137  f767		       e9 03		      sbc	#3
+   1138  f769		       85 02		      sta	WSYNC
+   1139  f76b		       38		      sec
+   1140  f76c				   PosLoop
+   1141  f76c		       e9 0f		      sbc	#15
+   1142  f76e		       b0 fc		      bcs	PosLoop
+   1143  f770		       49 07		      eor	#$07
+   1144  f772		       0a		      asl
+   1145  f773		       0a		      asl
+   1146  f774		       0a		      asl
+   1147  f775		       0a		      asl
+   1148  f776		       95 20		      sta	HMP0,x
+   1149  f778		       95 10		      sta	RESP0,x
+   1150  f77a		       60		      rts
+   1151  f800		       00 00 00 00*	      align	256
+------- FILE production/tables.inc LEVEL 2 PASS 2
+      0  f800					      include	"production/tables.inc"
+      1  f800				  -	      IF	BANK = 0
+      2  f800				  -Next
+      3  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+      4  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+      5  f800				  -	      .byte	$ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
+      6  f800				  -	      .byte	$ff,$ff,$22,$ff,$44,$ff,$ff,$ff,$ff,$ff,$4a,$ff,$ff,$ff,$ff,$4f
+      7  f800				  -	      .byte	$ff,$ff,$32,$ff,$54,$ff,$ff,$ff,$ff,$ff,$5a,$ff,$ff,$ff,$ff,$5f
+      8  f800				  -	      .byte	$ff,$ff,$42,$ff,$55,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
+      9  f800				  -	      .byte	$ff,$ff,$52,$ff,$ff,$ff,$ff,$ff,$78,$ff,$ff,$ff,$ff,$ff,$ff,$7f
+     10  f800				  -	      .byte	$ff,$ff,$62,$ff,$ff,$ff,$ff,$ff,$88,$ff,$ff,$ff,$ff,$ff,$ff,$8f
+     11  f800				  -	      .byte	$ff,$ff,$72,$ff,$ff,$ff,$ff,$ff,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
+     12  f800				  -	      .byte	$ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
+     13  f800				  -	      .byte	$ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
+     14  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     15  f800				  -RailColorWarning
+     16  f800				  -	      .byte	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     17  f800				  -	      .byte	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+     18  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     19  f800				  -	      align	256
+     20  f800				  -Alt
+     21  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     22  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     23  f800				  -	      .byte	$ff,$ff,$ff,$ff,$34,$ff,$ff,$ff,$ff,$ff,$3a,$ff,$ff,$ff,$ff,$ff
+     24  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     25  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     26  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$68,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     27  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     28  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     29  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     30  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     31  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     32  f800				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+     33  f800				  -RailColorWarningArmed
+     34  f800				  -	      .byte	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     35  f800				  -	      .byte	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+     36  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     37  f800				  -	      align	256
+     38  f800				  -Rail0
+     39  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+     40  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+     41  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+     42  f800				  -Rail1
+     43  f800				  -	      .byte	$00,$00,$00,$00,$00,$06,$ff,$99,$99,$99,$ff,$99,$99,$99,$99,$99
+     44  f800				  -	      .byte	$f9,$99,$9f,$99,$99,$99,$9f,$90,$90,$90,$90,$90,$f0,$90,$90,$90
+     45  f800				  -	      .byte	$90,$90,$90,$90,$f0,$90,$ff,$94,$94,$94,$ff,$00,$00,$00,$00,$00
+     46  f800				  -Rail2
+     47  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$ff,$00,$00,$00,$ff,$00,$00,$00,$00,$00
+     48  f800				  -	      .byte	$00,$60,$ff,$96,$96,$90,$ff,$90,$90,$90,$90,$90,$90,$90,$f0,$90
+     49  f800				  -	      .byte	$90,$90,$f0,$00,$00,$00,$ff,$08,$08,$08,$ff,$51,$51,$51,$51,$27
+     50  f800				  -Rail3
+     51  f800				  -	      .byte	$00,$00,$00,$00,$00,$60,$f0,$90,$90,$90,$f0,$90,$90,$90,$90,$90
+     52  f800				  -	      .byte	$90,$90,$f0,$90,$90,$90,$f0,$00,$00,$00,$00,$00,$00,$00,$f0,$f0
+     53  f800				  -	      .byte	$90,$00,$f0,$00,$00,$00,$f0,$20,$20,$20,$f0,$10,$10,$10,$10,$70
+     54  f800				  -	      align	256
+     55  f800				  -RailColor
+     56  f800				  -	      .byte	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     57  f800				  -	      .byte	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$8a
+     58  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     59  f800				  -RailColorArmed
+     60  f800				  -	      .byte	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     61  f800				  -	      .byte	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$8a
+     62  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     63  f800				  -RailColorClosed
+     64  f800				  -	      .byte	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     65  f800				  -	      .byte	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$46
+     66  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     67  f800				  -RailColorClosedArmed
+     68  f800				  -	      .byte	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+     69  f800				  -	      .byte	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$46
+     70  f800				  -	      .byte	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+     71  f800				  -ColorOffsets
+     72  f800				  -	      .byte	<RailColor,<RailColorArmed,<RailColorWarning,<RailColorWarningArmed,<RailColorClosed,<RailColorClosedArmed
+     73  f800				  -ColorHigh
+     74  f800				  -	      .byte	>RailColor,>RailColorArmed,>RailColorWarning,>RailColorWarningArmed,>RailColorClosed,>RailColorClosedArmed
+     75  f800				  -	      align	256
+     76  f800				  -Rail4
+     77  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$ff,$f2,$02,$02,$ff,$02,$02,$02,$02,$02
+     78  f800				  -	      .byte	$03,$3e,$ff,$02,$02,$02,$ff,$3e,$02,$02,$02,$02,$03,$0f,$ff,$82
+     79  f800				  -	      .byte	$82,$02,$ff,$0f,$03,$02,$ff,$12,$12,$12,$ff,$00,$00,$00,$00,$00
+     80  f800				  -Rail5
+     81  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02
+     82  f800				  -	      .byte	$03,$02,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02,$03,$02,$03,$02
+     83  f800				  -	      .byte	$02,$02,$03,$02,$03,$02,$03,$02,$02,$02,$03,$00,$00,$00,$00,$00
+     84  f800				  -HudLives
+     85  f800				  -	      .byte	$00,$10,$30,$70
+     86  f800				  -HudCargo
+     87  f800				  -	      .byte	$00,$10,$30,$70
+     88  f800				  -Points
+     89  f800				  -	      .byte	$00,$10,$40,$90
+     90  f800				  -CopyModes
+     91  f800				  -	      .byte	$00,$00,$01,$03
+     92  f800				  -GateLimits
+     93  f800				  -	      .byte	$70,$70,$68,$60,$58,$50,$50,$50,$50,$50
+     94  f800				  -SfxType
+     95  f800				  -	      .byte	$00,$04,$04,$04,$08
+     96  f800				  -SfxPitch
+     97  f800				  -	      .byte	$00,$04,$00,$0b,$00
+     98  f800				  -BoardBG
+     99  f800				  -	      .byte	$00
+    100  f800				  -DigOffset
+    101  f800				  -	      .byte	$00,$05,$0a,$0f,$14,$19,$1e,$23,$28,$2d
+    102  f800				  -	      align	256
+    103  f800				  -FontHigh
+    104  f800				  -	      .byte	$e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$c0,$20,$e0,$80,$e0,$c0
+    105  f800				  -	      .byte	$20,$60,$20,$c0,$a0,$a0,$e0,$20,$20,$e0,$80,$c0,$20,$c0,$60,$80
+    106  f800				  -	      .byte	$e0,$a0,$e0,$e0,$20,$40,$40,$40,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0
+    107  f800				  -	      .byte	$20,$c0
+    108  f800				  -FontLow
+    109  f800				  -	      .byte	$0e,$0a,$0a,$0a,$0e,$04,$0c,$04,$04,$0e,$0c,$02,$0e,$08,$0e,$0c
+    110  f800				  -	      .byte	$02,$06,$02,$0c,$0a,$0a,$0e,$02,$02,$0e,$08,$0c,$02,$0c,$06,$08
+    111  f800				  -	      .byte	$0e,$0a,$0e,$0e,$02,$04,$04,$04,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e
+    112  f800				  -	      .byte	$02,$0c
+    113  f800				  -FontRevLow
+    114  f800				  -	      .byte	$07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$03,$04,$07,$01,$07,$03
+    115  f800				  -	      .byte	$04,$06,$04,$03,$05,$05,$07,$04,$04,$07,$01,$03,$04,$03,$06,$01
+    116  f800				  -	      .byte	$07,$05,$07,$07,$04,$02,$02,$02,$07,$05,$07,$05,$07,$07,$05,$07
+    117  f800				  -	      .byte	$04,$03
+    118  f800				  -FontRevHigh
+    119  f800				  -	      .byte	$70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$30,$40,$70,$10,$70,$30
+    120  f800				  -	      .byte	$40,$60,$40,$30,$50,$50,$70,$40,$40,$70,$10,$30,$40,$30,$60,$10
+    121  f800				  -	      .byte	$70,$50,$70,$70,$40,$20,$20,$20,$70,$50,$70,$50,$70,$70,$50,$70
+    122  f800				  -	      .byte	$40,$30
+    123  f800				  -	      align	256
+    124  f800				  -Shape0
+    125  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    126  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    127  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    128  f800				  -	      .byte	$62,$fe,$44,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    129  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    130  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    131  f800				  -	      .byte	$00,$00,$00
+    132  f800				  -Shape0V
+    133  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    134  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    135  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    136  f800				  -	      .byte	$38,$7c,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    137  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    138  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    139  f800				  -	      .byte	$00,$00,$00
+    140  f800				  -	      align	256
+    141  f800				  -Shape1
+    142  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    143  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    144  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    145  f800				  -	      .byte	$7e,$7e,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    146  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    147  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    148  f800				  -	      .byte	$00,$00,$00
+    149  f800				  -ShapeM
+    150  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    151  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    152  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    153  f800				  -	      .byte	$02,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    154  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    155  f800				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    156  f800				  -	      .byte	$00,$00
+    157  f800					      ENDIF
+    158  f800					      IF	BANK = 1
+    159  f800				   Next
+    160  f800		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    161  f810		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    162  f820		       ff ff 23 24*	      .byte.b	$ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
+    163  f830		       ff ff 22 ff*	      .byte.b	$ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
+    164  f840		       ff ff 32 ff*	      .byte.b	$ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
+    165  f850		       ff ff 42 ff*	      .byte.b	$ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
+    166  f860		       ff ff 52 ff*	      .byte.b	$ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
+    167  f870		       ff ff 62 ff*	      .byte.b	$ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
+    168  f880		       ff ff 72 ff*	      .byte.b	$ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
+    169  f890		       ff ff 82 ff*	      .byte.b	$ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
+    170  f8a0		       ff ff 92 a2*	      .byte.b	$ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
+    171  f8b0		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    172  f8c0				   RailColorWarning
+    173  f8c0		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    174  f8d0		       06 8a 06 c6*	      .byte.b	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+    175  f8e0		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    176  f900		       00 00 00 00*	      align	256
+    177  f900				   Alt
+    178  f900		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    179  f910		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    180  f920		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
+    181  f930		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    182  f940		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    183  f950		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    184  f960		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    185  f970		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    186  f980		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    187  f990		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    188  f9a0		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    189  f9b0		       ff ff ff ff*	      .byte.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    190  f9c0				   RailColorWarningArmed
+    191  f9c0		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    192  f9d0		       06 1a 06 c6*	      .byte.b	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$2a
+    193  f9e0		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    194  fa00		       00 00 00 00*	      align	256
+    195  fa00				   Rail0
+    196  fa00		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    197  fa10		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    198  fa20		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    199  fa30				   Rail1
+    200  fa30		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$01,$ff,$92,$92,$92,$ff,$92,$92,$92,$92,$92
+    201  fa40		       f2 92 93 92*	      .byte.b	$f2,$92,$93,$92,$92,$92,$93,$90,$90,$90,$90,$90,$f0,$90,$90,$90
+    202  fa50		       90 90 90 90*	      .byte.b	$90,$90,$90,$90,$f0,$90,$ff,$94,$94,$94,$ff,$00,$00,$00,$00,$00
+    203  fa60				   Rail2
+    204  fa60		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$01,$ff,$02,$02,$02,$ff,$02,$02,$02,$02,$02
+    205  fa70		       02 1a ff 26*	      .byte.b	$02,$1a,$ff,$26,$26,$26,$ff,$24,$24,$24,$24,$24,$24,$24,$fc,$a4
+    206  fa80		       a4 24 fc 00*	      .byte.b	$a4,$24,$fc,$00,$00,$00,$ff,$08,$08,$08,$ff,$51,$51,$51,$51,$27
+    207  fa90				   Rail3
+    208  fa90		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$80,$f0,$40,$40,$40,$f0,$40,$40,$40,$40,$40
+    209  faa0		       40 40 f0 40*	      .byte.b	$40,$40,$f0,$40,$40,$40,$f0,$00,$00,$00,$00,$00,$00,$00,$f0,$f0
+    210  fab0		       90 00 f0 00*	      .byte.b	$90,$00,$f0,$00,$00,$00,$f0,$20,$20,$20,$f0,$10,$10,$10,$10,$70
+    211  fb00		       00 00 00 00*	      align	256
+    212  fb00				   RailColor
+    213  fb00		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    214  fb10		       06 8a 06 c6*	      .byte.b	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$8a
+    215  fb20		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    216  fb30				   RailColorArmed
+    217  fb30		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    218  fb40		       06 1a 06 c6*	      .byte.b	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$8a
+    219  fb50		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    220  fb60				   RailColorClosed
+    221  fb60		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$8a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    222  fb70		       06 8a 06 c6*	      .byte.b	$06,$8a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$46
+    223  fb80		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    224  fb90				   RailColorClosedArmed
+    225  fb90		       06 06 06 06*	      .byte.b	$06,$06,$06,$06,$06,$1a,$06,$46,$06,$06,$06,$06,$06,$06,$06,$06
+    226  fba0		       06 1a 06 c6*	      .byte.b	$06,$1a,$06,$c6,$08,$06,$06,$8a,$06,$06,$06,$06,$06,$8a,$06,$46
+    227  fbb0		       08 06 06 8a*	      .byte.b	$08,$06,$06,$8a,$06,$06,$06,$06,$06,$06,$06,$0a,$0a,$0a,$0a,$0a
+    228  fbc0				   ColorOffsets
+    229  fbc0		       00 30 c0 c0*	      .byte.b	<RailColor,<RailColorArmed,<RailColorWarning,<RailColorWarningArmed,<RailColorClosed,<RailColorClosedArmed
+    230  fbc6				   ColorHigh
+    231  fbc6		       fb fb f8 f9*	      .byte.b	>RailColor,>RailColorArmed,>RailColorWarning,>RailColorWarningArmed,>RailColorClosed,>RailColorClosedArmed
+    232  fc00		       00 00 00 00*	      align	256
+    233  fc00				   Rail4
+    234  fc00		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$80,$ff,$f2,$42,$42,$ff,$42,$42,$42,$42,$42
+    235  fc10		       43 7e ff 42*	      .byte.b	$43,$7e,$ff,$42,$42,$42,$ff,$3e,$02,$02,$02,$02,$03,$0f,$ff,$82
+    236  fc20		       82 02 ff 0f*	      .byte.b	$82,$02,$ff,$0f,$03,$02,$ff,$12,$12,$12,$ff,$00,$00,$00,$00,$00
+    237  fc30				   Rail5
+    238  fc30		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02
+    239  fc40		       03 02 03 02*	      .byte.b	$03,$02,$03,$02,$02,$02,$03,$02,$02,$02,$02,$02,$03,$02,$03,$02
+    240  fc50		       02 02 03 02*	      .byte.b	$02,$02,$03,$02,$03,$02,$03,$02,$02,$02,$03,$00,$00,$00,$00,$00
+    241  fc60				   HudLives
+    242  fc60		       00 10 30 70	      .byte.b	$00,$10,$30,$70
+    243  fc64				   HudCargo
+    244  fc64		       00 10 30 70	      .byte.b	$00,$10,$30,$70
+    245  fc68				   Points
+    246  fc68		       00 10 40 90	      .byte.b	$00,$10,$40,$90
+    247  fc6c				   CopyModes
+    248  fc6c		       00 00 01 03	      .byte.b	$00,$00,$01,$03
+    249  fc70				   GateLimits
+    250  fc70		       70 70 68 60*	      .byte.b	$70,$70,$68,$60,$58,$50,$50,$50,$50,$50
+    251  fc7a				   SfxType
+    252  fc7a		       00 04 04 04*	      .byte.b	$00,$04,$04,$04,$08
+    253  fc7f				   SfxPitch
+    254  fc7f		       00 04 00 0b*	      .byte.b	$00,$04,$00,$0b,$00
+    255  fc84				   BoardBG
+    256  fc84		       20		      .byte.b	$20
+    257  fc85				   DigOffset
+    258  fc85		       00 05 0a 0f*	      .byte.b	$00,$05,$0a,$0f,$14,$19,$1e,$23,$28,$2d
+    259  fd00		       00 00 00 00*	      align	256
+    260  fd00				   FontHigh
+    261  fd00		       e0 a0 a0 a0*	      .byte.b	$e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$c0,$20,$e0,$80,$e0,$c0
+    262  fd10		       20 60 20 c0*	      .byte.b	$20,$60,$20,$c0,$a0,$a0,$e0,$20,$20,$e0,$80,$c0,$20,$c0,$60,$80
+    263  fd20		       e0 a0 e0 e0*	      .byte.b	$e0,$a0,$e0,$e0,$20,$40,$40,$40,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0
+    264  fd30		       20 c0		      .byte.b	$20,$c0
+    265  fd32				   FontLow
+    266  fd32		       0e 0a 0a 0a*	      .byte.b	$0e,$0a,$0a,$0a,$0e,$04,$0c,$04,$04,$0e,$0c,$02,$0e,$08,$0e,$0c
+    267  fd42		       02 06 02 0c*	      .byte.b	$02,$06,$02,$0c,$0a,$0a,$0e,$02,$02,$0e,$08,$0c,$02,$0c,$06,$08
+    268  fd52		       0e 0a 0e 0e*	      .byte.b	$0e,$0a,$0e,$0e,$02,$04,$04,$04,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e
+    269  fd62		       02 0c		      .byte.b	$02,$0c
+    270  fd64				   FontRevLow
+    271  fd64		       07 05 05 05*	      .byte.b	$07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$03,$04,$07,$01,$07,$03
+    272  fd74		       04 06 04 03*	      .byte.b	$04,$06,$04,$03,$05,$05,$07,$04,$04,$07,$01,$03,$04,$03,$06,$01
+    273  fd84		       07 05 07 07*	      .byte.b	$07,$05,$07,$07,$04,$02,$02,$02,$07,$05,$07,$05,$07,$07,$05,$07
+    274  fd94		       04 03		      .byte.b	$04,$03
+    275  fd96				   FontRevHigh
+    276  fd96		       70 50 50 50*	      .byte.b	$70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$30,$40,$70,$10,$70,$30
+    277  fda6		       40 60 40 30*	      .byte.b	$40,$60,$40,$30,$50,$50,$70,$40,$40,$70,$10,$30,$40,$30,$60,$10
+    278  fdb6		       70 50 70 70*	      .byte.b	$70,$50,$70,$70,$40,$20,$20,$20,$70,$50,$70,$50,$70,$70,$50,$70
+    279  fdc6		       40 30		      .byte.b	$40,$30
+    280  fe00		       00 00 00 00*	      align	256
+    281  fe00				   Shape0
+    282  fe00		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    283  fe10		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    284  fe20		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    285  fe30		       62 fe 44 00*	      .byte.b	$62,$fe,$44,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    286  fe40		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    287  fe50		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    288  fe60		       00 00 00 	      .byte.b	$00,$00,$00
+    289  fe63				   Shape0V
+    290  fe63		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    291  fe73		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    292  fe83		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    293  fe93		       38 7c 54 00*	      .byte.b	$38,$7c,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    294  fea3		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    295  feb3		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    296  fec3		       00 00 00 	      .byte.b	$00,$00,$00
+    297  ff00		       00 00 00 00*	      align	256
+    298  ff00				   Shape1
+    299  ff00		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    300  ff10		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    301  ff20		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    302  ff30		       7e 7e 42 00*	      .byte.b	$7e,$7e,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    303  ff40		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    304  ff50		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    305  ff60		       00 00 00 	      .byte.b	$00,$00,$00
+    306  ff63				   ShapeM
+    307  ff63		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    308  ff73		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    309  ff83		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    310  ff93		       02 02 00 00*	      .byte.b	$02,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    311  ffa3		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    312  ffb3		       00 00 00 00*	      .byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    313  ffc3		       00 00		      .byte.b	$00,$00
+    314  ffc5					      ENDIF
+    315  ffc5				  -	      IF	BANK = 2
+    316  ffc5				  -Next
+    317  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    318  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    319  ffc5				  -	      .byte	$ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
+    320  ffc5				  -	      .byte	$ff,$ff,$22,$ff,$44,$ff,$ff,$ff,$ff,$ff,$4a,$ff,$ff,$ff,$ff,$4f
+    321  ffc5				  -	      .byte	$ff,$ff,$32,$ff,$54,$ff,$ff,$ff,$ff,$ff,$5a,$ff,$ff,$ff,$ff,$5f
+    322  ffc5				  -	      .byte	$ff,$ff,$42,$ff,$55,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
+    323  ffc5				  -	      .byte	$ff,$ff,$52,$ff,$ff,$ff,$ff,$ff,$78,$ff,$ff,$ff,$ff,$ff,$ff,$7f
+    324  ffc5				  -	      .byte	$ff,$ff,$62,$ff,$ff,$ff,$ff,$ff,$88,$ff,$ff,$ff,$ff,$ff,$ff,$8f
+    325  ffc5				  -	      .byte	$ff,$ff,$72,$ff,$ff,$ff,$ff,$ff,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
+    326  ffc5				  -	      .byte	$ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
+    327  ffc5				  -	      .byte	$ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
+    328  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    329  ffc5				  -RailColorWarning
+    330  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    331  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    332  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    333  ffc5				  -	      align	256
+    334  ffc5				  -Alt
+    335  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    336  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    337  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$34,$ff,$ff,$ff,$ff,$ff,$3a,$ff,$ff,$ff,$ff,$ff
+    338  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    339  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    340  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$68,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    341  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    342  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    343  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    344  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    345  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    346  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    347  ffc5				  -RailColorWarningArmed
+    348  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    349  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    350  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    351  ffc5				  -	      align	256
+    352  ffc5				  -Rail0
+    353  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    354  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    355  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    356  ffc5				  -Rail1
+    357  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$01,$02,$02,$02,$01,$00,$00,$01
+    358  ffc5				  -	      .byte	$02,$02,$02,$01,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    359  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$02,$03,$02,$02,$00
+    360  ffc5				  -Rail2
+    361  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$33,$48,$7b,$4a,$4b,$00,$00,$49
+    362  ffc5				  -	      .byte	$4a,$4a,$32,$31,$00,$00,$00,$00,$73,$15,$33,$15,$73,$00,$00,$00
+    363  ffc5				  -	      .byte	$00,$00,$00,$77,$21,$23,$21,$71,$00,$00,$dc,$85,$8c,$85,$9d,$00
+    364  ffc5				  -Rail3
+    365  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$90,$f0,$f0,$90,$90,$00,$00,$f0
+    366  ffc5				  -	      .byte	$10,$70,$10,$f0,$00,$00,$00,$00,$60,$10,$20,$40,$30,$00,$00,$00
+    367  ffc5				  -	      .byte	$00,$00,$00,$30,$50,$30,$50,$50,$00,$00,$d0,$40,$c0,$40,$40,$00
+    368  ffc5				  -	      align	256
+    369  ffc5				  -RailColor
+    370  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    371  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    372  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    373  ffc5				  -RailColorArmed
+    374  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    375  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    376  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    377  ffc5				  -RailColorClosed
+    378  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    379  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    380  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    381  ffc5				  -RailColorClosedArmed
+    382  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$06,$06,$46,$46,$46,$46,$46,$06,$06,$46
+    383  ffc5				  -	      .byte	$46,$46,$46,$46,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$06,$06
+    384  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    385  ffc5				  -ColorOffsets
+    386  ffc5				  -	      .byte	<RailColor,<RailColorArmed,<RailColorWarning,<RailColorWarningArmed,<RailColorClosed,<RailColorClosedArmed
+    387  ffc5				  -ColorHigh
+    388  ffc5				  -	      .byte	>RailColor,>RailColorArmed,>RailColorWarning,>RailColorWarningArmed,>RailColorClosed,>RailColorClosedArmed
+    389  ffc5				  -	      align	256
+    390  ffc5				  -Rail4
+    391  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$78,$40,$70,$40,$78,$00,$00,$70
+    392  ffc5				  -	      .byte	$48,$70,$50,$48,$00,$00,$00,$00,$e0,$40,$40,$40,$40,$00,$00,$00
+    393  ffc5				  -	      .byte	$00,$00,$00,$e0,$80,$c0,$80,$e0,$00,$00,$28,$a8,$10,$90,$90,$00
+    394  ffc5				  -Rail5
+    395  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    396  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    397  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    398  ffc5				  -HudLives
+    399  ffc5				  -	      .byte	$00,$10,$30,$70
+    400  ffc5				  -HudCargo
+    401  ffc5				  -	      .byte	$00,$10,$30,$70
+    402  ffc5				  -Points
+    403  ffc5				  -	      .byte	$00,$10,$40,$90
+    404  ffc5				  -CopyModes
+    405  ffc5				  -	      .byte	$00,$00,$01,$03
+    406  ffc5				  -GateLimits
+    407  ffc5				  -	      .byte	$70,$70,$68,$60,$58,$50,$50,$50,$50,$50
+    408  ffc5				  -SfxType
+    409  ffc5				  -	      .byte	$00,$04,$04,$04,$08
+    410  ffc5				  -SfxPitch
+    411  ffc5				  -	      .byte	$00,$04,$00,$0b,$00
+    412  ffc5				  -BoardBG
+    413  ffc5				  -	      .byte	$00
+    414  ffc5				  -DigOffset
+    415  ffc5				  -	      .byte	$00,$05,$0a,$0f,$14,$19,$1e,$23,$28,$2d
+    416  ffc5				  -	      align	256
+    417  ffc5				  -FontHigh
+    418  ffc5				  -	      .byte	$e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$c0,$20,$e0,$80,$e0,$c0
+    419  ffc5				  -	      .byte	$20,$60,$20,$c0,$a0,$a0,$e0,$20,$20,$e0,$80,$c0,$20,$c0,$60,$80
+    420  ffc5				  -	      .byte	$e0,$a0,$e0,$e0,$20,$40,$40,$40,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0
+    421  ffc5				  -	      .byte	$20,$c0
+    422  ffc5				  -FontLow
+    423  ffc5				  -	      .byte	$0e,$0a,$0a,$0a,$0e,$04,$0c,$04,$04,$0e,$0c,$02,$0e,$08,$0e,$0c
+    424  ffc5				  -	      .byte	$02,$06,$02,$0c,$0a,$0a,$0e,$02,$02,$0e,$08,$0c,$02,$0c,$06,$08
+    425  ffc5				  -	      .byte	$0e,$0a,$0e,$0e,$02,$04,$04,$04,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e
+    426  ffc5				  -	      .byte	$02,$0c
+    427  ffc5				  -FontRevLow
+    428  ffc5				  -	      .byte	$07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$03,$04,$07,$01,$07,$03
+    429  ffc5				  -	      .byte	$04,$06,$04,$03,$05,$05,$07,$04,$04,$07,$01,$03,$04,$03,$06,$01
+    430  ffc5				  -	      .byte	$07,$05,$07,$07,$04,$02,$02,$02,$07,$05,$07,$05,$07,$07,$05,$07
+    431  ffc5				  -	      .byte	$04,$03
+    432  ffc5				  -FontRevHigh
+    433  ffc5				  -	      .byte	$70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$30,$40,$70,$10,$70,$30
+    434  ffc5				  -	      .byte	$40,$60,$40,$30,$50,$50,$70,$40,$40,$70,$10,$30,$40,$30,$60,$10
+    435  ffc5				  -	      .byte	$70,$50,$70,$70,$40,$20,$20,$20,$70,$50,$70,$50,$70,$70,$50,$70
+    436  ffc5				  -	      .byte	$40,$30
+    437  ffc5				  -	      align	256
+    438  ffc5				  -Shape0
+    439  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    440  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    441  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    442  ffc5				  -	      .byte	$62,$fe,$44,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    443  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    444  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    445  ffc5				  -	      .byte	$00,$00,$00
+    446  ffc5				  -Shape0V
+    447  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    448  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    449  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    450  ffc5				  -	      .byte	$38,$7c,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    451  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    452  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    453  ffc5				  -	      .byte	$00,$00,$00
+    454  ffc5				  -	      align	256
+    455  ffc5				  -Shape1
+    456  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    457  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    458  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    459  ffc5				  -	      .byte	$7e,$7e,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    460  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    461  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    462  ffc5				  -	      .byte	$00,$00,$00
+    463  ffc5				  -ShapeM
+    464  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    465  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    466  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    467  ffc5				  -	      .byte	$02,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    468  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    469  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    470  ffc5				  -	      .byte	$00,$00
+    471  ffc5					      ENDIF
+    472  ffc5				  -	      IF	BANK = 3
+    473  ffc5				  -Next
+    474  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    475  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    476  ffc5				  -	      .byte	$ff,$ff,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f,$3f
+    477  ffc5				  -	      .byte	$ff,$ff,$22,$ff,$ff,$45,$ff,$ff,$ff,$ff,$ff,$4b,$ff,$ff,$ff,$4f
+    478  ffc5				  -	      .byte	$ff,$ff,$32,$ff,$ff,$55,$ff,$ff,$ff,$ff,$ff,$5b,$ff,$ff,$ff,$5f
+    479  ffc5				  -	      .byte	$ff,$ff,$42,$ff,$ff,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f,$6f
+    480  ffc5				  -	      .byte	$ff,$ff,$52,$ff,$ff,$ff,$ff,$77,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$7f
+    481  ffc5				  -	      .byte	$ff,$ff,$62,$ff,$ff,$ff,$ff,$87,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$8f
+    482  ffc5				  -	      .byte	$ff,$ff,$72,$ff,$ff,$ff,$ff,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f,$9f
+    483  ffc5				  -	      .byte	$ff,$ff,$82,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$af
+    484  ffc5				  -	      .byte	$ff,$ff,$92,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae
+    485  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    486  ffc5				  -RailColorWarning
+    487  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    488  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    489  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    490  ffc5				  -	      align	256
+    491  ffc5				  -Alt
+    492  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    493  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    494  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$35,$ff,$ff,$ff,$ff,$ff,$3b,$ff,$ff,$ff,$ff
+    495  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    496  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    497  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$67,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    498  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    499  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    500  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    501  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    502  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    503  ffc5				  -	      .byte	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+    504  ffc5				  -RailColorWarningArmed
+    505  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    506  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    507  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    508  ffc5				  -	      align	256
+    509  ffc5				  -Rail0
+    510  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    511  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$c0,$40,$40,$40,$c0
+    512  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    513  ffc5				  -Rail1
+    514  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$09,$09,$09,$0f,$06,$00,$7b,$32,$33,$32
+    515  ffc5				  -	      .byte	$32,$00,$00,$00,$00,$2b,$2a,$2b,$2a,$3a,$00,$3a,$aa,$aa,$ab,$3a
+    516  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$3b,$12,$12,$12,$13,$00
+    517  ffc5				  -Rail2
+    518  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$8e,$52,$4e,$4a,$92,$00,$31,$4a,$79,$49
+    519  ffc5				  -	      .byte	$4a,$00,$00,$00,$00,$40,$c1,$c0,$40,$40,$00,$15,$1d,$1d,$1d,$15
+    520  ffc5				  -	      .byte	$00,$00,$00,$77,$21,$23,$21,$71,$00,$00,$c1,$41,$c1,$41,$41,$00
+    521  ffc5				  -Rail3
+    522  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$90,$a0,$a0,$a0,$90,$00,$e0,$10,$10,$10
+    523  ffc5				  -	      .byte	$e0,$00,$00,$00,$00,$90,$50,$d0,$50,$50,$00,$c0,$80,$80,$80,$80
+    524  ffc5				  -	      .byte	$00,$00,$00,$30,$50,$30,$50,$50,$00,$00,$40,$50,$40,$40,$c0,$00
+    525  ffc5				  -	      align	256
+    526  ffc5				  -RailColor
+    527  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    528  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    529  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    530  ffc5				  -RailColorArmed
+    531  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    532  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    533  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    534  ffc5				  -RailColorClosed
+    535  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    536  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    537  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    538  ffc5				  -RailColorClosedArmed
+    539  ffc5				  -	      .byte	$06,$06,$06,$06,$06,$06,$1a,$1a,$1a,$1a,$1a,$06,$1a,$1a,$1a,$1a
+    540  ffc5				  -	      .byte	$1a,$06,$06,$06,$06,$8e,$8e,$8e,$8e,$8e,$06,$8e,$8e,$8e,$8e,$8e
+    541  ffc5				  -	      .byte	$06,$06,$06,$ce,$ce,$ce,$ce,$ce,$06,$06,$ce,$ce,$ce,$ce,$ce,$06
+    542  ffc5				  -ColorOffsets
+    543  ffc5				  -	      .byte	<RailColor,<RailColorArmed,<RailColorWarning,<RailColorWarningArmed,<RailColorClosed,<RailColorClosedArmed
+    544  ffc5				  -ColorHigh
+    545  ffc5				  -	      .byte	>RailColor,>RailColorArmed,>RailColorWarning,>RailColorWarningArmed,>RailColorClosed,>RailColorClosedArmed
+    546  ffc5				  -	      align	256
+    547  ffc5				  -Rail4
+    548  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$27,$a8,$6b,$29,$27,$00,$49,$51,$61,$50
+    549  ffc5				  -	      .byte	$49,$00,$00,$00,$00,$3a,$93,$93,$93,$ba,$00,$ab,$2a,$2b,$2a,$3a
+    550  ffc5				  -	      .byte	$00,$00,$00,$e0,$80,$c0,$80,$e0,$00,$00,$12,$2a,$39,$29,$a9,$00
+    551  ffc5				  -Rail5
+    552  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$01,$00
+    553  ffc5				  -	      .byte	$01,$00,$00,$00,$00,$01,$01,$01,$01,$01,$00,$14,$1d,$1c,$1d,$15
+    554  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$00,$00,$00,$00
+    555  ffc5				  -HudLives
+    556  ffc5				  -	      .byte	$00,$10,$30,$70
+    557  ffc5				  -HudCargo
+    558  ffc5				  -	      .byte	$00,$10,$30,$70
+    559  ffc5				  -Points
+    560  ffc5				  -	      .byte	$00,$10,$40,$90
+    561  ffc5				  -CopyModes
+    562  ffc5				  -	      .byte	$00,$00,$01,$03
+    563  ffc5				  -GateLimits
+    564  ffc5				  -	      .byte	$70,$70,$68,$60,$58,$50,$50,$50,$50,$50
+    565  ffc5				  -SfxType
+    566  ffc5				  -	      .byte	$00,$04,$04,$04,$08
+    567  ffc5				  -SfxPitch
+    568  ffc5				  -	      .byte	$00,$04,$00,$0b,$00
+    569  ffc5				  -BoardBG
+    570  ffc5				  -	      .byte	$00
+    571  ffc5				  -DigOffset
+    572  ffc5				  -	      .byte	$00,$05,$0a,$0f,$14,$19,$1e,$23,$28,$2d
+    573  ffc5				  -	      align	256
+    574  ffc5				  -FontHigh
+    575  ffc5				  -	      .byte	$e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$c0,$20,$e0,$80,$e0,$c0
+    576  ffc5				  -	      .byte	$20,$60,$20,$c0,$a0,$a0,$e0,$20,$20,$e0,$80,$c0,$20,$c0,$60,$80
+    577  ffc5				  -	      .byte	$e0,$a0,$e0,$e0,$20,$40,$40,$40,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0
+    578  ffc5				  -	      .byte	$20,$c0
+    579  ffc5				  -FontLow
+    580  ffc5				  -	      .byte	$0e,$0a,$0a,$0a,$0e,$04,$0c,$04,$04,$0e,$0c,$02,$0e,$08,$0e,$0c
+    581  ffc5				  -	      .byte	$02,$06,$02,$0c,$0a,$0a,$0e,$02,$02,$0e,$08,$0c,$02,$0c,$06,$08
+    582  ffc5				  -	      .byte	$0e,$0a,$0e,$0e,$02,$04,$04,$04,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e
+    583  ffc5				  -	      .byte	$02,$0c
+    584  ffc5				  -FontRevLow
+    585  ffc5				  -	      .byte	$07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$03,$04,$07,$01,$07,$03
+    586  ffc5				  -	      .byte	$04,$06,$04,$03,$05,$05,$07,$04,$04,$07,$01,$03,$04,$03,$06,$01
+    587  ffc5				  -	      .byte	$07,$05,$07,$07,$04,$02,$02,$02,$07,$05,$07,$05,$07,$07,$05,$07
+    588  ffc5				  -	      .byte	$04,$03
+    589  ffc5				  -FontRevHigh
+    590  ffc5				  -	      .byte	$70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$30,$40,$70,$10,$70,$30
+    591  ffc5				  -	      .byte	$40,$60,$40,$30,$50,$50,$70,$40,$40,$70,$10,$30,$40,$30,$60,$10
+    592  ffc5				  -	      .byte	$70,$50,$70,$70,$40,$20,$20,$20,$70,$50,$70,$50,$70,$70,$50,$70
+    593  ffc5				  -	      .byte	$40,$30
+    594  ffc5				  -	      align	256
+    595  ffc5				  -Shape0
+    596  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    597  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    598  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    599  ffc5				  -	      .byte	$62,$fe,$44,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    600  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    601  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    602  ffc5				  -	      .byte	$00,$00,$00
+    603  ffc5				  -Shape0V
+    604  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    605  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    606  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    607  ffc5				  -	      .byte	$38,$7c,$54,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    608  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    609  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    610  ffc5				  -	      .byte	$00,$00,$00
+    611  ffc5				  -	      align	256
+    612  ffc5				  -Shape1
+    613  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    614  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    615  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    616  ffc5				  -	      .byte	$7e,$7e,$42,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    617  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    618  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    619  ffc5				  -	      .byte	$00,$00,$00
+    620  ffc5				  -ShapeM
+    621  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    622  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    623  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    624  ffc5				  -	      .byte	$02,$02,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    625  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    626  ffc5				  -	      .byte	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    627  ffc5				  -	      .byte	$00,$00
+    628  ffc5					      ENDIF
+------- FILE production/game.asm
+   1153  fff5					      org	$FFF5
+   1154  fff5		       01		      .byte.b	BANK
+   1155  fffc					      org	$FFFC
+   1156  fffc		       00 f0		      .word.w	Reset
+   1157  fffe		       00 f0		      .word.w	Reset
