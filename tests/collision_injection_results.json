@@ -1,0 +1,48 @@
+{
+  "rom_bytes": 16384,
+  "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+  "method": "Actual Stella 8 libretro frame execution after controlled RIOT RAM injection; target hist[0], hist[2], hist[4], hist[6] in turn with closed crossing.",
+  "results": [
+    {
+      "target_index": 0,
+      "expected_crash_kind": 1,
+      "actual_crash_kind": 1,
+      "lives_after": 2,
+      "cargo_after": 0,
+      "flash_after": 24,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+      "pass": true
+    },
+    {
+      "target_index": 1,
+      "expected_crash_kind": 2,
+      "actual_crash_kind": 2,
+      "lives_after": 2,
+      "cargo_after": 0,
+      "flash_after": 24,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+      "pass": true
+    },
+    {
+      "target_index": 2,
+      "expected_crash_kind": 3,
+      "actual_crash_kind": 3,
+      "lives_after": 2,
+      "cargo_after": 0,
+      "flash_after": 24,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+      "pass": true
+    },
+    {
+      "target_index": 3,
+      "expected_crash_kind": 4,
+      "actual_crash_kind": 4,
+      "lives_after": 2,
+      "cargo_after": 0,
+      "flash_after": 24,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

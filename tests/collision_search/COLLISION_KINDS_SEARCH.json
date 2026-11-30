@@ -1,0 +1,913 @@
+{
+  "frames_per_run": 18000,
+  "runs": [
+    {
+      "seed": 20261131,
+      "crash_kinds": {
+        "2": 4,
+        "1": 16
+      },
+      "events": [
+        {
+          "frame": 220,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 1956,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 2628,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 2801,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 3137,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 6401,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 8054,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 9838,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 10310,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 10483,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10819,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 11155,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 11376,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 12808,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 13480,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 13701,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 14661,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 14997,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 16362,
+          "kind": 2,
+          "level": 2
+        },
+        {
+          "frame": 16650,
+          "kind": 1,
+          "level": 2
+        }
+      ],
+      "risk_deliveries": 13,
+      "max_cargo": 3,
+      "lives_lost": 14,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261132,
+      "crash_kinds": {
+        "1": 14,
+        "2": 5
+      },
+      "events": [
+        {
+          "frame": 844,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 3164,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 3652,
+          "kind": 2,
+          "level": 4
+        },
+        {
+          "frame": 5505,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 5945,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 6617,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 6838,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 7462,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9918,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 10899,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 11907,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 13387,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 13608,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 14232,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 15272,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 15493,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 16117,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17125,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17346,
+          "kind": 2,
+          "level": 1
+        }
+      ],
+      "risk_deliveries": 13,
+      "max_cargo": 3,
+      "lives_lost": 13,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261133,
+      "crash_kinds": {
+        "1": 22,
+        "2": 1
+      },
+      "events": [
+        {
+          "frame": 508,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 1316,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 1652,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 5529,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 6585,
+          "kind": 2,
+          "level": 4
+        },
+        {
+          "frame": 8353,
+          "kind": 1,
+          "level": 5
+        },
+        {
+          "frame": 8526,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 8862,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9198,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9707,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10043,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10379,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10552,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10888,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 11896,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 12405,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 13413,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 14925,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 16242,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 16578,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 16914,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 17087,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17759,
+          "kind": 1,
+          "level": 1
+        }
+      ],
+      "risk_deliveries": 12,
+      "max_cargo": 3,
+      "lives_lost": 16,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261134,
+      "crash_kinds": {
+        "2": 5,
+        "1": 13
+      },
+      "events": [
+        {
+          "frame": 220,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 1284,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 3772,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 3993,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 4953,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 6737,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 6958,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 7582,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 8726,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 9907,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10715,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 11387,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 11608,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 12904,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 14688,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 15197,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17597,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 17885,
+          "kind": 1,
+          "level": 1
+        }
+      ],
+      "risk_deliveries": 13,
+      "max_cargo": 3,
+      "lives_lost": 12,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261135,
+      "crash_kinds": {
+        "1": 21,
+        "2": 2
+      },
+      "events": [
+        {
+          "frame": 172,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 1180,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 2996,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 4513,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 4881,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 5657,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 6838,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 7310,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 7646,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 7867,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 8491,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9163,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9336,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9672,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10008,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10181,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10853,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 12197,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 15226,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 16002,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 16674,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 16895,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 17183,
+          "kind": 1,
+          "level": 1
+        }
+      ],
+      "risk_deliveries": 15,
+      "max_cargo": 3,
+      "lives_lost": 16,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261136,
+      "crash_kinds": {
+        "2": 1,
+        "1": 19
+      },
+      "events": [
+        {
+          "frame": 220,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 844,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 1180,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 1353,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 4617,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 5289,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 5462,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 6134,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 6806,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 7651,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 7987,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 8763,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 8936,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9608,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 10720,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 15269,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 15605,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 15941,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 16786,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17594,
+          "kind": 1,
+          "level": 2
+        }
+      ],
+      "risk_deliveries": 12,
+      "max_cargo": 3,
+      "lives_lost": 14,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261137,
+      "crash_kinds": {
+        "1": 16,
+        "2": 7
+      },
+      "events": [
+        {
+          "frame": 172,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 1180,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 2004,
+          "kind": 2,
+          "level": 2
+        },
+        {
+          "frame": 2849,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 3961,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 4969,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 5190,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 7702,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 8374,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 8595,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 8883,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9555,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9776,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 11072,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 11440,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 11661,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 12957,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 13293,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 14274,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 14658,
+          "kind": 2,
+          "level": 2
+        },
+        {
+          "frame": 16442,
+          "kind": 2,
+          "level": 3
+        },
+        {
+          "frame": 16951,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17287,
+          "kind": 1,
+          "level": 1
+        }
+      ],
+      "risk_deliveries": 7,
+      "max_cargo": 3,
+      "lives_lost": 16,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    },
+    {
+      "seed": 20261138,
+      "crash_kinds": {
+        "2": 1,
+        "1": 13
+      },
+      "events": [
+        {
+          "frame": 220,
+          "kind": 2,
+          "level": 1
+        },
+        {
+          "frame": 1884,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 2660,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 3505,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 3841,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 7105,
+          "kind": 1,
+          "level": 3
+        },
+        {
+          "frame": 7614,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 7950,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 9062,
+          "kind": 1,
+          "level": 2
+        },
+        {
+          "frame": 9235,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 13675,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 14347,
+          "kind": 1,
+          "level": 4
+        },
+        {
+          "frame": 14856,
+          "kind": 1,
+          "level": 1
+        },
+        {
+          "frame": 17784,
+          "kind": 1,
+          "level": 3
+        }
+      ],
+      "risk_deliveries": 15,
+      "max_cargo": 3,
+      "lives_lost": 10,
+      "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3"
+    }
+  ],
+  "naturally_observed_kinds": [
+    1,
+    2
+  ]
+}

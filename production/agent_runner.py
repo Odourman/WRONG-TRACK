@@ -85,6 +85,13 @@ for fr in range(total):
    elif profile=='aggressive':risk=True;first=True;third=True;late=laps%4==0
    elif profile=='expert':risk=lives>=2 and laps%3!=0;first=True;third=True;late=False
    elif profile=='strategic':risk=lives>=2 and laps%4==0;first=True;third=True;late=(lives==1 and laps%5==0)
+   elif profile=='cargo_gate':risk=level>=5;first=True;third=True;late=(level>=5 and laps%3==0)
+   elif profile.startswith('gate'):
+    mode=int(profile[4:]);risk=level>=5;first=True;third=True;late=False
+    if level>=5:
+     if mode&1:first=laps%2==0
+     if mode&2:third=laps%2==0
+     if mode&4:late=laps%2==0
    elif profile=='random':risk=bool(rng.getrandbits(1));first=bool(rng.getrandbits(1));third=bool(rng.getrandbits(1));late=rng.randrange(16)==0
    elif profile=='adversarial':risk=laps%2==0;first=laps%3!=0;third=laps%4==0;late=not first
    elif profile.startswith('combo'):
