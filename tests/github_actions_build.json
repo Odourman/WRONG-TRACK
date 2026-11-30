@@ -1,0 +1,18 @@
+{
+  "corrected_workflow_run": 46470706555,
+  "workflow": "Build NTSC F6 ROM",
+  "branch": "production/romdev-iv-critical-bank-graphics-20261130",
+  "commit": "a745a2a789be4853e7cd197b97699e9b38f2da75",
+  "conclusion": "success",
+  "artifact_id": 15401614280,
+  "artifact_name": "wrong-track-ntsc-rom-and-source",
+  "artifact_bytes": 339745,
+  "rom_bytes": 16384,
+  "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
+  "bank_bytes": [4096, 4096, 4096, 4096],
+  "pinned_dasm_version": "2.20.14.1",
+  "pinned_dasm_sha256": "cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291",
+  "initial_unpinned_workflow_run": 46469218393,
+  "initial_unpinned_workflow_conclusion": "failure",
+  "initial_failure_cause": "moving upstream DASM HEAD failed to resolve this source; the workflow now pins the compatible native 2.20.14.1 binary"
+}
