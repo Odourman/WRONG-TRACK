@@ -680,8 +680,15 @@ DeliveryPointsReady:
         clc
         adc Score
         sta Score
-        lda ScoreHi
-        adc #0
+        ldx Cargo
+        lda RiskAward
+        beq BaseDeliveryHundreds
+        lda RiskHundreds,x
+        bne DeliveryHundredsReady
+BaseDeliveryHundreds:
+        lda #0
+DeliveryHundredsReady:
+        adc ScoreHi
         bcc ScoreOK
         lda #$99
         sta Score
