@@ -1,0 +1,47 @@
+name: Archive P5a production acceptance evidence
+on:
+  push:
+    branches: [production/p5a-evidence-20261130]
+    paths: ['.github/workflows/production-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate on exact completed acceptance run and archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run watch 46326024063 --exit-status --interval 15
+          P=production/final-evidence/P5a
+          mkdir -p "$P"
+          gh run download 46326024056 -n production-native -D "$P/native"
+          gh run download 46326024065 -n production-stella -D "$P/stella"
+          for policy in directed stress expert; do gh run download 46326024063 -n "production-$policy" -D "$P/$policy"; done
+          python - <<'PY'
+          import pathlib,hashlib,json
+          p=pathlib.Path('production/final-evidence/P5a')
+          target='9ec2fa57fe9d449e187fe5a9c390c5818a9b75b10e54ef34b6d8f6880f54f928'
+          for mode in ['native','stella','directed','stress','expert']:
+              r=p/mode/'evidence/WRONG_TRACK_NTSC.bin'
+              assert r.stat().st_size==16384
+              assert hashlib.sha256(r.read_bytes()).hexdigest()==target
+          for mode,count in [('directed',18000),('stress',100000),('expert',16000)]:
+              j=json.loads((p/mode/'evidence'/f'{mode}.json').read_text())
+              assert j['active_frames']==count and j['rom_sha256']==target
+              assert j['raster_histogram']=={'262':count}
+              assert set(j['all_raster_histogram'])=={'262'}
+              assert all(v==0 for k,v in j.items() if k.endswith('_errors'))
+          files=sorted(x for x in p.rglob('*') if x.is_file())
+          (p/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+str(x.relative_to(p))+'\n' for x in files))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$P"
+          git commit -m "Archive P5a native ROM and actual emulator acceptance evidence"
+          git push origin HEAD:production/p5a-evidence-20261130
