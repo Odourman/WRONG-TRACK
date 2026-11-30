@@ -236,7 +236,9 @@ func(p *Probe) verifyEvents(prev,s State){
   p.DeliveryChecks++;p.AllDeliveries++
   if prev.Dest==0x5d{p.SafeDeliveries++}else{p.RiskDeliveries++}
   if prev.Cargo==3{p.AllLongDeliveries++}
-  score:=prev.Score+10*prev.Cargo*prev.Cargo;if score>9999{score=9999}
+  score:=prev.Score+10*prev.Cargo*prev.Cargo
+  if prev.Dest==0x8e {score+=10*prev.Cargo}
+  if score>9999{score=9999}
   if s.Cargo!=0||s.Score!=score||s.High<score {p.DeliveryErrors++}
  }else if s.Score!=prev.Score{p.ScoreErrors++}
 }
