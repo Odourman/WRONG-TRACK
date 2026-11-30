@@ -1,106 +1,95 @@
         processor 6502
-
-; WRONG TRACK! - compact F6-compatible four-route arcade game.
-; The four identical banks keep execution safe while the cartridge uses F6.
-
-VSYNC   = $00
-VBLANK  = $01
-WSYNC   = $02
-NUSIZ0  = $04
-NUSIZ1  = $05
-COLUP0  = $06
-COLUP1  = $07
-COLUPF  = $08
-COLUBK  = $09
-PF1     = $0E
-PF2     = $0F
-PF0     = $0D
-RESP0   = $10
-RESP1   = $11
-AUDC0   = $15
-AUDF0   = $17
-AUDV0   = $19
-GRP0    = $1B
-GRP1    = $1C
-HMOVE   = $2A
-HMCLR   = $2B
-SWCHA   = $0280
-SWCHB   = $0282
-INPT4   = $000C
-RESBL   = $14
-ENABL   = $1F
-HMP0    = $20
-HMP1    = $21
-HMBL    = $23
-CTRLPF  = $0A
-
-        IFNCONST NTSC
-NTSC    = 1
-        ENDIF
-        IFNCONST BANK
-BANK    = 0
-        ENDIF
-        IF BANK = 0
-BANKBG  = $C2
-        ENDIF
-        IF BANK = 1
-BANKBG  = $34
-        ENDIF
-        IF BANK = 2
-BANKBG  = $82
-        ENDIF
-        IF BANK = 3
-BANKBG  = $46
-        ENDIF
-        IF NTSC
-VBLANK_LINES = 37
-OVERSCAN_LINES = 26
-        ELSE
-VBLANK_LINES = 87
-OVERSCAN_LINES = 26
-        ENDIF
-
-MODE    = $80
-LANE    = $81
-SWLANE  = $82
-SWITCH  = $83
-JOYWAIT = $84
-LASTFIRE = $85
-TICK    = $86
-TARGET  = $87
-HAZARD  = $88
-LIVES   = $89
-SCORELO = $8A
-SCOREHI = $8B
-HISCORELO = $B9
-HISCOREHI = $BA
-HAZSTART = $BB
-HAZEND   = $BC
-STREAK   = $BD
-DELIVER = $8C
-ROUND   = $8D
-RNG     = $8E
-SFX     = $8F
-TEMP    = $90
-PTR0    = $91
-PTR0H   = $92
-PTR1    = $93
-PTR1H   = $94
-PTR2    = $95
-PTR2H   = $96
-EXTRALINES = $97
-XPOS    = $98
-CARS    = $99
-WAGSHIFT = $9A
-HUD0    = $9B
-HUD1    = $9C
-HUD2    = $9D
-HUD3    = $9E
-HUD4    = $A9
-HUDPF0  = $AA
-HUDPF1  = $AF
-HUDPF2  = $B4
-
+VSYNC=$00
+VBLANK=$01
+WSYNC=$02
+NUSIZ0=$04
+NUSIZ1=$05
+COLUP0=$06
+COLUP1=$07
+COLUPF=$08
+COLUBK=$09
+CTRLPF=$0A
+PF0=$0D
+PF1=$0E
+PF2=$0F
+RESP0=$10
+RESP1=$11
+GRP0=$1B
+GRP1=$1C
+ENAM0=$1D
+ENAM1=$1E
+HMP0=$20
+HMP1=$21
+HMOVE=$2A
+HMCLR=$2B
+SWCHA=$0280
+SWCHB=$0282
+INPT4=$0C
+INTIM=$0284
+TIM64T=$0296
+REFP0=$0B
+AUDC0=$15
+AUDC1=$16
+AUDF0=$17
+AUDF1=$18
+AUDV0=$19
+AUDV1=$1A
+Hud=$90
+HudPtr=$8E
+GameState=$AE
+Bank=$AF
+Level=$B0
+Delivered=$B1
+ScoreHi=$B2
+HighLo=$B3
+HighHi=$B4
+GateLimit=$B5
+GateWarn=$B6
+Sfx=$B7
+SfxTimer=$B8
+HudTmp=$B9
+HudA=$BA
+HudB=$BB
+HudReverse=$BC
+HeadDir=$BD
+LevelGlyph=$BE
+HeadWide=$C3
+RiskAward=$C4
+M0Ptr=$86
+M1Ptr=$88
+M0G=$8A
+M1G=$8B
+M0X=$8C
+M1X=$8D
+Hist=$D4
+Dest=$DB
+Phase=$DC
+Cargo=$DD
+Score=$DE
+Lives=$DF
+Armed=$E0
+FirePrev=$E1
+Flash=$E2
+Clock=$E3
+CrashKind=$E4
+Mode=$E5
+G0Ptr=$E6
+G1Ptr=$E8
+G0=$EA
+G1=$EB
+ObjX=$EC
+ObjY=$ED
+Idx=$EE
+Slots=$EF
+Cell=$F0
+Tmp=$F1
+Tmp2=$F2
+Row=$F3
+DeliveryFlash=$F8
+Slot=$F9
+ColorPtr=$F4
+HeadX=$F6
+CarX=$F7
         org $F000
 Reset:
         sei
@@ -118,731 +107,1126 @@ ClearRAM:
         sta $80,x
         dex
         bpl ClearRAM
-        lda #$F4
-        sta COLUP0
-        lda #$0E
-        sta COLUP1
-        lda #$0E
-        sta COLUPF
-        lda #$C2
-        sta COLUBK
-        lda #$20
-        sta CTRLPF
-        lda #$05
-        sta NUSIZ0
-        lda #$05
-        sta NUSIZ1
-        lda #$03
-        sta AUDC0
-        lda #$10
-        sta AUDF0
+        lda #$A5
+        sta Slot
+        jsr Init
         lda #0
-        sta AUDV0
-        lda #0
-        sta MODE
+        sta GameState
         lda #3
-        sta LIVES
-        lda #$5D
-        sta RNG
-        lda #0
-        sta XPOS
-        sta CARS
-        sta WAGSHIFT
-        sta STREAK
-        lda #1
-        sta TARGET
-        lda #3
-        sta HAZARD
-        lda #$2D
-        sta TICK
-        jmp Frame
-
-NewGame:
-        lda #1
-        sta MODE
-        lda #0
-        sta LANE
-        sta SWLANE
-        sta SWITCH
-        sta JOYWAIT
-        sta SCORELO
-        sta SCOREHI
-        sta DELIVER
-        sta ROUND
-        sta XPOS
-        sta CARS
-        sta WAGSHIFT
-        sta STREAK
-        lda #3
-        sta LIVES
-        lda #$2D
-        sta TICK
-        lda #$5D
-        sta RNG
-        lda #1
-        sta TARGET
-        lda #3
-        sta HAZARD
-        rts
-
+        sta Bank
 Frame:
+        ; F6 banks 0-1 are gameplay layouts; bank 2 is Game Over; bank 3 is title.
+        ; The level counter is progression state, never a physical cartridge bank.
+        lda GameState
+        beq SelectTitleBank
+        cmp #2
+        beq SelectGameOverBank
+        lda Level
+        sec
+        sbc #1
+        and #1
+        sta Bank
+        jmp SelectFrameBank
+SelectTitleBank:
+        lda #3
+        sta Bank
+        jmp SelectFrameBank
+SelectGameOverBank:
         lda #2
-        sta VSYNC
-        sta WSYNC
-        sta WSYNC
-        sta WSYNC
-        lda #0
-        sta VSYNC
+        sta Bank
+SelectFrameBank:
+        ldx Bank
+        lda $FFF6,x
         lda #2
         sta VBLANK
-        lda MODE
-        cmp #1
-        beq FrameColor
-        cmp #2
-        beq OverColor
-        lda #$84
-        bne SetFrameColor
-OverColor:
-        lda #$42
-        bne SetFrameColor
-FrameColor:
-        lda #BANKBG
-SetFrameColor:
-        sta COLUBK
-        jsr UpdateGame
-        jsr UpdateHud
-        lda #VBLANK_LINES
-        sec
-        sbc EXTRALINES
-        tax
-WaitVBlank:
+        sta VSYNC
         sta WSYNC
-        dex
-        bne WaitVBlank
-        jsr PositionSprites
+        sta WSYNC
+        sta WSYNC
+        lda #0
+        sta VSYNC
+        lda #43
+        sta TIM64T
+        jsr Render
+        ldx Bank
+        lda EngineColors,x
+        sta COLUP0
+        lda WagonColors,x
+        sta COLUP1
+        lda BoardBG
+        sta COLUBK
+        lda GameState
+        cmp #1
+        beq ActiveScene
+        lda #0
+        sta COLUBK
+        jmp NoFlash
+ActiveScene:
+        lda DeliveryFlash
+        beq BGReady
+        lda RiskAward
+        beq NormalDeliveryFlash
+        lda #$E8
+        bne SetDeliveryFlashColor
+NormalDeliveryFlash:
+        lda #$C0
+SetDeliveryFlashColor:
+        sta COLUBK
+BGReady:
+        lda Flash
+        beq NoFlash
+        lda #$40
+        sta COLUBK
+NoFlash:
+        lda #0
+        sta GRP0
+        sta GRP1
+        sta ENAM0
+        sta ENAM1
+        sta M0G
+        sta M1G
+        sta G0
+        sta G1
+        sta PF0
+        sta PF1
+        sta PF2
+        lda #$0E
+        sta COLUPF
+WaitBlank:
+        lda INTIM
+        bne WaitBlank
+        sta WSYNC
         lda #0
         sta VBLANK
         ldy #0
-DrawLine:
+        ldx #0
+        jmp DRow
+SRow:
         sta WSYNC
-        cpy #10
-        bcs DrawTrackRow
-        jsr DrawHudRow
-        jmp DrawLineTail
-DrawTrackRow:
-        lda TrackLines,y
-        sta PF1
-        sta PF2
-        and #$F0
-        sta PF0
-        lda TrackColors,y
-        cpy HAZSTART
-        bcc HazardColorDone
-        cpy HAZEND
-        bcs HazardColorDone
-        lda #$46
-HazardColorDone:
-        sta COLUPF
-        lda (PTR0),y
+        lda G0
         sta GRP0
-        lda (PTR1),y
+        lda G1
         sta GRP1
-        lda (PTR2),y
-        sta ENABL
-DrawLineTail:
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        lda (M0Ptr),y
+        sta M0G
+        lda (M1Ptr),y
+        sta M1G
+        sta WSYNC
+        lda M0G
+        sta ENAM0
+        lda M1G
+        sta ENAM1
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
         iny
-        cpy #192
-        bne DrawLine
+        lda (G0Ptr),y
+        sta G0
+        dey
+        sta WSYNC
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        lda (G1Ptr),y
+        sta G1
+        dey
+        sta WSYNC
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        lda (ColorPtr),y
+        sta COLUPF
+        cpy #43
+        beq EndS
+        jmp SRow
+EndS:
+        ldx #0
+        jmp BottomRow
+DRow:
+        sta WSYNC
+        lda G0
+        sta GRP0
+        lda G1
+        sta GRP1
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        lda (M0Ptr),y
+        sta M0G
+        lda (M1Ptr),y
+        sta M1G
+        sta WSYNC
+        lda M0G
+        sta ENAM0
+        lda M1G
+        sta ENAM1
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        lda (G0Ptr),y
+        sta G0
+        dey
+        sta WSYNC
+        lda #$0E
+        sta COLUPF
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        lda (G1Ptr),y
+        sta G1
+        dey
+        sta WSYNC
+        lda Hud+0,x
+        sta PF0
+        lda Hud+5,x
+        sta PF1
+        lda Hud+10,x
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda Hud+15,x
+        sta PF0
+        lda Hud+20,x
+        sta PF1
+        lda Hud+25,x
+        sta PF2
+        iny
+        inx
+        cpy #5
+        beq EndD
+        jmp DRow
+EndD:
+        lda (ColorPtr),y
+        sta COLUPF
+        jmp SRow
+BottomRow:
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        inx
+        cpy #48
+        beq BottomEnd
+        jmp BottomRow
+BottomEnd:
+        jmp VisibleEnd
+VisibleEnd:
+        sta WSYNC
         lda #2
         sta VBLANK
-        ldx #OVERSCAN_LINES
-WaitOverscan:
+        lda #35
+        sta TIM64T
+        jsr Update
+        jsr MakeHud
+        jsr AudioTick
+WaitOver:
+        lda INTIM
+        bne WaitOver
         sta WSYNC
-        dex
-        bne WaitOverscan
+        sta WSYNC
         jmp Frame
-
-; Four-digit decimal score or the WRONG title, drawn in the playfield strip.
-UpdateHud:
-        lda MODE
-        bne HudScore
-        lda #10
-        sta HUD0
-        lda #11
-        sta HUD1
-        lda #12
-        sta HUD2
-        lda #13
-        sta HUD3
-        lda #14
-        sta HUD4
-        jmp HudBuild
-HudScore:
-        lda MODE
-        cmp #2
-        bne HudLiveScore
-        lda HISCOREHI
-        lsr
-        lsr
-        lsr
-        lsr
-        sta HUD0
-        lda HISCOREHI
-        and #$0F
-        sta HUD1
-        lda HISCORELO
-        lsr
-        lsr
-        lsr
-        lsr
-        sta HUD2
-        lda HISCORELO
-        and #$0F
-        sta HUD3
+Init:
+        lda #1
+        sta GameState
+        sta Level
         lda #0
-        sta HUD4
-        jmp HudBuild
-HudLiveScore:
-        lda SCOREHI
-        lsr
-        lsr
-        lsr
-        lsr
-        sta HUD0
-        lda SCOREHI
-        and #$0F
-        sta HUD1
-        lda SCORELO
-        lsr
-        lsr
-        lsr
-        lsr
-        sta HUD2
-        lda SCORELO
-        and #$0F
-        sta HUD3
-        lda TICK
+        sta Bank
+        sta ScoreHi
+        sta Delivered
+        sta Sfx
+        sta SfxTimer
+        lda #112
+        sta GateLimit
+        lda #96
+        sta GateWarn
+        lda #3
+        sta Lives
+        lda #0
+        sta Cargo
+        sta Score
+        sta Armed
+        sta FirePrev
+        sta Clock
+        sta Flash
+        sta CrashKind
+        sta DeliveryFlash
+        sta RiskAward
+        jmp InitPath
+InitPath:
+        lda #$23
+        sta Hist
+        lda #$22
+        sta Hist+1
+        lda #$32
+        sta Hist+2
+        lda #$42
+        sta Hist+3
+        lda #$52
+        sta Hist+4
+        lda #$62
+        sta Hist+5
+        lda #$72
+        sta Hist+6
+        lda #$24
+        sta Dest
+        lda #0
+        sta Phase
+        sta Armed
+        rts
+Update:
+        lda SWCHB
+        and #1
+        bne CheckScreen
+        jsr Init
+        lda #0
+        sta GameState
+        lda #3
+        sta Bank
+        lda #1
+        sta FirePrev
+        rts
+CheckScreen:
+        lda GameState
+        cmp #1
+        beq ActiveUpdate
+        lda INPT4
+        bmi IdleRelease
+        lda FirePrev
+        bne IdleDone
+        jsr Init
+        lda #1
+        sta FirePrev
+IdleDone:
+        rts
+IdleRelease:
+        lda #0
+        sta FirePrev
+        rts
+ActiveUpdate:
+        inc Clock
+        lda DeliveryFlash
+        beq NoDeliveryDec
+        dec DeliveryFlash
+        bne NoDeliveryDec
+        lda #0
+        sta RiskAward
+NoDeliveryDec:
+        lda Flash
+        beq NoDec
+        dec Flash
+NoDec:
+        lda SWCHA
+        and #$10
+        bne NoUp
+        lda #0
+        sta Armed
+NoUp:
+        lda SWCHA
         and #$20
-        beq HudSelectedLane
-        lda STREAK
-        jmp HudIndicator
-HudSelectedLane:
-        lda SWLANE
+        bne NoDown
+        lda #1
+        sta Armed
+NoDown:
+        lda INPT4
+        bmi FireOff
+        lda FirePrev
+        bne AdvancePhase
+        lda #1
+        sta FirePrev
+        lda Armed
+        eor #1
+        sta Armed
+        lda #3
+        sta Sfx
+        lda #5
+        sta SfxTimer
+        jmp AdvancePhase
+FireOff:
+        lda #0
+        sta FirePrev
+AdvancePhase:
+        inc Phase
+        lda Phase
+        cmp #8
+        bcs AdvanceNode
+        jmp CheckCollision
+AdvanceNode:
+        lda #0
+        sta Phase
+        ldx #5
+Shift:
+        lda Hist,x
+        sta Hist+1,x
+        dex
+        bpl Shift
+        lda Dest
+        sta Hist
+        tax
+        lda Next,x
+        sta Dest
+        lda Alt,x
+        cmp #$FF
+        beq NodeEvents
+        ldy Armed
+        beq NodeEvents
+        sta Dest
+        lda #0
+        sta Armed
+        lda #3
+        sta Sfx
+        lda #5
+        sta SfxTimer
+NodeEvents:
+        lda Hist
+        cmp #$56
+        beq PickupEvent
+        cmp #$89
+        beq PickupEvent
+        cmp #$8B
+        beq PickupEvent
+        cmp #$5D
+        beq DeliveryEvent
+        cmp #$8E
+        beq DeliveryEvent
+        jmp CheckCollision
+PickupEvent:
+        jmp Pickup
+DeliveryEvent:
+        jmp Deliver
+Deliver:
+        lda Cargo
+        bne HasDelivery
+        jmp CheckCollision
+HasDelivery:
+        lda #12
+        sta DeliveryFlash
+        lda Hist
+        cmp #$8E
+        beq RiskDelivery
+        lda #0
+        sta RiskAward
+        jmp DeliveryClassReady
+RiskDelivery:
+        lda #1
+        sta RiskAward
+        lda #18
+        sta DeliveryFlash
+DeliveryClassReady:
+        lda RiskAward
+        beq SafeDeliverySound
+        lda #5
+        bne DeliverySoundReady
+SafeDeliverySound:
+        lda #2
+DeliverySoundReady:
+        sta Sfx
+        lda #20
+        sta SfxTimer
+        ldx Cargo
+        lda RiskAward
+        beq BaseDeliveryPoints
+        lda RiskPoints,x
+        bne DeliveryPointsReady
+BaseDeliveryPoints:
+        lda Points,x
+DeliveryPointsReady:
+        sed
+        clc
+        adc Score
+        sta Score
+        ldx Cargo
+        lda RiskAward
+        beq BaseDeliveryHundreds
+        lda RiskHundreds,x
+        bne DeliveryHundredsReady
+BaseDeliveryHundreds:
+        lda #0
+DeliveryHundredsReady:
+        adc ScoreHi
+        bcc ScoreOK
+        lda #$99
+        sta Score
+ScoreOK:
+        sta ScoreHi
+        cld
+        lda ScoreHi
+        cmp HighHi
+        bcc HighDone
+        bne NewHigh
+        lda Score
+        cmp HighLo
+        bcc HighDone
+NewHigh:
+        lda Score
+        sta HighLo
+        lda ScoreHi
+        sta HighHi
+HighDone:
+        lda #0
+        sta Cargo
+        inc Delivered
+        lda Delivered
+        cmp #3
+        bcc CheckCollision
+        lda #0
+        sta Delivered
+        lda Level
+        cmp #9
+        bcs LevelCap
+        inc Level
+LevelCap:
+        ldx Level
+        lda GateLimits,x
+        sta GateLimit
+        sec
+        sbc #16
+        sta GateWarn
+        ; Bank is derived from state + level at the next frame dispatch.
+        jsr InitPath
+        rts
+Pickup:
+        lda Cargo
+        cmp #3
+        bcs CheckCollision
+        inc Cargo
+        lda #1
+        sta Sfx
+        lda #10
+        sta SfxTimer
+CheckCollision:
+        lda Flash
+        bne UpdateDone
+        lda Cargo
+        asl
+        sta Tmp
+        ldx #0
+CheckEach:
+        lda Hist,x
+        cmp #$2C
+        beq Crash
+        cmp #$8A
+        bne NextCheck
+        lda Clock
+        and #$7F
+        cmp GateLimit
+        bcs Crash
+NextCheck:
+        inx
+        inx
+        cpx Tmp
+        bcc CheckEach
+        beq CheckEach
+UpdateDone:
+        rts
+Crash:
+        txa
+        lsr
         clc
         adc #1
-HudIndicator:
-        sta HUD4
-HudBuild:
-        ldy #0
-HudBuildRow:
-        ldx HUD0
-        lda FontBaseLo,x
-        clc
-        adc HudRows,y
-        tax
-        lda FontRows,x
-        asl
-        asl
-        asl
-        asl
-        sta HUDPF0,y
-        ldx HUD1
-        lda FontBaseLo,x
-        clc
-        adc HudRows,y
-        tax
-        lda FontRows,x
-        asl
-        asl
-        asl
-        asl
-        sta TEMP
-        ldx HUD2
-        lda FontBaseLo,x
-        clc
-        adc HudRows,y
-        tax
-        lda FontRows,x
-        ora TEMP
-        sta HUDPF1,y
-        ldx HUD3
-        lda FontBaseLo,x
-        clc
-        adc HudRows,y
-        tax
-        lda FontRows,x
-        asl
-        asl
-        asl
-        asl
-        sta TEMP
-        ldx HUD4
-        lda FontBaseLo,x
-        clc
-        adc HudRows,y
-        tax
-        lda FontRows,x
-        ora TEMP
-        sta HUDPF2,y
-        iny
-        cpy #5
-        bne HudBuildRow
+        sta CrashKind
+        lda #0
+        sta Cargo
+        lda #24
+        sta Flash
+        lda #4
+        sta Sfx
+        lda #28
+        sta SfxTimer
+        dec Lives
+        bne UpdateDone
+        lda #2
+        sta GameState
+        sta Bank
+        lda #1
+        sta FirePrev
         rts
 
-DrawHudRow:
-        ldx HudDisplayY,y
-        lda HUDPF0,x
-        sta PF0
-        lda HUDPF1,x
-        sta PF1
-        lda HUDPF2,x
-        sta PF2
-        lda MODE
-        bne HudScoreColor
-        lda #$0E
-        bne HudColor
-HudScoreColor:
-        lda MODE
+; X = 0,2,4,6; interpolate along the actual committed segment.
+Coord:
+        lda Hist,x
+        sta Tmp
+        cpx #0
+        bne CarDest
+        lda Dest
+        jmp HaveDest
+CarDest:
+        lda Hist-1,x
+HaveDest:
+        sec
+        sbc Tmp
+        sta Tmp2
+        lda Tmp
+        and #$0F
+        asl
+        asl
+        asl
+        clc
+        adc #4
+        sta ObjX
+        lda Tmp
+        lsr
+        lsr
+        and #$3C
+        sec
+        sbc #1
+        sta ObjY
+        lda Tmp2
         cmp #1
-        bne HudNeutralColor
-        lda SWITCH
-        beq HudNeutralColor
-        lda #$C6
-        bne HudColor
-HudNeutralColor:
-        lda #$0E
-HudColor:
-        sta COLUPF
+        bne NotEast
+        lda ObjX
+        clc
+        adc Phase
+        sta ObjX
+        rts
+NotEast:
+        cmp #$FF
+        bne NotWest
+        lda ObjX
+        sec
+        sbc Phase
+        sta ObjX
+        rts
+NotWest:
+        cmp #$10
+        bne North
+        lda Phase
+        lsr
+        clc
+        adc ObjY
+        sta ObjY
+        rts
+North:
+        lda Phase
+        lsr
+        sta Tmp2
+        lda ObjY
+        sec
+        sbc Tmp2
+        sta ObjY
         rts
 
-; Position the two player objects in fixed columns.  Their vertical positions
-; select the locomotive route and the next cargo/hazard route.
-PositionSprites:
-        lda SWITCH
-        bne ArmedColor
-        lda LIVES
-        cmp #3
-        bcs LocoColor
-        cmp #2
-        beq TwoLivesColor
-        lda #$46
-        bne SetLocoColor
-TwoLivesColor:
-        lda #$16
-        bne SetLocoColor
-LocoColor:
-        lda #$F4
-        bne SetLocoColor
-ArmedColor:
-        lda #$C6
-SetLocoColor:
-        sta COLUP0
-        ldx LANE
-        lda TrainPtrLo,x
-        sta PTR0
-        lda TrainPtrHi,x
-        sta PTR0H
-        lda CARS
-        beq CargoTarget
-        ldx LANE
-        jmp CargoPtr
-CargoTarget:
-        ldx TARGET
-CargoPtr:
-        lda CargoPtrLo,x
-        sta PTR1
-        lda CargoPtrHi,x
-        sta PTR1H
-        ldx HAZARD
-        lda HazardStart,x
-        sta HAZSTART
-        clc
-        adc #8
-        sta HAZEND
-        lda HazardPtrLo,x
-        sta PTR2
-        lda HazardPtrHi,x
-        sta PTR2H
-        ; Reset the locomotive at the left edge only at the start of a run.
-        lda XPOS
-        bne KeepTrainPosition
+Render:
         lda #0
-        sta WSYNC
-        REPEAT 13
-        nop
-        REPEND
-        sta RESP0
-KeepTrainPosition:
-        ; A red ball marks the hazard near the center of the route.
+        sta Mode
+        sta Slots
+        sta G1Ptr
+        lda #<ShapeM
+        sta M0Ptr
+        sta M1Ptr
         lda #0
-        sta WSYNC
-        REPEAT 37
-        nop
-        REPEND
-        sta RESBL
-        ; The freight marker sits at the station end. Once collected, P1
-        ; keeps its position and shares the locomotive's motion as a wagon.
-        lda CARS
-        bne WagonMotion
+        sta M0X
+        sta M1X
+        lda #>ShapeM
+        sta M0Ptr+1
+        sta M1Ptr+1
+        lda #$30
+        sta NUSIZ0
+        sta NUSIZ1
+        ldx Armed
+        lda Clock
+        and #$7F
+        cmp GateWarn
+        bcc GateOpen
+        inx
+        inx
+        cmp GateLimit
+        bcc GateOpen
+        inx
+        inx
+GateOpen:
+        lda ColorOffsets,x
+        sta ColorPtr
+        lda ColorHigh,x
+        sta ColorPtr+1
+        lda #>Shape0
+        sta G0Ptr+1
+        lda #>Shape1
+        sta G1Ptr+1
         lda #0
-        sta HMP1
-        sta WSYNC
-        REPEAT 31
-        nop
-        REPEND
-        sta RESP1
-        jmp SetTrainMotion
-WagonMotion:
-        lda WAGSHIFT
-        beq FollowTrain
-        ; The locomotive runs left-to-right. Nudge the new wagon left once so
-        ; it visibly trails the engine instead of overlapping it.
+        sta REFP0
+        sta HeadDir
+        sta HeadWide
+        lda GameState
+        cmp #1
+        beq RenderActive
+        lda #0
+        sta G0Ptr
+        sta HeadX
+        sta CarX
+        jmp Position
+RenderActive:
+        lda Dest
+        sec
+        sbc Hist
+        cmp #1
+        beq WideHead
+        cmp #$FF
+        bne HeadCoord
+        lda #8
+        sta REFP0
+        sta HeadDir
+WideHead:
+        lda #1
+        sta HeadWide
+        lda #$35
+        sta NUSIZ0
+HeadCoord:
+        ldx #0
+        jsr Coord
+        lda ObjX
+        sta HeadX
+        lda HeadWide
+        beq VerticalHead
+        lda #48
+        bne HeadPointer
+VerticalHead:
+        lda #<Shape0V+48
+HeadPointer:
+        sec
+        sbc ObjY
+        sta G0Ptr
+        lda Cargo
+        bne HasCars
+        jmp Position
+HasCars:
+        ; Every occupied segment must share exactly the same horizontal direction.
+        lda Dest
+        sec
+        sbc Hist
+        cmp #1
+        beq DirOK
+        cmp #$FF
+        bne Fallback
+DirOK:
+        sta Tmp2
+        lda Cargo
+        asl
+        tax
+StraightCheck:
+        lda Hist-1,x
+        sec
+        sbc Hist,x
+        cmp Tmp2
+        bne Fallback
+        dex
+        bne StraightCheck
+        lda Cargo
+        sta Mode
+        tax
+        lda CopyModes,x
+        ora #$30
+        sta NUSIZ1
+        lda Tmp2
+        cmp #1
+        bne CopyWest
+        lda Cargo
+        asl
+        tax
+        jmp CopyCoord
+CopyWest:
+        ldx #2
+CopyCoord:
+        jsr Coord
+        lda ObjX
+        sta CarX
+        lda #48
+        sec
+        sbc ObjY
+        sta G1Ptr
+        jmp Position
+Fallback:
         lda #$80
-        sta HMP1
-        dec WAGSHIFT
-        jmp SetTrainMotion
-FollowTrain:
-        lda #$F0
-        ldx ROUND
-        cpx #2
-        bcc WagonSpeedReady
-        lda #$E0
-WagonSpeedReady:
-        sta HMP1
-SetTrainMotion:
-        ; Positive horizontal motion carries the engine across the full board
-        ; from the left entry to the station on the right.
-        lda #$F0
-        ldx ROUND
-        cpx #2
-        bcc TrainSpeedReady
-        lda #$E0
-TrainSpeedReady:
-        sta HMP0
-        lda #0
-        sta HMBL
+        sta Mode
+        ldx #2
+        jsr Coord
+        lda ObjX
+        sta CarX
+        lda #48
+        sec
+        sbc ObjY
+        sta G1Ptr
+        lda Cargo
+        cmp #2
+        bcc Position
+        ldx #4
+        jsr Coord
+        lda ObjX
+        sta M0X
+        lda #<ShapeM+48
+        sec
+        sbc ObjY
+        sta M0Ptr
+        lda Cargo
+        cmp #3
+        bcc Position
+        ldx #6
+        jsr Coord
+        lda ObjX
+        sta M1X
+        lda #<ShapeM+48
+        sec
+        sbc ObjY
+        sta M1Ptr
+Position:
+        lda HeadWide
+        beq NormalHeadX
+        lda HeadX
+        sec
+        sbc #5
+        jmp HeadPosition
+NormalHeadX:
+        lda HeadX
+HeadPosition:
+        ldx #0
+        jsr PositionX
+        lda CarX
+        ldx #1
+        jsr PositionX
+        lda M0X
+        ldx #2
+        jsr PositionX
+        lda M1X
+        ldx #3
+        jsr PositionX
         sta WSYNC
         sta HMOVE
         rts
-
-; One route decision every fixed interval.  Up/down selects the switch branch;
-; FIRE arms the next junction.  A successful cargo pickup advances the round.
-UpdateGame:
-        inc TICK
-        lda #11
-        sta EXTRALINES
+MakeHud:
+        ldx Lives
+        lda HudLives,x
+        ldx #4
+HudLifeLoop:
+        sta Hud,x
+        dex
+        bpl HudLifeLoop
+        ldx Cargo
+        lda HudCargo,x
+        ldx #4
+HudCargoLoop:
+        sta Hud+15,x
+        dex
+        bpl HudCargoLoop
         lda #0
-        sta AUDV0
-        lda MODE
+        sta HudReverse
+        lda #<Hud+5
+        sta HudPtr
+        lda ScoreHi
+        jsr HudPair
+        lda #<Hud+20
+        sta HudPtr
+        lda HighHi
+        jsr HudPair
+        lda #1
+        sta HudReverse
+        lda #<Hud+10
+        sta HudPtr
+        lda Score
+        jsr HudPair
+        lda #<Hud+25
+        sta HudPtr
+        lda HighLo
+        jsr HudPair
+        lda GameState
         cmp #1
-        beq GameInput
-        lda #16
-        sta EXTRALINES
-        jmp MenuInput
-GameInput:
-        lda JOYWAIT
-        beq ReadJoystick
-        dec JOYWAIT
-        jmp CheckFire
-ReadJoystick:
-        lda SWCHA
-        and #$10
-        beq UpRoute
-        lda SWCHA
-        and #$20
-        beq DownRoute
-        jmp CheckFire
-UpRoute:
-        lda SWLANE
-        beq CheckFire
-        dec SWLANE
-        jmp RouteChanged
-DownRoute:
-        lda SWLANE
-        cmp #3
-        bcs CheckFire
-        inc SWLANE
-RouteChanged:
-        lda #8
-        sta JOYWAIT
-        lda #$18
-        sta AUDF0
-        lda #8
-        sta AUDV0
-CheckFire:
-        lda INPT4
-        bmi FireReleased
-        lda LASTFIRE
-        bne AdvanceTrain
-        lda #1
-        sta LASTFIRE
-        lda SWITCH
-        eor #1
-        sta SWITCH
-        lda #$0C
-        sta AUDF0
-        lda #8
-        sta AUDV0
-        jmp AdvanceTrain
-FireReleased:
+        beq LevelVisible
         lda #0
-        sta LASTFIRE
-AdvanceTrain:
-        inc XPOS
-        lda ROUND
-        cmp #2
-        bcc RouteSpeedReady
-        inc XPOS
-RouteSpeedReady:
-        lda XPOS
-        cmp #50
-        beq SwitchPoint
-        cmp #76
-        beq HazardPoint
-        cmp #110
-        beq FreightPoint
-        cmp #124
-        beq DepotPoint
-        cmp #130
-        bne RouteNotDone
-        jmp EndRoute
-RouteNotDone:
+        ldx #4
+NoLevel:
+        sta LevelGlyph,x
+        dex
+        bpl NoLevel
         rts
-SwitchPoint:
-        lda SWITCH
-        bne SwitchSelected
+LevelVisible:
+        ldx Level
+        ldy DigOffset,x
+        ldx #0
+LevelLoop:
+        lda FontHigh,y
+        sta LevelGlyph,x
+        iny
+        inx
+        cpx #5
+        bne LevelLoop
         rts
-SwitchSelected:
-        lda SWLANE
-        sta LANE
+HudPair:
+        sta HudTmp
         lda #0
-        sta SWITCH
-        lda #$0A
-        sta AUDF0
-        lda #8
-        sta AUDV0
-        rts
-HazardPoint:
-        lda LANE
-        cmp HAZARD
-        bne HazardSafe
-        jmp Crash
-HazardSafe:
-        rts
-FreightPoint:
-        lda CARS
-        beq FreightEmpty
-        rts
-FreightEmpty:
-        lda LANE
-        cmp TARGET
-        beq FreightMatch
-        rts
-FreightMatch:
-        lda #1
-        sta CARS
-        lda #1
-        sta WAGSHIFT
-        lda #$08
-        sta AUDF0
-        lda #$0C
-        sta AUDV0
-        rts
-DepotPoint:
-        lda CARS
-        bne DepotHasCargo
-        lda #0
-        sta STREAK
-        rts
-DepotHasCargo:
-        lda #0
-        sta CARS
-        inc STREAK
-        lda STREAK
-        cmp #5
-        bcc KeepStreak
-        lda #4
-        sta STREAK
-KeepStreak:
-        lda #$05
-        ldx STREAK
-        cpx #1
-        beq SetDeliveryPoints
-        lda #$0A
-SetDeliveryPoints:
-        sta TEMP
-        clc
-        lda SCORELO
-        adc TEMP
-        sta SCORELO
+        sta HudPtr+1
+        lda HudTmp
         and #$0F
-        cmp #$0A
-        bcc ScoreUnitsOK
-        lda SCORELO
-        clc
-        adc #$06
-        sta SCORELO
-ScoreUnitsOK:
-        lda SCORELO
-        and #$F0
-        cmp #$A0
-        bcc ScoreBCDOK
-        lda SCORELO
-        clc
-        adc #$60
-        sta SCORELO
-        inc SCOREHI
-        lda SCOREHI
-        and #$0F
-        cmp #$0A
-        bcc ScoreBCDOK
-        lda SCOREHI
-        clc
-        adc #$06
-        sta SCOREHI
-ScoreBCDOK:
-        lda SCOREHI
-        cmp HISCOREHI
-        bcc KeepHighScore
-        bne SaveHighScore
-        lda SCORELO
-        cmp HISCORELO
-        bcc KeepHighScore
-        beq KeepHighScore
-SaveHighScore:
-        lda SCOREHI
-        sta HISCOREHI
-        lda SCORELO
-        sta HISCORELO
-KeepHighScore:
-        inc DELIVER
-        lda #$04
-        sta AUDF0
-        lda #$0E
-        sta AUDV0
-        lda DELIVER
-        cmp #4
-        bcc ContinueRoute
-        lda #0
-        sta DELIVER
-        inc ROUND
-        lda ROUND
-        and #3
         tax
-        lda #0
-        sta $FFF6,x
-        lda LIVES
-        cmp #5
-        bcs ContinueRoute
-        inc LIVES
+        lda DigOffset,x
+        sta HudB
+        lda HudTmp
+        lsr
+        lsr
+        lsr
+        lsr
+        tax
+        lda DigOffset,x
+        sta HudA
+        ldy #0
+HudPairLoop:
+        ldx HudA
+        lda HudReverse
+        bne ReversePair
+        lda FontHigh,x
+        ldx HudB
+        ora FontLow,x
+        jmp StorePair
+ReversePair:
+        lda FontRevLow,x
+        ldx HudB
+        ora FontRevHigh,x
+StorePair:
+        sta (HudPtr),y
+        inc HudA
+        inc HudB
+        iny
+        cpy #5
+        bne HudPairLoop
         rts
-EndRoute:
-        lda #0
-        sta XPOS
-        sta CARS
-        sta WAGSHIFT
-        lda LANE
-        sta SWLANE
-        jsr NextPattern
-ContinueRoute:
-        rts
-Crash:
-        dec LIVES
-        lda #0
-        sta STREAK
-        lda #$03
+AudioTick:
+        lda GameState
+        cmp #1
+        bne MuteMotor
+        lda #8
         sta AUDC0
-        lda #$04
+        lda #17
         sta AUDF0
-        lda #$0F
-        sta AUDV0
-        lda LIVES
-        beq GameOver
-        lda #0
-        sta XPOS
-        sta CARS
-        sta WAGSHIFT
-        lda LANE
-        sta SWLANE
-        jsr NextPattern
-        rts
-GameOver:
-        lda #2
-        sta MODE
-        rts
-MenuInput:
-        lda INPT4
-        bmi MenuResetFire
-        lda LASTFIRE
-        bne MenuDone
-        lda #1
-        sta LASTFIRE
-        jsr NewGame
-        rts
-MenuResetFire:
-        lda #0
-        sta LASTFIRE
-MenuDone:
-        lda SWCHA
-        sta JOYWAIT
-        rts
-
-NextPattern:
-        lda RNG
-        asl
-        bcc NoXor
-        eor #$1D
-NoXor:
-        sta RNG
+        lda Phase
         and #3
-        sta TARGET
-        lda RNG
-        and #1
+        beq MotorBeat
+        lda #1
+        bne MotorVol
+MotorBeat:
+        lda #3
+        bne MotorVol
+MuteMotor:
+        lda #0
+MotorVol:
+        sta AUDV0
+        lda SfxTimer
+        beq MuteEffect
+        dec SfxTimer
+        ldx Sfx
+        lda SfxType,x
+        sta AUDC1
+        lda SfxPitch,x
         clc
-        adc TARGET
+        adc SfxTimer
+        and #31
+        sta AUDF1
+        lda SfxTimer
+        lsr
+        lsr
+        clc
+        adc #2
+        sta AUDV1
+        rts
+MuteEffect:
+        lda #0
+        sta AUDV1
+        rts
+PositionX:
+        cpx #2
+        bcc PlayerBias
         clc
         adc #1
-        and #3
-        sta HAZARD
+PlayerBias:
+        cmp #3
+        bcs PosClampOK
+        lda #3
+PosClampOK:
+        sec
+        sbc #3
+        sta WSYNC
+        sec
+PosLoop:
+        sbc #15
+        bcs PosLoop
+        eor #$07
+        asl
+        asl
+        asl
+        asl
+        sta HMP0,x
+        sta RESP0,x
         rts
-
-; Static four-line railway board, repeated over the visible area.
-FontBaseLo:
-        .byte 0,5,10,15,20,25,30,35,40,45,50,55,60,65,70
-HudRows:
-        .byte 0,1,2,3,4
-HudDisplayY:
-        .byte 0,0,1,1,2,2,3,3,4,4
-FontRows:
-        .byte $07,$05,$05,$05,$07,$02,$06,$02,$02,$07,$07,$01,$07,$04,$07,$07,$01,$07,$01,$07,$05,$05,$07,$01,$01
-        .byte $07,$04,$07,$01,$07,$07,$04,$07,$05,$07,$07,$01,$01,$01,$01,$07,$05,$07,$05,$07,$07,$05,$07,$01,$07
-        .byte $05,$07,$05,$05,$05,$06,$05,$06,$05,$05,$07,$05,$05,$05,$07,$05,$07,$07,$07,$05,$07,$04,$05,$05,$07
-TrackLines:
-        ; Filled to exactly 192 scanline entries by the generator below.
-        include "src/tracklines.inc"
-TrackColors:
-        IF BANK = 0
-        include "src/trackcolors0.inc"
-        ENDIF
-        IF BANK = 1
-        include "src/trackcolors1.inc"
-        ENDIF
-        IF BANK = 2
-        include "src/trackcolors2.inc"
-        ENDIF
-        IF BANK = 3
-        include "src/trackcolors3.inc"
-        ENDIF
-TrainPtrLo: .byte <TrainRaster0,<TrainRaster1,<TrainRaster2,<TrainRaster3
-TrainPtrHi: .byte >TrainRaster0,>TrainRaster1,>TrainRaster2,>TrainRaster3
-CargoPtrLo: .byte <CargoRaster0,<CargoRaster1,<CargoRaster2,<CargoRaster3
-CargoPtrHi: .byte >CargoRaster0,>CargoRaster1,>CargoRaster2,>CargoRaster3
-HazardStart: .byte 36,78,120,162
-HazardPtrLo: .byte <HazardRaster0,<HazardRaster1,<HazardRaster2,<HazardRaster3
-HazardPtrHi: .byte >HazardRaster0,>HazardRaster1,>HazardRaster2,>HazardRaster3
-        include "src/spriterasters.inc"
-
+EngineColors:
+        .byte $1E,$1E,$26,$A8
+WagonColors:
+        .byte $C8,$C8,$3A,$9A
+        align 256
+        include "production/tables.inc"
+        org $FFF5
+        .byte BANK
         org $FFFC
         .word Reset
         .word Reset
-

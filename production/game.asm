@@ -115,6 +115,26 @@ ClearRAM:
         lda #3
         sta Bank
 Frame:
+        ; F6 banks 0-1 are gameplay layouts; bank 2 is Game Over; bank 3 is title.
+        ; The level counter is progression state, never a physical cartridge bank.
+        lda GameState
+        beq SelectTitleBank
+        cmp #2
+        beq SelectGameOverBank
+        lda Level
+        sec
+        sbc #1
+        and #1
+        sta Bank
+        jmp SelectFrameBank
+SelectTitleBank:
+        lda #3
+        sta Bank
+        jmp SelectFrameBank
+SelectGameOverBank:
+        lda #2
+        sta Bank
+SelectFrameBank:
         ldx Bank
         lda $FFF6,x
         lda #2
@@ -727,10 +747,7 @@ LevelCap:
         sec
         sbc #16
         sta GateWarn
-        inc Bank
-        lda Bank
-        and #3
-        sta Bank
+        ; Bank is derived from state + level at the next frame dispatch.
         jsr InitPath
         rts
 Pickup:
