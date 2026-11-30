@@ -144,7 +144,8 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
     p.Risk=p.Laps%5==0;p.FirstTurn=(p.Laps%3)!=0;p.ThirdTurn=(p.Laps%2)==0;p.Late=p.Laps%11==0
    case "random":
     p.RNG=p.RNG*1664525+1013904223
-    p.Risk=(p.RNG&1)!=0;p.FirstTurn=(p.RNG&2)!=0;p.ThirdTurn=(p.RNG&4)!=0;p.Late=(p.RNG&15)==0
+    decision:=p.RNG>>16
+    p.Risk=(decision&1)!=0;p.FirstTurn=(decision&2)!=0;p.ThirdTurn=(decision&4)!=0;p.Late=(decision&15)==0
    case "stress":
     // Risk-heavy stress mix, with safe routes, deliberately late turns and outer hazards.
     p.Risk=p.Laps%5!=0;p.FirstTurn=p.Laps%13!=0;p.ThirdTurn=p.Laps%26!=0;p.Late=!p.FirstTurn
