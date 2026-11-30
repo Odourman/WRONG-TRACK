@@ -669,10 +669,16 @@ DeliverySoundReady:
         lda #20
         sta SfxTimer
         ldx Cargo
+        lda RiskAward
+        beq BaseDeliveryPoints
+        lda RiskPoints,x
+        bne DeliveryPointsReady
+BaseDeliveryPoints:
+        lda Points,x
+DeliveryPointsReady:
         sed
         clc
-        lda Score
-        adc Points,x
+        adc Score
         sta Score
         lda ScoreHi
         adc #0
@@ -681,27 +687,7 @@ DeliverySoundReady:
         sta Score
 ScoreOK:
         sta ScoreHi
-        lda RiskAward
-        bne ApplyRiskBonus
         cld
-        jmp ScoreBaseReady
-ApplyRiskBonus:
-        ldx Cargo
-        sed
-        clc
-        lda Score
-        adc RiskBonus,x
-        sta Score
-        lda ScoreHi
-        adc #0
-        bcc RiskBonusReady
-        lda #$99
-        sta Score
-        lda #$99
-RiskBonusReady:
-        sta ScoreHi
-        cld
-ScoreBaseReady:
         lda ScoreHi
         cmp HighHi
         bcc HighDone
