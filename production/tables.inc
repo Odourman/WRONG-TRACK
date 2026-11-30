@@ -89,6 +89,8 @@ Points:
         .byte $00,$10,$40,$90
 RiskPoints:
         .byte $00,$20,$60,$20
+RiskHundreds:
+        .byte $00,$00,$00,$01
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -248,6 +250,8 @@ Points:
         .byte $00,$10,$40,$90
 RiskPoints:
         .byte $00,$20,$60,$20
+RiskHundreds:
+        .byte $00,$00,$00,$01
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -407,6 +411,8 @@ Points:
         .byte $00,$10,$40,$90
 RiskPoints:
         .byte $00,$20,$60,$20
+RiskHundreds:
+        .byte $00,$00,$00,$01
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
@@ -566,6 +572,8 @@ Points:
         .byte $00,$10,$40,$90
 RiskPoints:
         .byte $00,$20,$60,$20
+RiskHundreds:
+        .byte $00,$00,$00,$01
 CopyModes:
         .byte $00,$00,$01,$03
 GateLimits:
