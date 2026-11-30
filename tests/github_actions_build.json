@@ -9,10 +9,18 @@
   "artifact_bytes": 339745,
   "rom_bytes": 16384,
   "rom_sha256": "cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3",
-  "bank_bytes": [4096, 4096, 4096, 4096],
+  "bank_bytes": [
+    4096,
+    4096,
+    4096,
+    4096
+  ],
   "pinned_dasm_version": "2.20.14.1",
   "pinned_dasm_sha256": "cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291",
   "initial_unpinned_workflow_run": 46469218393,
   "initial_unpinned_workflow_conclusion": "failure",
-  "initial_failure_cause": "moving upstream DASM HEAD failed to resolve this source; the workflow now pins the compatible native 2.20.14.1 binary"
+  "initial_failure_cause": "moving upstream DASM HEAD failed to resolve this source; the workflow now pins the compatible native 2.20.14.1 binary",
+  "final_report_commit": "8c73ad94029a9f80f35dcf0355dfea42eb758063",
+  "final_report_commit_workflow_run": 46470947173,
+  "final_report_commit_workflow_conclusion": "success"
 }
