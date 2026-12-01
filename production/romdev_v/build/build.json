@@ -1,0 +1,34 @@
+{
+  "region": "NTSC",
+  "mapper": "F6",
+  "cartridge_ram": 0,
+  "bytes": 16384,
+  "sha256": "1e46570c3bae5fbfc5d892c98dce0553f91bde138e8928f790a63d020db93c54",
+  "dasm": "/workspace/scratch/8d1736046a70/WRONG_TRACK_ROMDEV_V/tools/dasm",
+  "banks": [
+    {
+      "bank": 0,
+      "bytes": 4096,
+      "sha256": "7814aace3c491be416696741eaf2cc62c185b1e7e9c090b6db9bf31aac331bcd",
+      "symbols": "bank0.sym"
+    },
+    {
+      "bank": 1,
+      "bytes": 4096,
+      "sha256": "7e18510710f757ad072a8fb49700a4884ff18fa46d6c75f9b76f75a68bf8fe1b",
+      "symbols": "bank1.sym"
+    },
+    {
+      "bank": 2,
+      "bytes": 4096,
+      "sha256": "397662f677dde2014a04127f513161a74257265e3e8d20ac7dbf43c216437450",
+      "symbols": "bank2.sym"
+    },
+    {
+      "bank": 3,
+      "bytes": 4096,
+      "sha256": "dc27b20a45fbeab5bbeb36252d97ddb4b83a32868ae2663c534d8ec299960480",
+      "symbols": "bank3.sym"
+    }
+  ]
+}

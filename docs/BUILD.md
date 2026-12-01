@@ -1,24 +1,25 @@
-# Build and reproduce
+# ROM Development V build
 
 ## Requirements
 
-- DASM 2.20 or newer.
+- Atari 2600 NTSC target.
+- Native DASM 2.20 or newer.
 - Python 3.10 or newer.
 
 ## Build
 
 ```sh
-make DASM=/path/to/dasm
+python3 tools/build_romdev_v.py /path/to/dasm
 # or
-python3 tools/build.py --dasm /path/to/dasm
+DASM=/path/to/dasm bash production/build.sh
 ```
 
-`tools/build.py` assembles `src/main.asm` with `BANK=0..3`, checks each 4,096-byte bank and its reset vectors, verifies the bank payloads differ, concatenates the F6 image, checks the final 16,384-byte size, writes SHA-256 records, and produces a CRC-checked ZIP. Use `--preserve-evidence` when rebuilding after emulator checks so the evidence is retained and included.
+Both commands build `production/game.asm` for banks 0-3 into the isolated directory `production/romdev_v/build/`. They require `src/main.asm` to be byte-identical to the production source, verify four distinct 4,096-byte banks and their vectors, concatenate in F6 order, and require exactly 16,384 bytes. The release filename is `WRONG_TRACK_ROMDEV_V_NTSC.bin`; the build manifest is `build.json`.
 
-The game targets NTSC. PAL development is paused.
+`python3 tools/build.py --dasm /path/to/dasm` remains as a compatibility entry point and forwards to the same isolated ROM V build. It no longer deletes `build/` or packages historical ROMs under a current release filename.
 
-## Emulator checks
+## Verification
 
-Run `python3 tools/test_gopher.py --gopher /path/to/gopher2600`. The deterministic test steps through lane changes, two freight pickups and depot deliveries, streak scoring, and a hazard collision/life loss. It writes its summary and raw traces under `build/evidence/`.
+GitHub Actions workflow `ROM Development V - HUD boundary and regression` runs pinned Gopher2600 v0.55.0, including the 100,000-active-frame stress run, directed audiovisual captures, identical adaptive input playback on ROM IV and V, lossless frame analysis, exact RGB tuple controls, and a known-negative ROM III map test. Local DASM success alone is not gameplay verification.
 
-`.github/workflows/ntsc-longplay.yml` builds the ROM in GitHub Actions and records a 305-second Stella session with audio and automated joystick/Fire inputs. It extracts an initial title-screen frame, gameplay screenshots, and emulator metadata. The recording demonstrates the automated run only; it is not a substitute for a human playability review. See `docs/VERIFICATION_REPORT.md` for exact candidate scope and limits.
+The work branch is separate from `main`. MAIN and independent VERIFICATION decide product acceptance.

@@ -1,0 +1,131 @@
+name: ROM Development V - HUD boundary and regression
+on:
+  push:
+    branches: [production/romdev-v-hud-oracle-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Native DASM build (isolated ROM V output)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm ffmpeg python3-numpy python3-pil
+          python3 tools/build_romdev_v.py "$(command -v dasm)" | tee production/romdev_v/build/native-build.log
+      - name: Build pinned Gopher2600 probe
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD | tee production/romdev_v/build/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Run 100,000 active frames on ROM V
+        run: |
+          P="$PWD/production/romdev_v/build"
+          /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/test-stress" stress 100000
+      - name: Run distinct game-player profiles
+        run: |
+          P="$PWD/production/romdev_v/build"
+          for profile in novice cautious aggressive expert random; do
+            /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/agents/$profile" "$profile" 12000
+          done
+          python3 - "$P/agents" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]); data={p.name:json.loads((p/(p.name+'.json')).read_text()) for p in root.iterdir() if p.is_dir()}
+          hashes={k:v['input_sha256'] for k,v in data.items()}
+          print(json.dumps({'agents':hashes,'unique_sequences':len(set(hashes.values()))},indent=2))
+          assert len(hashes)==5 and len(set(hashes.values()))==5, 'agent profiles produced duplicate joystick streams'
+          (root/'profile-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n')
+          PY
+      - name: Compare identical adaptive profile on ROM IV and V
+        run: |
+          set +e
+          P="$PWD/production/romdev_v/build"
+          WT_VIDEO="$P/romiv.rgb" WT_AUDIO="$P/romiv.u8" /tmp/wtprobe "$PWD/production/evidence/WRONG_TRACK_NTSC.bin" "$PWD/production/graphs.json" "$P/romiv" directed 12000
+          old=$?
+          set -e
+          test -s "$P/romiv/directed.json"
+          python3 - "$P/romiv/directed.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['active_frames']==12000
+          assert r['ghost_errors']>0, 'known ROM IV HUD spill was not detected'
+          print('EXPECTED NEGATIVE: ROM IV HUD spill detected',r['ghost_errors'])
+          PY
+          WT_VIDEO="$P/romv.rgb" WT_AUDIO="$P/romv.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/romv" directed 12000
+          python3 - "$P/romiv/directed.json" "$P/romv/directed.json" <<'PY'
+          import json,sys
+          a,b=(json.load(open(p)) for p in sys.argv[1:])
+          assert b['active_frames']==12000 and b['ghost_errors']==0
+          assert a['input_sha256']==b['input_sha256'], (a['input_sha256'],b['input_sha256'])
+          for k in ('levels','boards','level_changes','all_deliveries','safe_deliveries','risk_deliveries','crashes','head_crashes','wagon_crashes','max_score','game_overs','starts'):
+              assert a.get(k)==b.get(k), (k,a.get(k),b.get(k))
+          print('ROM IV/V state parity PASS; identical input trace',a['input_sha256'])
+          PY
+          python3 tools/hud_rgb_oracle.py ROMIV "$P/romiv.rgb" negative
+          python3 tools/hud_rgb_oracle.py ROMV "$P/romv.rgb" positive
+      - name: Capture five-plus minute gameplay with TIA audio
+        run: |
+          P="$PWD/production/romdev_v/build"
+          WT_VIDEO="$P/longplay.rgb" WT_AUDIO="$P/longplay.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/longplay" directed 20000
+          ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/longplay.rgb" -f u8 -ar 31440 -ac 1 -i "$P/longplay.u8" -vf scale=800:560:flags=neighbor -af 'highpass=f=40,volume=1.3' -c:v libx264 -preset ultrafast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest "$P/WRONG_TRACK_ROMDEV_V_LONGPLAY.mp4"
+          ffprobe -v error -show_format -show_streams -of json "$P/WRONG_TRACK_ROMDEV_V_LONGPLAY.mp4" > "$P/longplay-ffprobe.json"
+          for sec in 0 15 30 60 90 120 180 240 300; do ffmpeg -v error -ss "$sec" -i "$P/WRONG_TRACK_ROMDEV_V_LONGPLAY.mp4" -frames:v 1 "$P/longplay-$sec.png" || true; done
+      - name: Independent active-map visual oracle (ROM V positive)
+        run: |
+          P="$PWD/production/romdev_v/build"
+          python3 tools/visual_map_oracle.py "$P/longplay.rgb" "$P/longplay/directed.csv.gz" "$P/visual-map-v.json"
+          python3 - "$P/longplay/directed.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert set(str(i) for i in range(1,10)).issubset(d['levels']), d['levels']
+          assert d['level9_same_bank_resets']>0, 'same-bank post-level-9 reset was not observed'
+          print('Levels 1-9 and level-9 same-bank continuation PASS')
+          PY
+      - name: Known-negative ROM III map corruption control
+        run: |
+          set +e
+          P="$PWD/production/romdev_v/build"
+          WT_VIDEO="$P/romiii.rgb" WT_AUDIO="$P/romiii.u8" /tmp/wtprobe "$PWD/production/evidence/ROMDEV_III_REFERENCE.bin" "$PWD/production/graphs.json" "$P/romiii" directed 20000
+          probe_status=$?
+          python3 tools/visual_map_oracle.py "$P/romiii.rgb" "$P/romiii/directed.csv.gz" "$P/visual-map-romiii-negative.json"
+          oracle_status=$?
+          set -e
+          test "$probe_status" -ne 0
+          test "$oracle_status" -eq 2
+          python3 - "$P/visual-map-romiii-negative.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['active_map_failures']>0, 'known ROM III active menu/map failure was not detected'
+          print('EXPECTED NEGATIVE: ROM III active map/menu failure detected',d['active_map_failures'])
+          PY
+      - name: Preserve lossless raw frames and TIA audio compactly
+        if: always()
+        run: |
+          P="$PWD/production/romdev_v/build"
+          for tag in romiv romv romiii longplay; do
+            if [ -s "$P/$tag.rgb" ] && [ -s "$P/$tag.u8" ]; then
+              ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/$tag.rgb" -f u8 -ar 31440 -ac 1 -i "$P/$tag.u8" -c:v ffv1 -level 3 -c:a pcm_u8 -shortest "$P/$tag-lossless.mkv"
+              rm "$P/$tag.rgb" "$P/$tag.u8"
+            fi
+          done
+      - name: Build clean player ZIP and complete evidence package
+        if: always()
+        run: |
+          python3 tools/package_romdev_v.py || true
+          python3 tools/package_romdev_v_evidence.py || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ROMDEV-V-HUD-ORACLE-EVIDENCE
+          path: production/romdev_v/build/

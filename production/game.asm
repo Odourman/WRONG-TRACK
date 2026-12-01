@@ -394,6 +394,14 @@ EndD:
         jmp SRow
 BottomRow:
         sta WSYNC
+        ; HUD is a sprite-free region. WSYNC places these clears in the
+        ; next scanline's horizontal blank, after the last gameplay row.
+        ; Clear both delayed player latches and missile enables before x=0.
+        lda #0
+        sta GRP0
+        sta GRP1
+        sta ENAM0
+        sta ENAM1
         lda (ColorPtr),y
         sta COLUPF
         lda Rail0,y

@@ -1,7 +1,7 @@
 name: Build NTSC F6 ROM
 on:
   push:
-    branches: [main, development/gameplay-reconstruction-20261129, production/romdev-iv-critical-bank-graphics-20261130]
+    branches: [main, development/gameplay-reconstruction-20261129, production/romdev-iv-critical-bank-graphics-20261130, production/romdev-v-hud-oracle-20261201]
   pull_request:
     branches: [main]
 permissions:
@@ -14,8 +14,8 @@ jobs:
       - name: Verify pinned native DASM 2.20.14.1
         run: sha256sum --check tools/DASM_SHA256.txt
       - name: Assemble and validate 16 KiB NTSC image
-        run: python3 tools/build.py --dasm tools/dasm
+        run: python3 tools/build_romdev_v.py tools/dasm
       - uses: actions/upload-artifact@v4
         with:
           name: wrong-track-ntsc-rom-and-source
-          path: build/
+          path: production/romdev_v/build/

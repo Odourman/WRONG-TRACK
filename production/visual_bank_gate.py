@@ -25,14 +25,26 @@ title=capture(fixed,'POS_IV_title',['POKE 0xae 0','POKE 0xaf 3'])
 over=capture(fixed,'POS_IV_gameover',['POKE 0xae 2','POKE 0xaf 2'])
 # Restrict to actual map area; known fixed rail palette colors are isolated from dynamic engine/HUD.
 colors={(136,136,136),(81,93,255),(52,163,52),(236,51,51),(184,184,184),(227,227,227)}
+def exact_rgb_mask(a, allowed):
+    """Membership of complete RGB tuples, never independent channels."""
+    rgb=np.asarray(a,dtype=np.uint8)
+    packed=(rgb[...,0].astype(np.uint32)<<16)|(rgb[...,1].astype(np.uint32)<<8)|rgb[...,2].astype(np.uint32)
+    keys=np.array([(r<<16)|(g<<8)|b for r,g,b in allowed],dtype=np.uint32)
+    return np.isin(packed,keys)
+# Regression controls for the previously flawed np.isin(...).all(axis=2) check.
+_rgb_cases=np.array([[(136,136,136),(81,93,255),(136,93,52),(52,51,227)]],dtype=np.uint8)
+_rgb_expected=np.array([[True,True,False,False]])
+if not np.array_equal(exact_rgb_mask(_rgb_cases,colors),_rgb_expected):
+    raise SystemExit('exact RGB tuple regression control failed')
 def railmask(im):
  a=np.asarray(im.crop((90,95,900,590)))
- return np.isin(a, np.array(list(colors),dtype=np.uint8)).all(axis=2)
+ return exact_rgb_mask(a,colors)
 def stats(im):
  m=railmask(im);a=np.asarray(im.crop((90,95,900,590)))
  return {'rail_pixels':int(m.sum()),'green_fill_pixels':int(((a[:,:,1]>70)&(a[:,:,1]>a[:,:,0]*1.35)&(a[:,:,1]>a[:,:,2]*1.1)).sum()),'shape':list(a.shape)}
 def similarity(a,b):
- ma,mb=railmask(a),railmask(b);return float((ma==mb).mean())
+ ma,mb=railmask(a),railmask(b);union=np.logical_or(ma,mb).sum()
+ return float(np.logical_and(ma,mb).sum()/union) if union else 1.0
 # Old ROM must reveal menu artwork as a rail-map mismatch; fixed bank2/3 requests must stay on bank0.
 checks={'negative_bank2_is_not_map0':similarity(neg2,map0),'negative_bank3_is_not_map0':similarity(neg3,map0),'fixed_active_bank2_matches_map0':similarity(pos2,map0),'fixed_active_bank3_matches_map0':similarity(pos3,map0),'level1_vs_level2_difference':1-similarity(map0,map1),'title_vs_map0':similarity(title,map0),'gameover_vs_map0':similarity(over,map0)}
 result={'scenes':{n:stats(i) for n,i in [('old_active_bank2',neg2),('old_active_bank3',neg3),('fixed_level1',map0),('fixed_level2',map1),('fixed_active_forced2',pos2),('fixed_active_forced3',pos3),('title',title),('gameover',over)]},'checks':checks}

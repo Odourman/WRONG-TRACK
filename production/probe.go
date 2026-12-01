@@ -42,6 +42,9 @@ type Probe struct {
  RenderSamples int
  PixelChecks, PixelErrors, PixelFrames int
  PixelOffset map[string]int
+ Shape0Base, Shape0VBase, Shape1Base, ShapeMBase [4]int
+ InputTrace []byte
+ Level9Resets int
  VBlankTop map[int]int
  DelayChecks, DelayErrors, CollisionChecks, CollisionErrors, DeliveryChecks, DeliveryErrors, LateFrames, AllDeliveries, SafeDeliveries, RiskDeliveries, AllLongDeliveries int
  Laps int
@@ -82,7 +85,12 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    if prev.Screen==1 {
     p.verifyEvents(prev,s)
     p.verifyExpectedCollision(prev,s)
-    if s.Screen==1 && s.Bank==prev.Bank{
+    sameBankLevel9Reset:=s.Screen==1 && s.Bank==prev.Bank && s.Level==9 && prev.Level==9 && s.H[0]==0x23 && s.Dest==0x24 && s.Phase==0 && s.Cargo==0 && s.Delivered==0 && prev.Delivered==2 && s.Score>prev.Score
+   if sameBankLevel9Reset {
+     // Level 9 is capped, so a completed three-delivery set legitimately
+     // resets the path while the physical F6 bank remains bank 0.
+     p.Level9Resets++; p.BoardAge=0
+   }else if s.Screen==1 && s.Bank==prev.Bank{
      p.BoardAge++
      if s.Phase!=(prev.Phase+1)%8 {p.PhaseErrors++}
      if s.Phase==0 {
@@ -160,6 +168,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
  }
  _,e:=p.V.Input.HandleInputEvent(ports.InputEvent{Port:plugging.PortLeft,Ev:ev,D:ports.DataStickSet});if e!=nil{return e}
  _,e=p.V.Input.HandleInputEvent(ports.InputEvent{Port:plugging.PortLeft,Ev:ports.Fire,D:fire})
+ code:=byte(0);if ev==ports.Down{code|=1};if fire{code|=2};p.InputTrace=append(p.InputTrace,code)
  return e
 }
 func coord(s State,i int)(int,int){
@@ -173,8 +182,9 @@ func mask(cell int)(int,int){
  if q<4{return h,1<<(4+q)};if q<12{return h+1,1<<(11-q)};return h+2,1<<(q-12)
 }
 func(p *Probe) verifyRender(prev,s State){
+ bank:=s.Bank&3
  x,y:=coord(prev,0);p.PositionChecks+=2
- if s.X!=x{p.PositionErrors++};ptr:=48-y;wide:=0;if prev.Dest-prev.H[0]==1||prev.Dest-prev.H[0]==-1{wide=1}else{ptr+=99};p.PositionChecks++;if s.HeadWide!=wide{p.PositionErrors++};if s.G0Ptr!=ptr{p.PositionErrors++}
+ if s.X!=x{p.PositionErrors++};ptr:=(p.Shape0Base[bank]+48-y)&0xff;wide:=0;if prev.Dest-prev.H[0]==1||prev.Dest-prev.H[0]==-1{wide=1}else{ptr=(p.Shape0VBase[bank]+48-y)&0xff};p.PositionChecks++;if s.HeadWide!=wide{p.PositionErrors++};if s.G0Ptr!=ptr{p.PositionErrors++}
  straight:=prev.Cargo>0 && (prev.Dest-prev.H[0]==1 || prev.Dest-prev.H[0]==-1)
  for i:=1;i<=2*prev.Cargo && straight;i++{straight=prev.H[i-1]-prev.H[i]==prev.Dest-prev.H[0]}
  want:=0;if straight{want=prev.Cargo}else if prev.Cargo>0{want=128}
@@ -182,15 +192,15 @@ func(p *Probe) verifyRender(prev,s State){
  if straight{
   i:=2;if prev.Dest-prev.H[0]==1{i=2*prev.Cargo}
   x,y=coord(prev,i);p.PositionChecks+=2
-  if s.CarX!=x{p.PositionErrors++};if s.G1Ptr!=48-y{p.PositionErrors++}
+  if s.CarX!=x{p.PositionErrors++};if s.G1Ptr!=(p.Shape1Base[bank]+48-y)&0xff{p.PositionErrors++}
  }else if prev.Cargo>0{
   x,y=coord(prev,2);p.PositionChecks+=2
-  if s.CarX!=x{p.PositionErrors++};if s.G1Ptr!=48-y{p.PositionErrors++}
-  if prev.Cargo>=2{x,y=coord(prev,4);p.PositionChecks+=2;if s.M0X!=x{p.PositionErrors++};if s.M0Ptr!=99+48-y{p.PositionErrors++}}
-  if prev.Cargo>=3{x,y=coord(prev,6);p.PositionChecks+=2;if s.M1X!=x{p.PositionErrors++};if s.M1Ptr!=99+48-y{p.PositionErrors++}}
+  if s.CarX!=x{p.PositionErrors++};if s.G1Ptr!=(p.Shape1Base[bank]+48-y)&0xff{p.PositionErrors++}
+  if prev.Cargo>=2{x,y=coord(prev,4);p.PositionChecks+=2;if s.M0X!=x{p.PositionErrors++};if s.M0Ptr!=(p.ShapeMBase[bank]+48-y)&0xff{p.PositionErrors++}}
+  if prev.Cargo>=3{x,y=coord(prev,6);p.PositionChecks+=2;if s.M1X!=x{p.PositionErrors++};if s.M1Ptr!=(p.ShapeMBase[bank]+48-y)&0xff{p.PositionErrors++}}
  }else{p.PositionChecks++;if s.G1Ptr!=0{p.PositionErrors++}}
- if straight || prev.Cargo<2 {p.PositionChecks++;if s.M0Ptr!=99{p.PositionErrors++}}
- if straight || prev.Cargo<3 {p.PositionChecks++;if s.M1Ptr!=99{p.PositionErrors++}}
+ if straight || prev.Cargo<2 {p.PositionChecks++;if s.M0Ptr!=p.ShapeMBase[bank]{p.PositionErrors++}}
+ if straight || prev.Cargo<3 {p.PositionChecks++;if s.M1Ptr!=p.ShapeMBase[bank]{p.PositionErrors++}}
 }
 func(p *Probe) verifyExpectedCollision(prev,s State){
  if s.Screen==1 && s.Bank!=prev.Bank{return}
@@ -244,6 +254,11 @@ func(p *Probe) verifyEvents(prev,s State){
  }else if s.Score!=prev.Score{p.ScoreErrors++}
 }
 func check(e error){if e!=nil{panic(e)}}
+func readSymbols(path string) map[string]uint64 {
+ st,e:=os.ReadFile(path);check(e);sym:=map[string]uint64{}
+ for _,l:=range strings.Split(string(st),"\n"){f:=strings.Fields(l);if len(f)>=2{if val,e:=strconv.ParseUint(f[1],16,16);e==nil{sym[f[0]]=val}}}
+ return sym
+}
 type Audio struct {Out *bufio.Writer; Samples int; Nonzero int}
 func(a *Audio) SetAudio(sig []signal.AudioSignalAttributes)error{
  for _,s:=range sig{v:=int(s.AudioChannel0)+int(s.AudioChannel1);if v>0{a.Nonzero++};a.Samples++;if e:=a.Out.WriteByte(byte(v*8));e!=nil{return e}}
@@ -337,9 +352,21 @@ func main(){
  if os.Getenv("WT_VIDEO")!="" {vf,e:=os.Create(os.Getenv("WT_VIDEO"));check(e);defer vf.Close();tv.AddPixelRenderer(&Video{Out:vf,Pix:make([]byte,160*224*3),P:p})
  af,e:=os.Create(os.Getenv("WT_AUDIO"));check(e);defer af.Close();audio=&Audio{Out:bufio.NewWriter(af)};tv.AddAudioMixer(audio)
  }
- sym:=map[string]uint64{}
- st,e:=os.ReadFile(filepath.Join(out,"hybrid.sym"));check(e)
- for _,l:=range strings.Split(string(st),"\n"){f:=strings.Fields(l);if len(f)>=2{if val,e:=strconv.ParseUint(f[1],16,16);e==nil{sym[f[0]]=val}}}
+ symPath:=filepath.Join(out,"hybrid.sym")
+ if _,err:=os.Stat(symPath);err!=nil{symPath=filepath.Join(out,"bank0.sym");if _,e:=os.Stat(symPath);e!=nil{symPath=filepath.Join(filepath.Dir(out),"bank0.sym")}}
+ sym:=readSymbols(symPath)
+ // Derive every sprite-table base from the symbol files emitted by this exact
+ // native build. No stale 99-byte or other handwritten data offsets.
+ for bank:=0;bank<4;bank++{
+  path:=filepath.Join(out,fmt.Sprintf("bank%d.sym",bank))
+  table,err:=os.Stat(path)
+  if err!=nil{path=filepath.Join(filepath.Dir(out),fmt.Sprintf("bank%d.sym",bank));table,err=os.Stat(path)}
+  if err!=nil || table.IsDir(){if bank==0{path=symPath}else{p.Shape0Base[bank]=p.Shape0Base[0];p.Shape0VBase[bank]=p.Shape0VBase[0];p.Shape1Base[bank]=p.Shape1Base[0];p.ShapeMBase[bank]=p.ShapeMBase[0];continue}}
+  q:=readSymbols(path)
+  for _,name:=range []string{"Shape0","Shape0V","Shape1","ShapeM"}{if _,ok:=q[name];!ok{panic("missing current DASM sprite symbol: "+name)}}
+  p.Shape0Base[bank]=int(q["Shape0"]&0xff);p.Shape0VBase[bank]=int(q["Shape0V"]&0xff);p.Shape1Base[bank]=int(q["Shape1"]&0xff);p.ShapeMBase[bank]=int(q["ShapeM"]&0xff)
+  if bank==0{sym=q}
+ }
  target:=n
  blankSeen,overSeen:=-1,-1
  for p.Active<target && p.Count<target+20000 {
@@ -349,7 +376,7 @@ func main(){
    if pc==sym["WaitBlank"] && blankSeen!=p.Count {
     cur:=p.state();p.Rendered=cur;p.RenderSamples++
     actual,e:=v.Mem.Peek(0xfff5);check(e);p.BankChecks++;if int(actual)!=cur.Bank{p.BankErrors++};if p.read(0xf9)!=0xa5{p.GuardErrors++};p.verifyHUD(cur)
-    if cur.Screen==1{p.verifyRender(cur,cur)}else if cur.G0Ptr!=0||cur.G1Ptr!=0||cur.M0Ptr!=99||cur.M1Ptr!=99{p.PositionErrors++}
+    if cur.Screen==1{p.verifyRender(cur,cur)}else if cur.G0Ptr!=0||cur.G1Ptr!=0||cur.M0Ptr!=p.ShapeMBase[cur.Bank&3]||cur.M1Ptr!=p.ShapeMBase[cur.Bank&3]{p.PositionErrors++}
     if cur.Mode>0 && cur.Mode<128 {p.CopyFrames++} else if cur.Mode==128 {p.IndividualFrames++;if cur.Cargo>1 {p.FallbackFrames++}}
     val,e:=v.Mem.Peek(0x284);check(e);if int(val)<p.MinBlankTimer{p.MinBlankTimer=int(val)};p.BlankSamples++;blankSeen=p.Count
    }
@@ -365,7 +392,9 @@ func main(){
   }
  }
  csvw.Flush();check(csvw.Error());check(z.Close());check(f.Close())
- result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles}
+ tracePath:=filepath.Join(out,policy+".inputs.bin");check(os.WriteFile(tracePath,p.InputTrace,0644))
+ inputHash:=sha256.Sum256(p.InputTrace)
+ result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"input_frames":len(p.InputTrace),"input_sha256":fmt.Sprintf("%x",inputHash),"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles,"level9_same_bank_resets":p.Level9Resets}
  result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["expected_collision_checks"]=p.ExpectedCollisionChecks;result["expected_collision_errors"]=p.ExpectedCollisionErrors;result["hud_checks"]=p.HudChecks;result["hud_errors"]=p.HudErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore;result["completed_survival_frames"]=p.SurvivalFrames;result["completed_survival_runs"]=p.SurvivalRuns;result["max_survival_frames"]=p.MaxSurvivalFrames;if p.SurvivalRuns>0{result["average_completed_survival_frames"]=p.SurvivalFrames/p.SurvivalRuns}
  if audio!=nil{check(audio.Out.Flush());result["audio_samples"]=audio.Samples;result["audio_nonzero"]=audio.Nonzero}
  j,e:=json.MarshalIndent(result,"","  ");check(e);check(os.WriteFile(filepath.Join(out,policy+".json"),j,0644));fmt.Println(string(j))

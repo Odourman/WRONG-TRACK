@@ -1,7 +1,7 @@
 name: WRONG TRACK production native build
 on:
   push:
-    branches: [production/p5-locomotive-20261130, production/romdev-iii-final-polish-20261130]
+    branches: [production/p5-locomotive-20261130, production/romdev-iii-final-polish-20261130, production/romdev-v-hud-oracle-20261201]
 permissions:
   contents: read
 jobs:
@@ -15,5 +15,5 @@ jobs:
         if: always()
         with:
           name: production-native
-          path: production/
+          path: production/romdev_v/build/
 

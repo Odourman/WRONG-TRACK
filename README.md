@@ -1,6 +1,6 @@
-# WRONG TRACK! — ROM Development IV
+# WRONG TRACK! — ROM Development V
 
-A targeted NTSC correction candidate for Atari 2600, based on ROM Development III. The P5a reserve and ROM Development III source and images are retained unchanged in the evidence bundle. This is a review candidate; MAIN and independent VERIFICATION approval remain blocked.
+A targeted NTSC correction candidate based on the exact ROM Development IV commit. ROM V adds a TIA sprite/missile clear at the playfield-to-HUD boundary and repairs the test oracles. P5a, ROM III and ROM IV reference images remain unchanged. This is an unapproved review candidate; product approval belongs to MAIN and independent VERIFICATION.
 
 ## Build
 
@@ -8,11 +8,13 @@ The repository CI uses the included native DASM 2.20.14.1 binary and verifies it
 
 ```sh
 DASM=/path/to/dasm bash production/build.sh
-# Or reproduce the GitHub Actions build:
-python3 tools/build.py --dasm tools/dasm
+# Both entry points write only to production/romdev_v/build/:
+python3 tools/build_romdev_v.py /path/to/dasm
+# Compatibility entry point:
+python3 tools/build.py --dasm /path/to/dasm
 ```
 
-The build assembles four 4 KiB F6 banks, compares repeat builds, concatenates them in bank order, and rejects a final image that is not exactly 16,384 bytes. The verified ROM is `production/evidence/WRONG_TRACK_NTSC.bin`.
+The native build assembles four distinct 4 KiB F6 banks and writes `production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin`. It checks the source mirror, bank sizes, reset vectors, and the exact 16,384-byte image. Historical `build/` and `production/evidence/` files are not used or overwritten.
 
 ## Play
 
@@ -32,5 +34,6 @@ The build assembles four 4 KiB F6 banks, compares repeat builds, concatenates th
 - Mapper: F6, four 4 KiB banks, no cartridge RAM.
 - Video: NTSC.
 - ROM bytes: 16,384.
-- SHA-256: `cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3`.
-- Final production branch: `production/romdev-iv-critical-bank-graphics-20261130`.
+- SHA-256: `1e46570c3bae5fbfc5d892c98dce0553f91bde138e8928f790a63d020db93c54` (native local build; final workflow rebuild must match).
+- Production branch: `production/romdev-v-hud-oracle-20261201`.
+- Status: review candidate only; emulator acceptance results are pending.
