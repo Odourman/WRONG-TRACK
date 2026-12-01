@@ -1,0 +1,109 @@
+name: WRONG TRACK independent video stress II
+on:
+  push:
+    branches: [lab/video-gameplay-stress-ii-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  video-stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [novice, cautious, aggressive, expert, strategic, random, adversarial, buttonspam, idle]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      SEED: '20261201'
+      FRAMES: '18000'
+      EXPECTED: cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install recording tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil unzip curl
+          mkdir -p evidence
+          curl --retry 3 -fL https://buildbot.libretro.com/nightly/linux/x86_64/latest/stella_libretro.so.zip -o /tmp/stella.zip
+          unzip -o /tmp/stella.zip -d /tmp/stella
+          CORE=$(find /tmp/stella -name stella_libretro.so -print -quit)
+          test -f "$CORE"
+          sha256sum "$CORE" | tee evidence/stella-core-sha256.txt
+          echo "STELLA_LIBRETRO=$CORE" >> "$GITHUB_ENV"
+          ffmpeg -version > evidence/ffmpeg-version.txt
+      - name: Verify exact candidate and prepare separate test controller
+        run: |
+          set -euxo pipefail
+          ROM=production/evidence/WRONG_TRACK_NTSC.bin
+          test "$(wc -c < "$ROM")" -eq 16384
+          echo "$EXPECTED  $ROM" | sha256sum -c -
+          sha256sum "$ROM" > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/test-commit.txt
+          git rev-parse HEAD:production/game.asm > evidence/game-source-blob.txt
+          cp production/agent_runner.py production/stress_ii_runner.py
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('production/stress_ii_runner.py')
+          s=p.read_text()
+          s=s.replace("elif profile=='random':", "elif profile in ('random','buttonspam','idle'):")
+          needle=" S['player_inputs'][inputname]+=1"
+          assert s.count(needle)==1
+          s=s.replace(needle, """ if screen==1 and profile=='buttonspam':
+           held.clear()
+           if fr%2==0: held.add(0)
+           if fr%5==0: held.add(4)
+           if fr%7==0: held.add(5)
+           if fr%11==0: held.add(6)
+           if fr%13==0: held.add(7)
+          if screen==1 and profile=='idle':
+           held.clear()
+          inputname='+'.join(n for k,n in [(0,'FIRE'),(4,'UP'),(5,'DOWN'),(6,'LEFT'),(7,'RIGHT')] if k in held) or 'NONE'
+          S['player_inputs'][inputname]=S['player_inputs'].get(inputname,0)+1""")
+          # Count the final life lost on the active-to-game-over transition too.
+          needle2=" if screen==1:\n  S['active_frames']"
+          assert s.count(needle2)==1
+          s=s.replace(needle2," if prevscreen==1 and screen==2 and prevlives>lives:\n  S['lives_lost']+=prevlives-lives;S['crashes']+=prevlives-lives\n if screen==1:\n  S['active_frames']")
+          p.write_text(s)
+          compile(s,str(p),'exec')
+          PY
+      - name: Record actual Stella video and TIA audio for personality
+        run: |
+          python3 production/stress_ii_runner.py production/evidence/WRONG_TRACK_NTSC.bin "$FRAMES" "evidence/$PROFILE" "$PROFILE" "$SEED" "evidence/$PROFILE.mp4" "0,60,120,240,600,1800,3600,7200,10800,14400,17999" | tee evidence/runner.log
+      - name: Independently check trace and decode entire video
+        run: |
+          set -euxo pipefail
+          ffprobe -v error -count_frames -show_streams -show_format -of json "evidence/$PROFILE.mp4" > evidence/ffprobe.json
+          ffmpeg -v error -xerror -i "evidence/$PROFILE.mp4" -f null -
+          python3 - <<'PY'
+          import os,json,csv,gzip,hashlib
+          from pathlib import Path
+          p=os.environ['PROFILE']; root=Path('evidence'); n=int(os.environ['FRAMES'])
+          run=json.loads((root/p/(p+'.json')).read_text())['run']
+          rows=list(csv.DictReader(gzip.open(root/p/(p+'.csv.gz'),'rt')))
+          probe=json.loads((root/'ffprobe.json').read_text())
+          videos=[s for s in probe['streams'] if s['codec_type']=='video']
+          audio=[s for s in probe['streams'] if s['codec_type']=='audio']
+          active=[r for r in rows if r['screen']=='1']
+          bad=[int(r['frame']) for r in rows if (r['screen']=='1' and (not 1<=int(r['level'])<=9 or int(r['bank'])!=(int(r['level'])-1)%2)) or (r['screen']=='0' and r['bank']!='3') or (r['screen']=='2' and r['bank']!='2') or r['screen'] not in ('0','1','2')]
+          # Bank observations are RAM-reported; not a visual map classification.
+          crashes=[]; deliveries=[]; score_anomalies=[]
+          for a,b in zip(rows,rows[1:]):
+           if a['screen']=='1' and int(b['lives'])<int(a['lives']):
+            crashes.append({'frame':int(b['frame']),'time_s':int(b['frame'])/60,'kind':int(b['crash_kind']),'lives':int(b['lives']),'cargo':int(b['cargo'])})
+           if a['screen']==b['screen']=='1' and int(b['score'])>int(a['score']):
+            deliveries.append({'frame':int(b['frame']),'time_s':int(b['frame'])/60,'delta':int(b['score'])-int(a['score']),'cargo_before':int(a['cargo']),'dest_before':int(a['dest'])})
+           if a['screen']==b['screen']=='1' and int(b['score'])<int(a['score']):
+            score_anomalies.append(int(b['frame']))
+          checks={'identity':run['rom_sha256']==os.environ['EXPECTED'],'frame_trace':len(rows)==n and all(int(r['frame'])==i for i,r in enumerate(rows)),'video_callback_frames':run['video_frames']==n,'video_encoded':run.get('ffmpeg_exit_code')==0 and len(videos)==1 and int(videos[0].get('nb_read_frames',0))>=n-120,'audio':len(audio)==1 and run['audio_nonzero_samples']>0,'bank_state':not bad,'active_gameplay':len(active)>0,'score_monotonic_during_game':not score_anomalies}
+          result={'profile':p,'seed':run['seed'],'checks':checks,'run':run,'bad_bank_frames':bad[:100],'score_anomalies':score_anomalies[:100],'crash_events':crashes,'score_increase_events':deliveries,'encoded_frames':int(videos[0].get('nb_read_frames',0)) if videos else 0,'duration_seconds':probe['format'].get('duration'),'video_sha256':hashlib.sha256((root/(p+'.mp4')).read_bytes()).hexdigest(),'input_trace_sha256':hashlib.sha256((root/p/(p+'.csv.gz')).read_bytes()).hexdigest()}
+          (root/'audit.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps({k:v for k,v in result.items() if k not in ('crash_events','score_increase_events')},indent=2))
+          if not all(checks.values()): raise SystemExit('Stress gate failed')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-stress-II-${{ matrix.profile }}
+          path: evidence/
+          retention-days: 30
