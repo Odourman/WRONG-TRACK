@@ -22,5 +22,11 @@
   "artifact_name": "wrong-track-ntsc-rom-and-source",
   "artifact_bytes": 2585943,
   "pinned_dasm_version": "2.20.14.1",
-  "pinned_dasm_sha256": "cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291"
+  "pinned_dasm_sha256": "cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291",
+  "latest_verified_workflow_run": 46611348239,
+  "latest_verified_workflow_commit": "2dc28bc8123bcef7fa4d78828c201b9d6e38ac63",
+  "latest_verified_workflow_conclusion": "success",
+  "latest_artifact_id": 15469091022,
+  "latest_artifact_bytes": 2586096,
+  "latest_artifact_zip_sha256": "4bc53643b6981d86cf6c020b72b80812e207d712ea20db8e933430573f9aa5ae"
 }
