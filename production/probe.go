@@ -142,7 +142,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    p.Risk=(p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
    switch p.Policy {
    case "expert":
-    p.Risk=(p.Lives>=2&&p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
+    p.Risk=(s.Lives>=2&&p.Laps%3!=0);p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
    case "cautious":
     p.Risk=false;p.FirstTurn=true;p.ThirdTurn=true;p.Late=p.Laps%7==0
    case "aggressive":
