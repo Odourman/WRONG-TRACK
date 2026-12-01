@@ -35,16 +35,16 @@ jobs:
       - name: Run distinct game-player profiles
         run: |
           P="$PWD/production/romdev_v/build"
-          for profile in novice cautious aggressive expert random; do
-            /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/agents/$profile" "$profile" 12000
+          for profile in novice cautious aggressive expert strategic random adversarial; do
+            /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/agents_$profile" "$profile" 12000
           done
           python3 - "$P/agents" <<'PY'
           import json,sys
           from pathlib import Path
-          root=Path(sys.argv[1]); data={p.name:json.loads((p/(p.name+'.json')).read_text()) for p in root.iterdir() if p.is_dir()}
+          root=Path(sys.argv[1]).parent; data={p.name.removeprefix('agents_'):json.loads((p/(p.name.removeprefix('agents_')+'.json')).read_text()) for p in root.glob('agents_*') if p.is_dir()}
           hashes={k:v['input_sha256'] for k,v in data.items()}
           print(json.dumps({'agents':hashes,'unique_sequences':len(set(hashes.values()))},indent=2))
-          assert len(hashes)==5 and len(set(hashes.values()))==5, 'agent profiles produced duplicate joystick streams'
+          assert len(hashes)==7 and len(set(hashes.values()))==7, 'agent profiles produced duplicate joystick streams'
           (root/'profile-hashes.json').write_text(json.dumps(hashes,indent=2)+'\n')
           PY
       - name: Compare identical adaptive profile on ROM IV and V
