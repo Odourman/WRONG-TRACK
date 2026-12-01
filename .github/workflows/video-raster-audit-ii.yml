@@ -65,6 +65,8 @@ jobs:
           from pathlib import Path
           p=Path('/tmp/gopher-src/cmd/wtprobe/main.go')
           s=p.read_text()
+          # Correct a pre-existing observer compile error in the disposable test copy only.
+          s=s.replace('p.Lives>=2','s.Lives>=2')
           assert s.count("v.checkPixels()")==1
           s=s.replace("v.checkPixels()","")
           s=s.replace("type Video struct{ Out *os.File;", "type Video struct{ Audit *os.File; Out *os.File;")
@@ -111,6 +113,31 @@ jobs:
           old=np.isin(test,colors).all(axis=2); corrected=(test[:,:,None,:]==colors[None,None,:,:]).all(axis=-1).any(axis=-1)
           assert old.tolist()==[[True,True,True]] and corrected.tolist()==[[False,True,False]]
           report={'variant':os.environ['VARIANT'],'raw_frames':n,'pixel_audit_rows':len(rows),'active_rendered_rows':len(active),'hud_sprite_color_frames':len(bad),'first_overlap':bad[:12],'transition_frames':[int(rows[i]['frame']) for i in transitions],'active_bank_counts':{str(k):sum(int(r['bank'])==k for r in active) for k in range(4)},'level9_rendered_frames':sum(r['level']=='9' for r in active),'mask_unit_test':{'old':old.tolist(),'exact':corrected.tolist()}}
+          # Independently classify each raw framebuffer by exact whole RGB tuples.
+          # Gopher palette colors from prior gate; encode RGB as a single 24-bit value.
+          codes=(colors[:,0].astype(np.uint32)<<16)|(colors[:,1].astype(np.uint32)<<8)|colors[:,2].astype(np.uint32)
+          def mask(a):
+           q=a[...,32:184,:,:].astype(np.uint32)
+           return np.isin((q[...,0]<<16)|(q[...,1]<<8)|q[...,2],codes)
+          templates={}
+          for bank in ('0','1'):
+           ids=[int(r['frame']) for r in active if r['bank']==bank and 0<=int(r['frame'])<n][:60]
+           if ids: templates[bank]=(mask(frames[ids]).mean(0)>0.5)
+          for name,screen in [('title','0'),('gameover','2')]:
+           ids=[int(r['frame']) for r in rows if r['screen']==screen and 0<=int(r['frame'])<n][:60]
+           if ids: templates[name]=(mask(frames[ids]).mean(0)>0.5)
+          scores=[]
+          for off in range(0,n,128):
+           m=mask(frames[off:min(n,off+128)])
+           sims={k:(m&t).sum((1,2))/np.maximum(1,(m|t).sum((1,2))) for k,t in templates.items()}
+           for j in range(len(m)): scores.append({'frame':off+j,'mask_pixels':int(m[j].sum()),**{k:float(v[j]) for k,v in sims.items()}})
+          (p/'map-pixel-similarity.json').write_text(json.dumps(scores,separators=(',',':')))
+          report['map_templates']={k:int(t.sum()) for k,t in templates.items()}
+          report['similarity_by_active_bank']={}
+          for bank in ('0','1','2','3'):
+           items=[scores[int(r['frame'])] for r in active if r['bank']==bank and int(r['frame'])<len(scores)]
+           if items: report['similarity_by_active_bank'][bank]={k:{'median':float(np.median([s[k] for s in items])),'min':float(min(s[k] for s in items)),'max':float(max(s[k] for s in items))} for k in templates}
+          report['raw_map_frames_analyzed']=len(scores)
           (p/'visual-audit.json').write_text(json.dumps(report,indent=2)); print(json.dumps(report))
           PY
           ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 160x224 -r 60 -i audit/raw.rgb -f u8 -ar 31440 -ac 1 -i audit/raw.u8 -c:v ffv1 -pix_fmt bgr0 -c:a pcm_u8 audit/lossless.mkv
