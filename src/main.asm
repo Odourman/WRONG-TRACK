@@ -295,15 +295,101 @@ SRow:
         beq EndS
         jmp SRow
 EndS:
-        ; Clear delayed player graphics and missile enables once, at the
-        ; transition into the sprite-free lower rail/HUD area.
-        lda #0
-        sta GRP0
-        sta GRP1
-        sta ENAM0
-        sta ENAM1
         ldx #0
+BottomFirst:
+        sta WSYNC
+        stx GRP0
+        stx GRP1
+        stx ENAM0
+        stx ENAM1
+        stx PF0
+BottomPF1:
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        sta WSYNC
+        lda (ColorPtr),y
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        lda Rail1,y
+        sta PF1
+        lda Rail2,y
+        sta PF2
+        nop
+        nop
+        nop
+        lda Rail3,y
+        sta PF0
+        lda Rail4,y
+        ora LevelGlyph,x
+        sta PF1
+        lda Rail5,y
+        sta PF2
+        iny
+        inx
+        cpy #48
+        beq BottomEnd
         jmp BottomRow
+BottomEnd:
+        jmp VisibleEnd
+BottomRow:
+        sta WSYNC
+        ; All five lower rail colors are the same fixed NTSC brown.
+        lda #$0A
+        sta COLUPF
+        lda Rail0,y
+        sta PF0
+        jmp BottomPF1
 DRow:
         sta WSYNC
         lda G0
@@ -399,91 +485,6 @@ EndD:
         lda (ColorPtr),y
         sta COLUPF
         jmp SRow
-BottomRow:
-        sta WSYNC
-        lda (ColorPtr),y
-        sta COLUPF
-        lda Rail0,y
-        sta PF0
-BottomPF1:
-        lda Rail1,y
-        sta PF1
-        lda Rail2,y
-        sta PF2
-        nop
-        nop
-        nop
-        lda Rail3,y
-        sta PF0
-        lda Rail4,y
-        ora LevelGlyph,x
-        sta PF1
-        lda Rail5,y
-        sta PF2
-        sta WSYNC
-        lda (ColorPtr),y
-        sta COLUPF
-        lda Rail0,y
-        sta PF0
-        lda Rail1,y
-        sta PF1
-        lda Rail2,y
-        sta PF2
-        nop
-        nop
-        nop
-        lda Rail3,y
-        sta PF0
-        lda Rail4,y
-        ora LevelGlyph,x
-        sta PF1
-        lda Rail5,y
-        sta PF2
-        sta WSYNC
-        lda (ColorPtr),y
-        sta COLUPF
-        lda Rail0,y
-        sta PF0
-        lda Rail1,y
-        sta PF1
-        lda Rail2,y
-        sta PF2
-        nop
-        nop
-        nop
-        lda Rail3,y
-        sta PF0
-        lda Rail4,y
-        ora LevelGlyph,x
-        sta PF1
-        lda Rail5,y
-        sta PF2
-        sta WSYNC
-        lda (ColorPtr),y
-        sta COLUPF
-        lda Rail0,y
-        sta PF0
-        lda Rail1,y
-        sta PF1
-        lda Rail2,y
-        sta PF2
-        nop
-        nop
-        nop
-        lda Rail3,y
-        sta PF0
-        lda Rail4,y
-        ora LevelGlyph,x
-        sta PF1
-        lda Rail5,y
-        sta PF2
-        iny
-        inx
-        cpy #48
-        beq BottomEnd
-        jmp BottomRow
-BottomEnd:
-        jmp VisibleEnd
 VisibleEnd:
         sta WSYNC
         lda #2
