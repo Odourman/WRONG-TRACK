@@ -1,0 +1,125 @@
+name: WRONG TRACK Gopher raw raster audit II
+on:
+  push:
+    branches: [lab/video-gameplay-stress-ii-20261201]
+    paths: ['.github/workflows/video-raster-audit-ii.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  raster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: IV
+            rom: WRONG_TRACK_NTSC.bin
+            hash: cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3
+            ref: 11fb0ea890a32dbbad964583c3320b53b154332b
+          - variant: III
+            rom: ROMDEV_III_REFERENCE.bin
+            hash: f15ba0765dc471a149dec37e6d54e2a32f6365b4966b7e1b038a8bbec874a623
+            ref: 4bd1ea1fd051ce9db092ee09343dce33a3712cd0
+          - variant: P5a
+            rom: P5a_REFERENCE.bin
+            hash: 9ec2fa57fe9d449e187fe5a9c390c5818a9b75b10e54ef34b6d8f6880f54f928
+            ref: 8550f35e27d031ea5e0208afd8e513ae51a31c80
+    env:
+      VARIANT: ${{ matrix.variant }}
+      EXPECTED: ${{ matrix.hash }}
+      ROM_NAME: ${{ matrix.rom }}
+      SOURCE_REF: ${{ matrix.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y dasm ffmpeg python3-pil python3-numpy
+      - name: Hash check and independent temporary symbol build
+        run: |
+          set -euxo pipefail
+          mkdir -p audit /tmp/wt-build/production
+          ROM="production/evidence/$ROM_NAME"
+          test "$(wc -c < "$ROM")" -eq 16384
+          echo "$EXPECTED  $ROM" | sha256sum -c -
+          sha256sum "$ROM" > audit/rom-sha256.txt
+          git show "$SOURCE_REF:production/game.asm" > /tmp/wt-build/production/game.asm
+          git show "$SOURCE_REF:production/tables.inc" > /tmp/wt-build/production/tables.inc
+          cd /tmp/wt-build
+          dasm production/game.asm -DBANK=0 -f3 -obank0.bin -sbank0.sym
+          cd "$GITHUB_WORKSPACE"
+          cp /tmp/wt-build/bank0.sym audit/hybrid.sym
+      - name: Build Gopher2600 v0.55.0 and independent raster observer
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD > audit/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/gopher-src/cmd/wtprobe/main.go')
+          s=p.read_text()
+          assert s.count("v.checkPixels()")==1
+          s=s.replace("v.checkPixels()","")
+          s=s.replace("type Video struct{ Out *os.File;", "type Video struct{ Audit *os.File; Out *os.File;")
+          s=s.replace("if v.Out!=nil{_,e:=v.Out.Write(v.Pix);return e};return nil","v.auditPixels();if v.Out!=nil{_,e:=v.Out.Write(v.Pix);return e};return nil")
+          s=s.replace("func(v *Video) checkPixels(){","func(v *Video) auditPixels(){\n s:=v.P.Rendered\n h,w:=0,0\n rail:=0\n headColors:=[]signal.ColorSignal{0x1e,0x1e,0x26,0xa8}\n wagonColors:=[]signal.ColorSignal{0xc8,0xc8,0x3a,0x9a}\n if s.Bank<0||s.Bank>3{return}\n for y:=36;y<228;y++{for x:=0;x<160;x++{\n  k:=y*228+68+x\n  if k>=len(v.Sig)||v.Sig[k].VBlank||v.Sig[k].Index==signal.NoSignal{continue}\n  c:=v.Sig[k].Color\n  if y>=208{if c==headColors[s.Bank]{h++};if c==wagonColors[s.Bank]{w++}}\n  if y>=56&&y<208{switch c {case 0x06,0x08,0x0a,0x8a,0x46,0xc6,0x1a:rail++}}\n }}\n fmt.Fprintf(v.Audit,\"%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\\n\",v.Count-13,s.Screen,s.Bank,s.Level,s.H[0],s.Dest,s.Phase,s.Cargo,s.G0Ptr,s.G1Ptr,h,w,rail)\n}\nfunc(v *Video) checkPixels(){")
+          s=s.replace("tv.AddPixelRenderer(&Video{Out:vf,", "audit,e:=os.Create(filepath.Join(out,\"hud-audit.csv\"));check(e);defer audit.Close();fmt.Fprintln(audit,\"frame,screen,bank,level,head_cell,dest,phase,cargo,g0ptr,g1ptr,head_pixels_hud,wagon_pixels_hud,rail_pixels\");tv.AddPixelRenderer(&Video{Audit:audit,Out:vf,")
+          p.write_text(s)
+          PY
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Play with real joystick and record raw TIA pixels and audio
+        run: |
+          set -euxo pipefail
+          export WT_VIDEO="$PWD/audit/raw.rgb" WT_AUDIO="$PWD/audit/raw.u8"
+          set +e
+          /tmp/wtprobe "$PWD/production/evidence/$ROM_NAME" "$PWD/production/graphs.json" "$PWD/audit" cautious 12000 >audit/probe.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" >audit/probe-exit-code.txt
+          test -s audit/raw.rgb
+          test -s audit/hud-audit.csv
+      - name: Exact pixel checks and transition images
+        run: |
+          python3 - <<'PY'
+          import csv,json,hashlib,os
+          from pathlib import Path
+          from PIL import Image
+          import numpy as np
+          p=Path('audit'); rows=list(csv.DictReader((p/'hud-audit.csv').open()))
+          raw=p/'raw.rgb'; n=raw.stat().st_size//(160*224*3)
+          assert raw.stat().st_size==n*160*224*3
+          frames=np.memmap(raw,dtype=np.uint8,mode='r',shape=(n,224,160,3))
+          active=[r for r in rows if r['screen']=='1']
+          bad=[r for r in active if int(r['head_pixels_hud']) or int(r['wagon_pixels_hud'])]
+          transitions=[i for i in range(1,len(rows)) if tuple(rows[i][k] for k in ('screen','bank','level'))!=tuple(rows[i-1][k] for k in ('screen','bank','level'))]
+          selected=set(int(r['frame']) for r in bad[:24])
+          for i in transitions:
+           selected.update(int(rows[j]['frame']) for j in range(max(0,i-3),min(len(rows),i+4)))
+          (p/'png').mkdir(exist_ok=True)
+          for i in sorted(selected):
+           if 0<=i<n: Image.fromarray(frames[i]).save(p/'png'/f'{i:06}.png')
+          colors=np.array([[136,136,136],[81,93,255],[52,163,52],[236,51,51],[184,184,184],[227,227,227]],dtype=np.uint8)
+          test=np.array([[[136,93,52],[81,93,255],[52,51,227]]],dtype=np.uint8)
+          old=np.isin(test,colors).all(axis=2); corrected=(test[:,:,None,:]==colors[None,None,:,:]).all(axis=-1).any(axis=-1)
+          assert old.tolist()==[[True,True,True]] and corrected.tolist()==[[False,True,False]]
+          report={'variant':os.environ['VARIANT'],'raw_frames':n,'pixel_audit_rows':len(rows),'active_rendered_rows':len(active),'hud_sprite_color_frames':len(bad),'first_overlap':bad[:12],'transition_frames':[int(rows[i]['frame']) for i in transitions],'active_bank_counts':{str(k):sum(int(r['bank'])==k for r in active) for k in range(4)},'level9_rendered_frames':sum(r['level']=='9' for r in active),'mask_unit_test':{'old':old.tolist(),'exact':corrected.tolist()}}
+          (p/'visual-audit.json').write_text(json.dumps(report,indent=2)); print(json.dumps(report))
+          PY
+          ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 160x224 -r 60 -i audit/raw.rgb -f u8 -ar 31440 -ac 1 -i audit/raw.u8 -c:v ffv1 -pix_fmt bgr0 -c:a pcm_u8 audit/lossless.mkv
+          ffmpeg -v error -y -i audit/lossless.mkv -vf scale=640:448:flags=neighbor -c:v libx264 -preset ultrafast -crf 20 -c:a aac audit/gameplay.mp4
+          ffprobe -v error -count_frames -show_streams -show_format -of json audit/lossless.mkv > audit/ffprobe.json
+          rm audit/raw.rgb audit/raw.u8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-raster-II-${{ matrix.variant }}
+          path: audit/
+          retention-days: 30
