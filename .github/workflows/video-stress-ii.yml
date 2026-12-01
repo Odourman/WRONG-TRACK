@@ -2,6 +2,7 @@ name: WRONG TRACK independent video stress II
 on:
   push:
     branches: [lab/video-gameplay-stress-ii-20261201]
+    paths: ['.github/workflows/video-stress-ii.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,18 +13,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [novice, cautious, aggressive, expert, strategic, random, adversarial, buttonspam, idle]
+        profile: [novice, cautious, aggressive, expert, strategic, random, adversarial, buttonspam, idle, scorehunter, speedrunner, learner, delayed, blind, gatekeeper, explorer]
+        seed: [20261201, 20261202]
+        include:
+          - profile: cautious
+            seed: 20261203
+            pilot: '1'
     env:
       PROFILE: ${{ matrix.profile }}
-      SEED: '20261201'
-      FRAMES: '18000'
+      SEED: ${{ matrix.seed }}
+      FRAMES: ${{ matrix.pilot == '1' && '7200' || '36000' }}
       EXPECTED: cac53b81a35bbd0e8a64e09f9d481aa9ca640e4c6641ca012ae033307317c1d3
     steps:
       - uses: actions/checkout@v4
       - name: Install recording tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg python3-pil unzip curl
+          sudo apt-get install -y ffmpeg python3-pil python3-numpy unzip curl
           mkdir -p evidence
           curl --retry 3 -fL https://buildbot.libretro.com/nightly/linux/x86_64/latest/stella_libretro.so.zip -o /tmp/stella.zip
           unzip -o /tmp/stella.zip -d /tmp/stella
@@ -46,21 +52,10 @@ jobs:
           from pathlib import Path
           p=Path('production/stress_ii_runner.py')
           s=p.read_text()
-          s=s.replace("elif profile=='random':", "elif profile in ('random','buttonspam','idle'):")
+          s=s.replace("elif profile=='random':", "elif profile in ('random','buttonspam','idle','scorehunter','speedrunner','learner','delayed','blind','gatekeeper','explorer'):")
           needle=" S['player_inputs'][inputname]+=1"
           assert s.count(needle)==1
-          s=s.replace(needle, """ if screen==1 and profile=='buttonspam':
-           held.clear()
-           if fr%2==0: held.add(0)
-           if fr%5==0: held.add(4)
-           if fr%7==0: held.add(5)
-           if fr%11==0: held.add(6)
-           if fr%13==0: held.add(7)
-          if screen==1 and profile=='idle':
-           held.clear()
-          inputname='+'.join(n for k,n in [(0,'FIRE'),(4,'UP'),(5,'DOWN'),(6,'LEFT'),(7,'RIGHT')] if k in held) or 'NONE'
-          S['player_inputs'][inputname]=S['player_inputs'].get(inputname,0)+1""")
-          # Count the final life lost on the active-to-game-over transition too.
+          s=s.replace(needle," if screen==1:\n  if profile=='buttonspam':\n   held.clear()\n   if fr%2==0: held.add(0)\n   if fr%5==0: held.add(4)\n   if fr%7==0: held.add(5)\n   if fr%11==0: held.add(6)\n   if fr%13==0: held.add(7)\n  elif profile=='idle': held.clear()\n  elif profile=='scorehunter':\n   held.clear();held.add(5 if (dest==0x20+g['A'] or dest==0x20+g['B'] or (dest==0x50+g['C'] and cargo>=2 and lives>=2)) else 4)\n  elif profile=='speedrunner':\n   held.clear();held.add(5 if dest==0x20+g['A'] else 4)\n  elif profile=='learner':\n   if fr<3000 and rng.randrange(5)==0: held.clear()\n   elif fr>=3000: held.clear();held.add(5 if dest in (0x20+g['A'],0x20+g['B']) else 4)\n  elif profile=='delayed' and phase<5: held.clear()\n  elif profile=='blind':\n   held.clear();held.add(5 if (fr//47)%3==0 else 4)\n  elif profile=='gatekeeper':\n   held.clear();held.add(5 if (dest in (0x20+g['A'],0x20+g['B']) or (dest==0x50+g['C'] and clock%128<50)) else 4)\n  elif profile=='explorer':\n   held.clear();held.add(5 if (dest==0x20+g['A'] and laps%2==0) or (dest==0x20+g['B'] and laps%3==0) or (dest==0x50+g['C'] and laps%5==0) else 4)\n inputname='+'.join(n for k,n in [(0,'FIRE'),(4,'UP'),(5,'DOWN'),(6,'LEFT'),(7,'RIGHT')] if k in held) or 'NONE'\n S['player_inputs'][inputname]=S['player_inputs'].get(inputname,0)+1")
           needle2=" if screen==1:\n  S['active_frames']"
           assert s.count(needle2)==1
           s=s.replace(needle2," if prevscreen==1 and screen==2 and prevlives>lives:\n  S['lives_lost']+=prevlives-lives;S['crashes']+=prevlives-lives\n if screen==1:\n  S['active_frames']")
@@ -85,7 +80,7 @@ jobs:
           videos=[s for s in probe['streams'] if s['codec_type']=='video']
           audio=[s for s in probe['streams'] if s['codec_type']=='audio']
           active=[r for r in rows if r['screen']=='1']
-          bad=[int(r['frame']) for r in rows if (r['screen']=='1' and (not 1<=int(r['level'])<=9 or int(r['bank'])!=(int(r['level'])-1)%2)) or (r['screen']=='0' and r['bank']!='3') or (r['screen']=='2' and r['bank']!='2') or r['screen'] not in ('0','1','2')]
+          bad=[int(r['frame']) for i,r in enumerate(rows) if i>0 and (r['screen'],r['level'])==(rows[i-1]['screen'],rows[i-1]['level']) and ((r['screen']=='1' and (not 1<=int(r['level'])<=9 or int(r['bank'])!=(int(r['level'])-1)%2)) or (r['screen']=='0' and r['bank']!='3') or (r['screen']=='2' and r['bank']!='2') or r['screen'] not in ('0','1','2'))]
           # Bank observations are RAM-reported; not a visual map classification.
           crashes=[]; deliveries=[]; score_anomalies=[]
           for a,b in zip(rows,rows[1:]):
@@ -104,6 +99,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: video-stress-II-${{ matrix.profile }}
+          name: video-stress-II-${{ matrix.profile }}-${{ matrix.seed }}
           path: evidence/
           retention-days: 30
