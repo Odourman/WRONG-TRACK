@@ -35,5 +35,9 @@ The native build assembles four distinct 4 KiB F6 banks and writes `production/r
 - Video: NTSC.
 - ROM bytes: 16,384.
 - SHA-256: `c57f06f4cf04e50fb306f54c1c241ac1acbb4ee788f2ddd59b4cac3f8398be72` (native local build; final workflow rebuild must match).
-- Production branch: `production/romdev-v-hud-oracle-20261201`.
-- Status: review candidate only; local native build and a short local Gopher raster check pass; the pinned 100,000-frame emulator campaign is running. Product acceptance remains pending.
+- Production source branch: `production/romdev-v-followup-20261202`. Final report branch: `production/romdev-v-final-report-20261202`.
+- Status: final targeted controls and media build passed; the candidate remains unapproved pending MAIN and independent VERIFICATION review.
+- The 100,000-frame stress step and seven distinct agent steps passed on the exact ROM hash in Actions run 46777869508. That workflow ended red because an earlier global-color oracle falsely counted map pixels; corrected visual controls passed in run 46784828980.
+- Final run artifact: https://github.com/Odourman/WRONG-TRACK/actions/runs/46784828980/artifacts/15559441386
+- Complete package plus train showcase: https://github.com/Odourman/WRONG-TRACK/actions/runs/46786570170/artifacts/15558149099
+- Product approval remains pending with MAIN.
