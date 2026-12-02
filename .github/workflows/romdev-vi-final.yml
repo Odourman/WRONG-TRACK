@@ -1,0 +1,188 @@
+name: ROM Development VI final graphics and regression
+on:
+  push:
+    branches: [production/romdev-vi-rail-sprite-audio-20261202]
+permissions:
+  contents: read
+jobs:
+  romdev-vi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Install native media audit dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil pkg-config libgl1-mesa-dev libsdl2-dev
+      - name: Native DASM build and resource identity
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee "$P/native-build.log"
+          python3 - "$P/build.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert (d['bytes'],d['mapper'],d['region'],d['cartridge_ram'])==(16384,'F6','NTSC',0)
+          assert d['sha256']=='047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814'
+          print('exact NTSC F6 16 KiB/no RAM PASS',d['sha256'])
+          PY
+      - name: Build pinned Gopher2600 probe
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD | tee production/romdev_v/build/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Same-input ROM V and VI gameplay parity with pixels and audio
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/romvi-parity" "$P/romv-parity"
+          cp "$P"/bank*.sym "$P/romvi-parity/"
+          cp "$P"/bank*.sym "$P/romv-parity/"
+          WT_VIDEO="$P/romvi-parity.rgb" WT_AUDIO="$P/romvi-parity.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/romvi-parity" directed 2000
+          set +e
+          WT_VIDEO="$P/romv-parity.rgb" WT_AUDIO="$P/romv-parity.u8" /tmp/wtprobe "$PWD/production/romdev_vi/reference/ROMDEV_V_BASE_NTSC.bin" "$PWD/production/graphs.json" "$P/romv-parity" directed 2000
+          v_status=$?
+          set -e
+          python3 - "$P/romvi-parity/directed.json" "$P/romv-parity/directed.json" "$v_status" "$P" <<'PY'
+          import json,sys,hashlib
+          a,b=(json.load(open(x)) for x in sys.argv[1:3]); v_status=int(sys.argv[3]); root=sys.argv[4]
+          assert a['active_frames']==b['active_frames']==2000
+          assert a['input_sha256']==b['input_sha256']
+          for k in ('levels','boards','level_changes','all_deliveries','safe_deliveries','risk_deliveries','crashes','head_crashes','wagon_crashes','max_score','game_overs','starts','max_cargo'):
+            assert a.get(k)==b.get(k),(k,a.get(k),b.get(k))
+          assert a['pixel_errors']==0 and a['clipped_sprite_pixels']==0 and a['ghost_errors']==0
+          assert a['raster_histogram']=={'262':2000}
+          # V is the negative control for the VI-wide sprite oracle/clipping check.
+          assert v_status!=0 and (b['clipped_sprite_pixels']>0 or b['pixel_errors']>0)
+          assert hashlib.sha256(open(root+'/romvi-parity.u8','rb').read()).hexdigest()==hashlib.sha256(open(root+'/romv-parity.u8','rb').read()).hexdigest()
+          print('same-input game-state parity PASS; candidate sprite/pixels PASS; ROM V negative PASS; TIA audio bit-identical')
+          PY
+          python3 tools/visual_map_oracle.py "$P/romvi-parity.rgb" "$P/romvi-parity/directed.csv.gz" "$P/visual-map-romvi-positive.json"
+      - name: Capped-score and agent-independence controls
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          python3 production/romdev_vi/checkpoints/B_STEAM_ENGINE/level9_oracle_cases.py
+          for profile in novice cautious aggressive expert strategic random adversarial; do
+            mkdir -p "$P/agents-$profile"
+            cp "$P"/bank*.sym "$P/agents-$profile/"
+            /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/agents-$profile" "$profile" 1200 > "$P/agents-$profile/result.txt"
+          done
+          python3 - "$P" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          root=Path(sys.argv[1]); items={}
+          for name in ('novice','cautious','aggressive','expert','strategic','random','adversarial'):
+            d=json.loads((root/f'agents-{name}/{name}.json').read_text())
+            items[name]={'input_sha256':d['input_sha256'],'deliveries':d['all_deliveries'],'crashes':d['crashes'],'max_cargo':d['max_cargo'],'active_frames':d['active_frames']}
+          hashes={x['input_sha256'] for x in items.values()}
+          assert len(hashes)>=5, items
+          assert len({items[n]['input_sha256'] for n in ('cautious','aggressive','expert','strategic','adversarial')})==5
+          (root/'agent_profiles_summary.json').write_text(json.dumps(items,indent=2)+'\n')
+          print(json.dumps(items,indent=2))
+          PY
+      - name: 100,000 active-frame stress and progression run
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/stress100k"; cp "$P"/bank*.sym "$P/stress100k/"
+          /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/stress100k" stress 100000 | tee "$P/stress100k/console.json"
+          python3 - "$P/stress100k/stress.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['active_frames']==100000 and d['all_raster_histogram']=={'262':d['active_frames']+d['screen_frames']}
+          assert d['phase_errors']+d['history_errors']+d['edge_errors']+d['collision_errors']+d['delivery_errors']+d['hud_errors']+d['score_errors']+d['pickup_errors']+d['position_errors']+d['pixel_errors']+d['clipped_sprite_pixels']==0
+          assert d['min_sp']>=250 and d['tia_boundary_timing_pass']
+          assert set(str(i) for i in range(1,10)).issubset(d['levels'])
+          print('100,000 active NTSC frames PASS; levels 1-9 observed',d['levels'])
+          PY
+      - name: Five-minute audiovisual longplay and full-frame audit
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/longplay"; cp "$P"/bank*.sym "$P/longplay/"
+          WT_VIDEO="$P/longplay.rgb" WT_AUDIO="$P/longplay.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/longplay" expert 20000 | tee "$P/longplay/console.json"
+          python3 tools/visual_map_oracle.py "$P/longplay.rgb" "$P/longplay/expert.csv.gz" "$P/visual-map-longplay.json"
+          python3 tools/romdev_vi_frame_audit.py "$P/longplay.rgb" "$P/frame-audit" "$P/longplay/expert.csv.gz"
+          python3 - "$P/longplay/expert.json" "$P/frame-audit/frame_audit.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1])); v=json.load(open(sys.argv[2]))
+          assert d['active_frames']==20000 and d['game_overs']==0
+          assert set(str(i) for i in range(1,10)).issubset(d['levels']) and d['level9_same_bank_resets']>0
+          assert v['frames']>=20088 and v['seconds_at_60fps']>=300
+          assert d['audio_nonzero']>0 and d['clipped_sprite_pixels']==0 and d['clipped_sprite_frames']==0
+          print('longplay duration, TIA audio, level 1-9 and level-9 continuation PASS',v['seconds_at_60fps'])
+          PY
+          ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/longplay.rgb" -f u8 -ar 31440 -ac 1 -i "$P/longplay.u8" -vf scale=800:1120:flags=neighbor -af 'highpass=f=40,volume=1.3' -c:v libx264 -preset ultrafast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4"
+          ffmpeg -v error -y -ss 20 -t 25 -i "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4" -vf 'crop=iw:ih/2:0:ih/4,scale=1200:840:flags=neighbor' -an -c:v libx264 -preset ultrafast -crf 18 "$P/WRONG_TRACK_ROMDEV_VI_RAILWAY_SHOWCASE.mp4"
+          ffmpeg -v error -y -ss 45 -t 20 -i "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4" -vf scale=1200:1680:flags=neighbor -c:v libx264 -preset ultrafast -crf 18 -c:a aac -b:a 96k "$P/WRONG_TRACK_ROMDEV_VI_TRAIN_GRAPHICS_SHOWCASE.mp4"
+          ffmpeg -v error -y -ss 90 -t 35 -i "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4" -vf scale=800:1120:flags=neighbor -c:v libx264 -preset ultrafast -crf 18 -c:a aac -b:a 96k "$P/WRONG_TRACK_ROMDEV_VI_FINAL_GAMEPLAY_SHOWCASE.mp4"
+          cp "$P/frame-audit/frame-030s.png" "$P/WRONG_TRACK_ROMDEV_VI_GAMEPLAY_REVIEW.png"
+          rm -f "$P/longplay.rgb"
+          sha256sum "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4" "$P/longplay.u8" > "$P/longplay-media-sha256.txt"
+      - name: Known-negative ROM V clipping, ROM III map and ROM IV HUD controls
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/romv-clip" "$P/romiii" "$P/romiv"
+          cp "$P"/bank*.sym "$P/romv-clip/"
+          cp "$P"/bank*.sym "$P/romiii/"
+          cp "$P"/bank*.sym "$P/romiv/"
+          set +e
+          WT_VIDEO="$P/romv-clip.rgb" WT_AUDIO="$P/romv-clip.u8" /tmp/wtprobe "$PWD/production/romdev_vi/reference/ROMDEV_V_BASE_NTSC.bin" "$PWD/production/graphs.json" "$P/romv-clip" directed 12000
+          pv=$?
+          set -e
+          test "$pv" -ne 0
+          python3 - "$P/romv-clip/directed.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['clipped_sprite_pixels']>0 and d['clipped_sprite_frames']>0
+          print('EXPECTED NEGATIVE: ROM V clipped locomotive caught',d['clipped_sprite_pixels'],d['clipped_sprite_frames'])
+          PY
+          rm -f "$P/romv-clip.rgb"
+          set +e
+          WT_VIDEO="$P/romiii.rgb" WT_AUDIO="$P/romiii.u8" /tmp/wtprobe "$PWD/production/evidence/ROMDEV_III_REFERENCE.bin" "$PWD/production/graphs.json" "$P/romiii" directed 12000
+          p3=$?
+          python3 tools/visual_map_oracle.py "$P/romiii.rgb" "$P/romiii/directed.csv.gz" "$P/visual-map-romiii-negative.json"
+          m3=$?
+          WT_VIDEO="$P/romiv.rgb" WT_AUDIO="$P/romiv.u8" /tmp/wtprobe "$PWD/production/evidence/WRONG_TRACK_NTSC.bin" "$PWD/production/graphs.json" "$P/romiv" directed 12000
+          p4=$?
+          set -e
+          test "$p3" -ne 0; test "$m3" -eq 2; test "$p4" -ne 0
+          python3 tools/hud_rgb_oracle.py ROMIV "$P/romiv.rgb" negative
+          python3 - "$P/visual-map-romiii-negative.json" "$P/romiv/directed.json" <<'PY'
+          import json,sys
+          a,b=(json.load(open(x)) for x in sys.argv[1:])
+          assert a['active_map_failures']>0
+          assert b['ghost_errors']>0 or b['pixel_errors']>0
+          print('ROM III wrong-map negative and ROM IV HUD-overlap negative PASS')
+          PY
+      - name: Assemble player package and independent evidence bundle
+        if: always()
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p production/romdev_vi/evidence/player
+          cp "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" production/romdev_vi/evidence/player/WRONG_TRACK_ROMDEV_VI_NTSC.bin
+          cp "$P/WRONG_TRACK_ROMDEV_VI_LEVELS_1_TO_9_LONGPLAY.mp4" production/romdev_vi/evidence/ 2>/dev/null || true
+          cp "$P/WRONG_TRACK_ROMDEV_VI_RAILWAY_SHOWCASE.mp4" production/romdev_vi/evidence/ 2>/dev/null || true
+          cp "$P/WRONG_TRACK_ROMDEV_VI_TRAIN_GRAPHICS_SHOWCASE.mp4" "$P/WRONG_TRACK_ROMDEV_VI_FINAL_GAMEPLAY_SHOWCASE.mp4" "$P/WRONG_TRACK_ROMDEV_VI_V_VI_GAMEPLAY_AND_AUDIO_COMPARISON.mp4" production/romdev_vi/evidence/ 2>/dev/null || true
+          cp "$P/visual-map-romvi-positive.json" "$P/visual-map-longplay.json" "$P/stress100k/stress.json" "$P/agent_profiles_summary.json" production/romdev_vi/evidence/ 2>/dev/null || true
+          cp -r "$P/frame-audit" "$P/stress100k" production/romdev_vi/evidence/ 2>/dev/null || true
+          cp "$P/WRONG_TRACK_ROMDEV_VI_GAMEPLAY_REVIEW.png" production/romdev_vi/evidence/ 2>/dev/null || true
+          cd production/romdev_vi/evidence
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ROMDEV-VI-FINAL-EVIDENCE
+          path: |
+            production/romdev_v/build/
+            production/romdev_vi/
+          retention-days: 90

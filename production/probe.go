@@ -99,7 +99,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
    if prev.Screen==1 {
     p.verifyEvents(prev,s)
     p.verifyExpectedCollision(prev,s)
-    sameBankLevel9Reset:=s.Screen==1 && s.Bank==prev.Bank && s.Level==9 && prev.Level==9 && s.H[0]==0x23 && s.Dest==0x24 && s.Phase==0 && s.Cargo==0 && s.Delivered==0 && prev.Delivered==2 && s.Score>prev.Score
+    sameBankLevel9Reset:=s.Screen==1 && s.Bank==prev.Bank && s.Level==9 && prev.Level==9 && s.H[0]==0x23 && s.Dest==0x24 && s.Phase==0 && s.Cargo==0 && s.Delivered==0 && prev.Delivered==2 && s.Score>=prev.Score
    if sameBankLevel9Reset {
      // Level 9 is capped, so a completed three-delivery set legitimately
      // resets the path while the physical F6 bank remains bank 0.
@@ -333,7 +333,7 @@ func(v *Video) checkPixels(){
  wagonColors:=[]signal.ColorSignal{0xc8,0xc8,0x3a,0x9a}
  engineColor:=engineColors[s.Bank];wagonColor:=wagonColors[s.Bank]
  x,y:=coord(s,0);head:=v.P.Sprite0V[s.Bank&3];width:=1
- if s.HeadWide!=0{head=v.P.Sprite0[s.Bank&3];x-=3}
+ if s.HeadWide!=0{head=v.P.Sprite0[s.Bank&3];width=2;x-=3}
  if s.HeadDir!=0{head=append([]int(nil),head...);for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
  objs=append(objs,Obj{x,y,engineColor,head,0,"P0",width})
  for i:=1;i<=s.Cargo;i++{
