@@ -57,7 +57,7 @@ Actions-artifacten har 90 dagars giltighet från 2026-12-02. Google Drive-mappen
 | Aggressiv | `11548a61c5d1180e4cd19b90c3b8c838a4879d0d6cc761f75c00b53f02c54c45` | 30 (0/30) | 14 | 4 | 3 |
 | Expert | `a781d445bb27bc6bc1727423bc8416f2a37fe69dd4ae39c26555b2118ddda30b` | 43 (41/2) | 2 | 0 | 9 |
 | Strategisk | `fe40d38301a2e9c0be51c25f8201b9c1db0023d1808f4b3f06d3c056caa4bfb9` | 35 (35/0) | 3 | 1 | 9 |
-| Slumpmässig | `da4f7a0952e757ce349f19b2637ba66dcd66ac6a6162f686f32282e2e6d16d` | 15 (8/7) | 14 | 4 | 3 |
+| Slumpmässig | `da4f7a0952e757ce349f19b2637ba66dcd66ac6a6162f686f32282e2e0e6d16d` | 15 (8/7) | 14 | 4 | 3 |
 | Adversarial | `4cdd3d3666b8beefc5c8d919508f77b45e0c58aa17dede921baa03f4f81bc06c` | 4 (0/4) | 34 | 11 | 1 |
 
 Profildata visar tydligt olika beteenden. Den försiktiga strategin kan överleva och nå nivå 9; aggressiva och adversariala profiler tar risker och förlorar liv. Ingen gameplay-balansering infördes i V, enligt kampanjens avgränsning.
