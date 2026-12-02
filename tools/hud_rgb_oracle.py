@@ -10,9 +10,9 @@ variant, path, expected = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
 if expected not in ("positive", "negative"): raise SystemExit("expected positive or negative")
 # The fixed NTSC palette value of ROM IV/V's engine color (TIA $1e) from the
 # pinned Gopher2600 renderer. RGB tuple membership is exact, with no channelwise
-# approximation. Region starts below the last game-map row in 160x224 output.
+# approximation. The lower HUD boundary begins at output row 184; scan from that exact boundary.
 sprite_rgb={(255,255,41)}
-# Scan both HUD bands. Yellow is the active locomotive's unique sprite color;
+# Scan both HUD bands, including the lower boundary rows 184-223. Yellow is the active locomotive's unique sprite color;
 # blue/red HUD accents are intentionally excluded because they share colors
 # with other TIA objects in the map.
 # Explicit regression cases: these are accepted by the former channelwise test.
@@ -30,10 +30,10 @@ trip=(frames[...,0].astype(np.uint32)<<16)|(frames[...,1].astype(np.uint32)<<8)|
 engine=(255<<16)|(255<<8)|41
 # Ignore startup frames only for measured per-active-frame rate? The report
 # still includes whole capture and reports exact count of affected frames.
-hud=np.concatenate((trip[:,:36,:],trip[:,200:224,:]),axis=1)
+hud=np.concatenate((trip[:,:36,:],trip[:,184:224,:]),axis=1)
 pixel_count=int(np.count_nonzero(hud==engine))
 frame_count=int(np.count_nonzero(np.any(hud==engine,axis=(1,2))))
-result={"variant":variant,"raw_frames":len(frames),"raw_bytes":len(data),"hud_regions_y":[[0,35],[200,223]],"tested_sprite_rgb":[[255,255,41]],"frames_with_sprite_rgb_in_hud":frame_count,"sprite_rgb_hud_pixels":pixel_count,"exact_rgb_negative_controls":"PASS","pass": frame_count==0 if expected=="positive" else frame_count>0}
+result={"variant":variant,"raw_frames":len(frames),"raw_bytes":len(data),"hud_regions_y":[[0,35],[184,223]],"tested_sprite_rgb":[[255,255,41]],"frames_with_sprite_rgb_in_hud":frame_count,"sprite_rgb_hud_pixels":pixel_count,"exact_rgb_negative_controls":"PASS","pass": frame_count==0 if expected=="positive" else frame_count>0}
 out=path.with_suffix(path.suffix+".hud-oracle.json")
 out.write_text(json.dumps(result,indent=2)+"\n")
 print(json.dumps(result,indent=2))
