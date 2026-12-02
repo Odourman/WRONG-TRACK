@@ -172,7 +172,7 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
     // Alternate deliberately between a conservative run and a high-cargo
     // gamble. Unlike cautious, it takes the risk route only with a full train
     // and at least two lives, and varies switch timing by map and lap.
-    p.Risk=s.Lives>=2 && s.Cargo>=2 && p.Laps%2==0
+    p.Risk=s.Lives>=2 && (s.Cargo>=1 || p.Laps%2==1)
     p.FirstTurn=(p.Laps+int(s.Bank))%4!=0
     p.ThirdTurn=(p.Laps+int(s.Level))%3!=0
     p.Late=p.Laps%8==0

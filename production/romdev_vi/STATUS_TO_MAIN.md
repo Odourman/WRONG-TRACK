@@ -20,3 +20,4 @@ Status at checkpoint B (candidate SHA-256 `c1ae765c7845de9ca49aa15e2055ec4792e2c
 Do not treat this checkpoint as release-approved until its workflow finishes and its actual raw emulator frames/video have been visually reviewed.
 
 The third Actions run passed parity and map verification but stopped in the short agent matrix because the probe applied the longplay-only level-9 requirement to a 1,200-frame expert profile. The guard now applies only to the 20,000-frame longplay.
+The first agent metrics exposed that strategic and cautious had identical traces: the strategic gamble threshold (two cargo) was unreachable in its short comparison window. Strategic now takes the high-risk branch with one cargo or on odd-numbered branch laps while at least two lives remain. This changes only the test agent, not the ROM.
