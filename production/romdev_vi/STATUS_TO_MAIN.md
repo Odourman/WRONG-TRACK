@@ -18,3 +18,5 @@ Status at checkpoint B (candidate SHA-256 `c1ae765c7845de9ca49aa15e2055ec4792e2c
 | Product approval | Not issued; belongs to MAIN and independent VERIFICATION |
 
 Do not treat this checkpoint as release-approved until its workflow finishes and its actual raw emulator frames/video have been visually reviewed.
+
+The third Actions run passed parity and map verification but stopped in the short agent matrix because the probe applied the longplay-only level-9 requirement to a 1,200-frame expert profile. The guard now applies only to the 20,000-frame longplay.
