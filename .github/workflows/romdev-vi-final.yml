@@ -72,15 +72,22 @@ jobs:
           for profile in novice cautious aggressive expert strategic random adversarial; do
             mkdir -p "$P/agents-$profile"
             cp "$P"/bank*.sym "$P/agents-$profile/"
+            set +e
             /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/agents-$profile" "$profile" 1200 > "$P/agents-$profile/result.txt"
+            agent_status=$?
+            set -e
+            printf '%s\n' "$agent_status" > "$P/agents-$profile/exit-code.txt"
           done
           python3 - "$P" <<'PY'
-          import json,sys,hashlib
+          import json,sys
           from pathlib import Path
           root=Path(sys.argv[1]); items={}
+          errors=('phase_errors','history_errors','edge_errors','state_errors','position_errors','delay_errors','collision_errors','delivery_errors','bank_errors','guard_errors','expected_collision_errors','hud_errors','score_errors','pickup_errors','ghost_errors','pixel_errors','clipped_sprite_pixels')
           for name in ('novice','cautious','aggressive','expert','strategic','random','adversarial'):
             d=json.loads((root/f'agents-{name}/{name}.json').read_text())
-            items[name]={'input_sha256':d['input_sha256'],'deliveries':d['all_deliveries'],'crashes':d['crashes'],'max_cargo':d['max_cargo'],'active_frames':d['active_frames']}
+            items[name]={'input_sha256':d['input_sha256'],'score':d['max_score'],'deliveries':d['all_deliveries'],'safe_deliveries':d['safe_deliveries'],'risk_deliveries':d['risk_deliveries'],'crashes':d['crashes'],'max_cargo':d['max_cargo'],'levels':d['levels'],'active_frames':d['active_frames'],'survival_frames':d['max_survival_frames'],'probe_exit_code':int((root/f'agents-{name}/exit-code.txt').read_text()),'technical_errors':{k:d[k] for k in errors if d.get(k,0)}}
+            assert d['active_frames']==1200 and d['raster_histogram']=={'262':1200},(name,d['active_frames'],d['raster_histogram'])
+            assert not items[name]['technical_errors'],(name,items[name])
           hashes={x['input_sha256'] for x in items.values()}
           assert len(hashes)>=5, items
           assert len({items[n]['input_sha256'] for n in ('cautious','aggressive','expert','strategic','adversarial')})==5
