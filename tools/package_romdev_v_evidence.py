@@ -6,10 +6,12 @@ ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'production/romdev_v/build'
 OUT=BUILD/'WRONG_TRACK_ROMDEV_V_COMPLETE.zip'
 SOURCES=[
- 'README.md','docs/BUILD.md','docs/VERIFICATION_REPORT.md','production/game.asm','production/probe.go',
+ 'README.md','docs/BUILD.md','docs/VERIFICATION_REPORT.md','docs/KNOWN_LIMITATIONS.md',
+ 'production/game.asm','production/tables.inc','production/probe.go',
  'production/graphs.json','production/build.sh','production/visual_bank_gate.py','src/main.asm',
  'tools/build_romdev_v.py','tools/build.py','tools/hud_rgb_oracle.py','tools/visual_map_oracle.py',
- 'tools/package_romdev_v.py','tools/package_romdev_v_evidence.py',
+ 'tools/package_romdev_v.py','tools/package_romdev_v_evidence.py','tools/test_gopher.py',
+ 'tools/DASM_SHA256.txt','tools/dasm',
  '.github/workflows/build.yml','.github/workflows/production-native.yml','.github/workflows/romdev-v-verification.yml'
 ]
 def sha(b): return hashlib.sha256(b).hexdigest()

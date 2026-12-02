@@ -62,7 +62,9 @@ jobs:
           assert r['ghost_errors']>0, 'known ROM IV HUD spill was not detected'
           print('EXPECTED NEGATIVE: ROM IV HUD spill detected',r['ghost_errors'])
           PY
+          python3 tools/hud_rgb_oracle.py ROMIV "$P/romiv.rgb" negative
           WT_VIDEO="$P/romv.rgb" WT_AUDIO="$P/romv.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/romv" directed 12000
+          python3 tools/hud_rgb_oracle.py ROMV "$P/romv.rgb" positive
           python3 - "$P/romiv/directed.json" "$P/romv/directed.json" <<'PY'
           import json,sys
           a,b=(json.load(open(p)) for p in sys.argv[1:])
@@ -72,8 +74,6 @@ jobs:
               assert a.get(k)==b.get(k), (k,a.get(k),b.get(k))
           print('ROM IV/V state parity PASS; identical input trace',a['input_sha256'])
           PY
-          python3 tools/hud_rgb_oracle.py ROMIV "$P/romiv.rgb" negative
-          python3 tools/hud_rgb_oracle.py ROMV "$P/romv.rgb" positive
       - name: Capture five-plus minute gameplay with TIA audio
         run: |
           P="$PWD/production/romdev_v/build"

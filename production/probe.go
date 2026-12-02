@@ -22,6 +22,16 @@ import (
  "github.com/jetsetilly/gopher2600/hardware/peripherals/controllers"
 )
 type Graph struct { Next []int; Alt []int; A,B,C int }
+type TIAWriteEvent struct {
+ Register uint16 `json:"register"`
+ Value uint8 `json:"value"`
+ InstructionPC uint16 `json:"instruction_pc"`
+ InstructionCycles int `json:"instruction_cycles"`
+ Frame int `json:"frame"`
+ Scanline int `json:"scanline"`
+ Clock int `json:"clock_after_write"`
+}
+var boundaryTIARegisters = map[uint16]bool{0x1b:true,0x1c:true,0x1d:true,0x1e:true,0x0d:true,0x0e:true,0x0f:true}
 type State struct { H [7]int; Dest, Phase, Cargo, Score, Lives, Clock, Flash, Crash, Mode, Slots, X, CarX, G0Ptr, G1Ptr, M0X, M1X, M0Ptr, M1Ptr, Screen, Bank, Level, Delivered, High, Gate, HeadDir, HeadWide int }
 type Probe struct {
  V *hardware.VCS
@@ -33,6 +43,7 @@ type Probe struct {
  SurvivalFrames, SurvivalRuns, RunFrames, MaxSurvivalFrames int
  LastFrame, MaxCPUCycles, CPUCycles int
  MinBlankTimer, MinOverTimer, BlankSamples, OverSamples int
+ BoundaryWrites []TIAWriteEvent
  Raster map[int]int
  Branch map[string]int
  Policy string
@@ -329,6 +340,10 @@ func(v *Video) checkPixels(){
    for row,mask:=range o.Shape {for j:=0;j<4;j++{for bit:=0;bit<8;bit++{for z:=0;z<o.Width;z++{
     if mask&(128>>bit)==0{continue}
     xx,yy:=o.X+dx+bit*o.Width+z,36+4*(o.Y+row)+o.Delay+j+dy
+    // The engine/wagon mask is asserted only over the game-map band. Pixels
+    // below y=199 belong to the HUD/rail area and are checked independently
+    // as forbidden raw sprite RGB by the dedicated HUD oracle.
+    if yy<36 || yy>=200 {continue}
     k:=yy*228+68+xx
     n++
     if dx==0&&dy==0 {expected[k]=true}
@@ -383,6 +398,7 @@ func main(){
  blankSeen,overSeen:=-1,-1
  for p.Active<target && p.Count<target+20000 {
   wasReady:=v.CPU.RdyFlg
+  pcBefore:=uint64(v.CPU.PC.Value())
   if p.Count>12 {
    pc:=uint64(v.CPU.PC.Value())
    if pc==sym["WaitBlank"] && blankSeen!=p.Count {
@@ -398,6 +414,18 @@ func main(){
   }
   check(v.Step(nil))
   if v.CPU.Jammed {panic("CPU JAM")}
+  // Capture the first gameplay execution of the lower-band boundary. Memory
+  // exposes the actual last CPU bus write, while TV coordinates provide the
+  // emulator's scanline/color-clock position after that write instruction.
+  // This is independent of the source-level cycle estimate in the report.
+  if wasReady && v.CPU.LastResult.Final && p.Active>0 && len(p.BoundaryWrites)<7 &&
+     pcBefore>=sym["BottomFirst"] && pcBefore<sym["BottomPF1"]+12 {
+   addr:=v.Mem.LastCPUAddressMapped&0x3f
+   if v.Mem.LastCPUWrite && boundaryTIARegisters[addr] {
+    c:=tv.GetCoords()
+    p.BoundaryWrites=append(p.BoundaryWrites,TIAWriteEvent{Register:addr,Value:v.Mem.LastCPUData,InstructionPC:uint16(pcBefore),InstructionCycles:v.CPU.LastResult.Cycles,Frame:c.Frame,Scanline:c.Scanline,Clock:c.Clock})
+   }
+  }
   if p.Count>12 {
    if sp:=int(v.CPU.SP.Value());sp<p.MinSP {p.MinSP=sp}
    if wasReady && v.CPU.LastResult.Final {p.CPUCycles+=v.CPU.LastResult.Cycles}
@@ -408,7 +436,18 @@ func main(){
  inputHash:=sha256.Sum256(p.InputTrace)
  result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"input_frames":len(p.InputTrace),"input_sha256":fmt.Sprintf("%x",inputHash),"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles,"level9_same_bank_resets":p.Level9Resets}
  result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["expected_collision_checks"]=p.ExpectedCollisionChecks;result["expected_collision_errors"]=p.ExpectedCollisionErrors;result["hud_checks"]=p.HudChecks;result["hud_errors"]=p.HudErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore;result["completed_survival_frames"]=p.SurvivalFrames;result["completed_survival_runs"]=p.SurvivalRuns;result["max_survival_frames"]=p.MaxSurvivalFrames;if p.SurvivalRuns>0{result["average_completed_survival_frames"]=p.SurvivalFrames/p.SurvivalRuns}
+ result["tia_boundary_writes"]=p.BoundaryWrites
  if audio!=nil{check(audio.Out.Flush());result["audio_samples"]=audio.Samples;result["audio_nonzero"]=audio.Nonzero}
+ boundaryOrder:=[]uint16{0x1b,0x1c,0x1d,0x1e,0x0d,0x0e,0x0f}
+ boundaryPass:=len(p.BoundaryWrites)==len(boundaryOrder)
+ if boundaryPass{
+  first:=p.BoundaryWrites[0]
+  for i,e:=range p.BoundaryWrites{
+   if e.Register!=boundaryOrder[i] || e.Frame!=first.Frame || e.Scanline!=first.Scanline {boundaryPass=false}
+   if i<5 && (e.Value!=0 || e.InstructionCycles!=3 || e.Clock>=0) {boundaryPass=false}
+  }
+ }
+ result["tia_boundary_timing_pass"]=boundaryPass
  j,e:=json.MarshalIndent(result,"","  ");check(e);check(os.WriteFile(filepath.Join(out,policy+".json"),j,0644));fmt.Println(string(j))
- if p.Active!=n || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.GuardErrors+p.ExpectedCollisionErrors+p.HudErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 || (p.Policy=="expert" && (len(p.Levels)!=9 || p.GameOvers!=0)) || (p.Policy=="cautious" && p.RiskDeliveries!=0) || (p.Policy=="aggressive" && p.RiskDeliveries==0) || (p.Policy=="random" && (p.RiskDeliveries==0 || p.SafeDeliveries==0)) {os.Exit(2)}
+ if p.Active!=n || !boundaryPass || p.PhaseErrors+p.HistoryErrors+p.EdgeErrors+p.CargoErrors+p.PositionErrors+p.DelayErrors+p.CollisionErrors+p.DeliveryErrors+p.BankErrors+p.GuardErrors+p.ExpectedCollisionErrors+p.HudErrors+p.ScoreErrors+p.PickupErrors+p.GhostErrors!=0 || p.MinSP<250 || p.Raster[262]!=p.Active || p.AllRaster[262]!=p.Active+p.ScreenFrames || p.PixelErrors!=0 || (p.Policy=="expert" && (len(p.Levels)!=9 || p.GameOvers!=0)) || (p.Policy=="cautious" && p.RiskDeliveries!=0) || (p.Policy=="aggressive" && p.RiskDeliveries==0) || (p.Policy=="random" && (p.RiskDeliveries==0 || p.SafeDeliveries==0)) {os.Exit(2)}
 }
