@@ -14,3 +14,4 @@ The oracle micro-suite additionally verifies a valid and invalid map edge and va
 
 
 Checkpoint B revision 2 corrects the Atari NUSIZ value to `$35`, which selects one double-width player. The first published B trial used `$34`, selecting two player copies; Actions caught the visual mismatch (128,060 pixel errors in 1,999 rendered frames). The superseded trial remains in the previous commit for audit.
+The corrected `$35` raster measured a one-color-clock start offset relative to the old single-width assumption. The pixel oracle now expects the observed origin (`coord - 2`); its fixed-origin pixel check remains exact and does not tolerate a search offset.

@@ -6,7 +6,7 @@ Status at checkpoint B (candidate SHA-256 `c1ae765c7845de9ca49aa15e2055ec4792e2c
 |---|---|
 | ROM V source and binary preserved | Yes; exact V binary stored under `reference/` for same-input tests |
 | Checkpoint A clipping fix | Published at commit `0957a2992aa886e3b6d98c0f7deba3fede6f8c3f` |
-| Steam locomotive silhouette and mirrored direction | Implemented in checkpoint B2; first Actions run found and documented the `$34` two-copy error; B2 uses `$35`, pending a clean rerun |
+| Steam locomotive silhouette and mirrored direction | Implemented in checkpoint B2; first Actions run found and documented the `$34` two-copy error; B2 uses `$35`; second Actions run measured the sprite origin at `coord - 2`, so the independent exact-pixel oracle is being corrected before rerun |
 | Rail contrast | Restrained palette experiment implemented; actual emulator review is pending |
 | Gameplay mechanics/topology | No intended changes; needs same-input emulator parity result |
 | Level-9 capped-score oracle | Predicate corrected; positive plus 8 negative input cases pass locally |
