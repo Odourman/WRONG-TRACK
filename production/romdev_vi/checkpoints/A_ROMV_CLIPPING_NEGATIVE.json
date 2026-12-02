@@ -1,0 +1,183 @@
+{
+  "active_frames": 12000,
+  "all_deliveries": 27,
+  "all_raster_histogram": {
+    "262": 12391
+  },
+  "all_three_wagon_deliveries": 18,
+  "audio_nonzero": 3410270,
+  "audio_samples": 6498692,
+  "average_completed_survival_frames": 2829,
+  "bank_checks": 12390,
+  "bank_errors": 0,
+  "blank_timer_samples": 12390,
+  "boards": {
+    "0": 8584,
+    "1": 3416
+  },
+  "branches": {
+    "0:24\u003e25": 8,
+    "0:24\u003e34": 22,
+    "0:2a\u003e2b": 4,
+    "0:2a\u003e3a": 4,
+    "0:58\u003e59": 6,
+    "0:58\u003e68": 16,
+    "1:25\u003e26": 2,
+    "1:25\u003e35": 12,
+    "1:2b\u003e2c": 1,
+    "1:2b\u003e3b": 1,
+    "1:57\u003e58": 3,
+    "1:57\u003e67": 9
+  },
+  "clipped_sprite_frames": 3410,
+  "clipped_sprite_objects": {
+    "P0": 145824
+  },
+  "clipped_sprite_pixels": 145824,
+  "collision_checks": 11,
+  "collision_errors": 0,
+  "completed_survival_frames": 8488,
+  "completed_survival_runs": 3,
+  "copy_frames": 784,
+  "crashes": 11,
+  "delay_checks": 7792,
+  "delay_errors": 0,
+  "deliveries_score_increase": 27,
+  "delivery_checks": 27,
+  "delivery_errors": 0,
+  "edge_errors": 0,
+  "expected_collision_checks": 11806,
+  "expected_collision_errors": 0,
+  "fallback_frames": 816,
+  "game_overs": 3,
+  "ghost_errors": 0,
+  "ghost_pixels": 0,
+  "growth_events": 82,
+  "guard_errors": 0,
+  "head_crashes": 5,
+  "history_errors": 0,
+  "hud_checks": 433650,
+  "hud_errors": 0,
+  "individual_frames": 1767,
+  "input_frames": 12403,
+  "input_sha256": "ac5684301a8923deda9f2496a2ecf1b734d1c78c222a4326459e381119241f75",
+  "late_switch_input_frames": 35,
+  "level9_same_bank_resets": 0,
+  "level_changes": 9,
+  "levels": {
+    "1": 5552,
+    "2": 3216,
+    "3": 3032,
+    "4": 200
+  },
+  "max_cargo": 3,
+  "max_completed_instruction_cycles": 18619,
+  "max_dynamic_slots": 0,
+  "max_score": 750,
+  "max_survival_frames": 3552,
+  "min_blank_timer": 21,
+  "min_overscan_timer": 4,
+  "min_sp": 251,
+  "overscan_timer_samples": 12390,
+  "phase_errors": 0,
+  "pickup_checks": 82,
+  "pickup_errors": 0,
+  "pixel_best_offset_histogram": {
+    "M0:0,0": 816,
+    "M1:0,0": 432,
+    "P0:0,-2": 1612,
+    "P0:0,0": 10387,
+    "P1:0,0": 2647
+  },
+  "pixel_checks": 1444084,
+  "pixel_errors": 165168,
+  "pixel_frames": 11999,
+  "policy": "directed",
+  "position_checks": 87792,
+  "position_errors": 0,
+  "raster_histogram": {
+    "262": 12000
+  },
+  "render_samples": 12390,
+  "requested_active_frames": 12000,
+  "risk_deliveries": 18,
+  "rom_sha256": "c57f06f4cf04e50fb306f54c1c241ac1acbb4ee788f2ddd59b4cac3f8398be72",
+  "safe_deliveries": 9,
+  "score_errors": 0,
+  "screen_frames": 391,
+  "shrink_events": 33,
+  "starts": 4,
+  "state_errors": 0,
+  "temporal_checks": 83909,
+  "three_wagon_deliveries": 0,
+  "tia_boundary_timing_pass": true,
+  "tia_boundary_writes": [
+    {
+      "register": 27,
+      "value": 0,
+      "instruction_pc": 61830,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -59
+    },
+    {
+      "register": 28,
+      "value": 0,
+      "instruction_pc": 61832,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -50
+    },
+    {
+      "register": 29,
+      "value": 0,
+      "instruction_pc": 61834,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -41
+    },
+    {
+      "register": 30,
+      "value": 0,
+      "instruction_pc": 61836,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -32
+    },
+    {
+      "register": 13,
+      "value": 0,
+      "instruction_pc": 61838,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -23
+    },
+    {
+      "register": 14,
+      "value": 0,
+      "instruction_pc": 61843,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": -2
+    },
+    {
+      "register": 15,
+      "value": 81,
+      "instruction_pc": 61848,
+      "instruction_cycles": 3,
+      "frame": 101,
+      "scanline": 208,
+      "clock_after_write": 19
+    }
+  ],
+  "vblank_top_histogram": {
+    "35": 12391
+  },
+  "wagon_crashes": 6
+}

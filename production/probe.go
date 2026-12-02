@@ -44,6 +44,9 @@ type Probe struct {
  LastFrame, MaxCPUCycles, CPUCycles int
  MinBlankTimer, MinOverTimer, BlankSamples, OverSamples int
  BoundaryWrites []TIAWriteEvent
+ ClippedSpritePixels, ClippedSpriteFrames int
+ ClippedSpriteObjects map[string]int
+ Sprite0, Sprite0V, Sprite1, SpriteM [4][]int
  Raster map[int]int
  Branch map[string]int
  Policy string
@@ -282,6 +285,13 @@ func readSymbols(path string) map[string]uint64 {
  for _,l:=range strings.Split(string(st),"\n"){f:=strings.Fields(l);if len(f)>=2{if val,e:=strconv.ParseUint(f[1],16,16);e==nil{sym[f[0]]=val}}}
  return sym
 }
+func readSpriteRows(rom []byte, bank int, base uint64) []int {
+ off:=bank*4096+int(base&0x0fff)+48
+ if off<0 || off+8>len(rom){panic("sprite table outside ROM")}
+ rows:=make([]int,8);height:=0
+ for i:=0;i<8;i++{rows[i]=int(rom[off+i]);if rows[i]!=0{height=i+1}}
+ return rows[:height]
+}
 type Audio struct {Out *bufio.Writer; Samples int; Nonzero int}
 func(a *Audio) SetAudio(sig []signal.AudioSignalAttributes)error{
  for _,s:=range sig{v:=int(s.AudioChannel0)+int(s.AudioChannel1);if v>0{a.Nonzero++};a.Samples++;if e:=a.Out.WriteByte(byte(v*8));e!=nil{return e}}
@@ -322,40 +332,41 @@ func(v *Video) checkPixels(){
  engineColors:=[]signal.ColorSignal{0x1e,0x1e,0x26,0xa8}
  wagonColors:=[]signal.ColorSignal{0xc8,0xc8,0x3a,0x9a}
  engineColor:=engineColors[s.Bank];wagonColor:=wagonColors[s.Bank]
- x,y:=coord(s,0);head:=[]int{0x38,0x3c,0x7e,0x7e,0x3c,0x66};width:=1
- if s.HeadWide!=0{head=[]int{0x02,0x06,0xe7,0xff,0xfe,0xaa};x-=3}
+ x,y:=coord(s,0);head:=v.P.Sprite0V[s.Bank&3];width:=1
+ if s.HeadWide!=0{head=v.P.Sprite0[s.Bank&3];x-=3}
  if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
  objs=append(objs,Obj{x,y,engineColor,head,0,"P0",width})
  for i:=1;i<=s.Cargo;i++{
   x,y=coord(s,i*2)
-  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,wagonColor,[]int{0xfe,0x81,0x81,0x81,0xff,0x54},0,"P1",1})}else{
+  if s.Mode>0 && s.Mode<128 || i==1 {objs=append(objs,Obj{x,y,wagonColor,v.P.Sprite1[s.Bank&3],0,"P1",1})}else{
    color:=engineColor;name:="M0";if i==3{color=wagonColor;name="M1"}
-   objs=append(objs,Obj{x,y,color,[]int{255,255},1,name,1})
+   objs=append(objs,Obj{x,y,color,v.P.SpriteM[s.Bank&3],1,name,1})
   }
  }
  expected:=map[int]bool{}
  for _,o:=range objs {
-  hits:=func(dx,dy int)(int,int){
-   n,m:=0,0
+  hits:=func(dx,dy int)(int,int,int){
+   n,m,clipped:=0,0,0
    for row,mask:=range o.Shape {for j:=0;j<4;j++{for bit:=0;bit<8;bit++{for z:=0;z<o.Width;z++{
     if mask&(128>>bit)==0{continue}
     xx,yy:=o.X+dx+bit*o.Width+z,36+4*(o.Y+row)+o.Delay+j+dy
-    // The engine/wagon mask is asserted only over the game-map band. Pixels
-    // below y=199 belong to the HUD/rail area and are checked independently
-    // as forbidden raw sprite RGB by the dedicated HUD oracle.
-    if yy<36 || yy>=200 {continue}
+    // Signal coordinates include the 24-line pre-visible offset; captured
+    // game rows y=12..183 therefore occupy signal rows 36..207. Do not mask
+    // expected pixels at the bottom edge: that hid the known ROM V clipping.
+    if yy<36 || yy>=208 || xx<0 || xx>=160 {clipped++;continue}
     k:=yy*228+68+xx
     n++
     if dx==0&&dy==0 {expected[k]=true}
     if xx>=0&&xx<160&&k>=0&&k<len(v.Sig)&&!v.Sig[k].VBlank&&v.Sig[k].Color==o.Color{m++}
    }}}}
-   return n,m
+   return n,m,clipped
   }
   // Only exact mask equality at the fixed expected origin and X counts as matched.
-  n,m:=hits(0,0);v.P.PixelChecks+=n;v.P.PixelErrors+=n-m
+  n,m,clipped:=hits(0,0);v.P.PixelChecks+=n;v.P.PixelErrors+=n-m+clipped
+  if clipped>0{v.P.ClippedSpriteFrames++;v.P.ClippedSpritePixels+=clipped;v.P.ClippedSpriteObjects[o.Name]+=clipped}
   // Diagnostic best offset for each object's raw TIA color mask, computed only on directed trace.
   best,bx,by:=-1,0,0
-  for dy:=-2;dy<=2;dy++{for dx:=-5;dx<=5;dx++{_,q:=hits(dx,dy);if q>best || (q==best && dx==0&&dy==0){best=q;bx=dx;by=dy}}}
+  for dy:=-2;dy<=2;dy++{for dx:=-5;dx<=5;dx++{_,q,_:=hits(dx,dy);if q>best || (q==best && dx==0&&dy==0){best=q;bx=dx;by=dy}}}
   v.P.PixelOffset[fmt.Sprintf("%s:%d,%d",o.Name,bx,by)]++
  }
  // Count train-color spill only in the two HUD bands. TIA y=24..59 and
@@ -380,7 +391,7 @@ func main(){
  check(os.MkdirAll(out,0755))
  f,e:=os.Create(filepath.Join(out,policy+".csv.gz"));check(e);z:=gzip.NewWriter(f);csvw:=csv.NewWriter(z)
  check(csvw.Write([]string{"frame","scanlines","screen","bank","level","phase","dest","cargo","score","high","lives","clock","flash","crash_kind","delivered","gate","instruction_cycles","h0","h1","h2","h3","h4","h5","h6"}))
- p:=&Probe{V:v,G:g,Out:csvw,Raster:map[int]int{},Branch:map[string]int{},Policy:policy,MinSP:255,MinBlankTimer:255,MinOverTimer:255,RNG:20261129,PixelOffset:map[string]int{},VBlankTop:map[int]int{},AllRaster:map[int]int{},Boards:map[int]int{},Levels:map[int]int{}}
+ p:=&Probe{V:v,G:g,Out:csvw,Raster:map[int]int{},Branch:map[string]int{},Policy:policy,MinSP:255,MinBlankTimer:255,MinOverTimer:255,RNG:20261129,PixelOffset:map[string]int{},VBlankTop:map[int]int{},AllRaster:map[int]int{},Boards:map[int]int{},Levels:map[int]int{},ClippedSpriteObjects:map[string]int{}}
  tv.AddFrameTrigger(p)
  var audio *Audio
  if os.Getenv("WT_VIDEO")!="" {vf,e:=os.Create(os.Getenv("WT_VIDEO"));check(e);defer vf.Close();tv.AddPixelRenderer(&Video{Out:vf,Pix:make([]byte,160*224*3),P:p})
@@ -399,6 +410,7 @@ func main(){
   q:=readSymbols(path)
   for _,name:=range []string{"Shape0","Shape0V","Shape1","ShapeM"}{if _,ok:=q[name];!ok{panic("missing current DASM sprite symbol: "+name)}}
   p.Shape0Base[bank]=int(q["Shape0"]&0xff);p.Shape0VBase[bank]=int(q["Shape0V"]&0xff);p.Shape1Base[bank]=int(q["Shape1"]&0xff);p.ShapeMBase[bank]=int(q["ShapeM"]&0xff)
+  p.Sprite0[bank]=readSpriteRows(b,bank,q["Shape0"]);p.Sprite0V[bank]=readSpriteRows(b,bank,q["Shape0V"]);p.Sprite1[bank]=readSpriteRows(b,bank,q["Shape1"]);p.SpriteM[bank]=readSpriteRows(b,bank,q["ShapeM"])
   if bank==0{sym=q}
  }
  target:=n
@@ -444,6 +456,7 @@ func main(){
  result:=map[string]any{"rom_sha256":fmt.Sprintf("%x",sha256.Sum256(b)),"policy":policy,"requested_active_frames":n,"active_frames":p.Active,"input_frames":len(p.InputTrace),"input_sha256":fmt.Sprintf("%x",inputHash),"raster_histogram":p.Raster,"temporal_checks":p.Checks,"phase_errors":p.PhaseErrors,"history_errors":p.HistoryErrors,"edge_errors":p.EdgeErrors,"state_errors":p.CargoErrors,"max_cargo":p.MaxCargo,"growth_events":p.Grows,"shrink_events":p.Shrinks,"deliveries_score_increase":p.Deliveries,"three_wagon_deliveries":p.LongDeliveries,"crashes":p.Crashes,"head_crashes":p.HeadCrashes,"wagon_crashes":p.WagonCrashes,"branches":p.Branch,"copy_frames":p.CopyFrames,"fallback_frames":p.FallbackFrames,"individual_frames":p.IndividualFrames,"position_checks":p.PositionChecks,"position_errors":p.PositionErrors,"render_samples":p.RenderSamples,"pixel_frames":p.PixelFrames,"pixel_checks":p.PixelChecks,"pixel_errors":p.PixelErrors,"pixel_best_offset_histogram":p.PixelOffset,"vblank_top_histogram":p.VBlankTop,"delay_checks":p.DelayChecks,"delay_errors":p.DelayErrors,"collision_checks":p.CollisionChecks,"collision_errors":p.CollisionErrors,"delivery_checks":p.DeliveryChecks,"delivery_errors":p.DeliveryErrors,"all_deliveries":p.AllDeliveries,"safe_deliveries":p.SafeDeliveries,"risk_deliveries":p.RiskDeliveries,"all_three_wagon_deliveries":p.AllLongDeliveries,"late_switch_input_frames":p.LateFrames,"max_dynamic_slots":p.MaxSlots,"min_sp":p.MinSP,"min_blank_timer":p.MinBlankTimer,"min_overscan_timer":p.MinOverTimer,"blank_timer_samples":p.BlankSamples,"overscan_timer_samples":p.OverSamples,"max_completed_instruction_cycles":p.MaxCPUCycles,"level9_same_bank_resets":p.Level9Resets}
  result["all_raster_histogram"]=p.AllRaster;result["screen_frames"]=p.ScreenFrames;result["starts"]=p.Starts;result["game_overs"]=p.GameOvers;result["level_changes"]=p.LevelChanges;result["boards"]=p.Boards;result["levels"]=p.Levels;result["bank_checks"]=p.BankChecks;result["bank_errors"]=p.BankErrors;result["guard_errors"]=p.GuardErrors;result["expected_collision_checks"]=p.ExpectedCollisionChecks;result["expected_collision_errors"]=p.ExpectedCollisionErrors;result["hud_checks"]=p.HudChecks;result["hud_errors"]=p.HudErrors;result["score_errors"]=p.ScoreErrors;result["pickup_checks"]=p.PickupChecks;result["pickup_errors"]=p.PickupErrors;result["ghost_pixels"]=p.GhostPixels;result["ghost_errors"]=p.GhostErrors;result["max_score"]=p.MaxScore;result["completed_survival_frames"]=p.SurvivalFrames;result["completed_survival_runs"]=p.SurvivalRuns;result["max_survival_frames"]=p.MaxSurvivalFrames;if p.SurvivalRuns>0{result["average_completed_survival_frames"]=p.SurvivalFrames/p.SurvivalRuns}
  result["tia_boundary_writes"]=p.BoundaryWrites
+ result["clipped_sprite_pixels"]=p.ClippedSpritePixels;result["clipped_sprite_frames"]=p.ClippedSpriteFrames;result["clipped_sprite_objects"]=p.ClippedSpriteObjects
  if audio!=nil{check(audio.Out.Flush());result["audio_samples"]=audio.Samples;result["audio_nonzero"]=audio.Nonzero}
  boundaryOrder:=[]uint16{0x1b,0x1c,0x1d,0x1e,0x0d,0x0e,0x0f}
  boundaryPass:=len(p.BoundaryWrites)==len(boundaryOrder)
