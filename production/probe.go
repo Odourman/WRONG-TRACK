@@ -334,7 +334,7 @@ func(v *Video) checkPixels(){
  engineColor:=engineColors[s.Bank];wagonColor:=wagonColors[s.Bank]
  x,y:=coord(s,0);head:=v.P.Sprite0V[s.Bank&3];width:=1
  if s.HeadWide!=0{head=v.P.Sprite0[s.Bank&3];x-=3}
- if s.HeadDir!=0{for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
+ if s.HeadDir!=0{head=append([]int(nil),head...);for i,m:=range head{q:=0;for j:=0;j<8;j++{q=(q<<1)|(m&1);m>>=1};head[i]=q}}
  objs=append(objs,Obj{x,y,engineColor,head,0,"P0",width})
  for i:=1;i<=s.Cargo;i++{
   x,y=coord(s,i*2)
