@@ -29,6 +29,13 @@ jobs:
           assert (d['bytes'],d['mapper'],d['region'],d['cartridge_ram'],d['sha256'])==(16384,'F6','NTSC',0,'c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004')
           print('exact NTSC F6 candidate identity PASS',d['sha256'])
           PY
+      - name: Build pinned Gopher2600 probe
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD | tee production/romdev_v/build/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
       - name: Capture actual IV, V and VI emulator gameplay
         run: |
           set -euo pipefail
