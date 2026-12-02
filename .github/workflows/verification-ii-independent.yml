@@ -1,0 +1,64 @@
+name: VERIFICATION II - independent ROM V campaign
+on:
+  push:
+    branches: [verification/romdev-v-independent-20261202]
+    paths: ['.github/workflows/verification-ii-independent.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gopher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: random, seed: 12602026}
+          - {profile: random, seed: 98172231}
+          - {profile: stress, seed: 17983321}
+          - {profile: strategic, seed: 87211731}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0504524be571d7c8be431cd99d55995f810b0e82
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Native DASM exact binary
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm
+          python3 tools/build_romdev_v.py "$(command -v dasm)"
+          echo 'c57f06f4cf04e50fb306f54c1c241ac1acbb4ee788f2ddd59b4cac3f8398be72  production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin' | sha256sum -c
+      - name: Build isolated probe copy
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          mkdir -p /tmp/gopher-src/cmd/verificationii
+          python3 - <<'PY'
+          import os,pathlib
+          s=pathlib.Path('production/probe.go').read_text()
+          s=s.replace('RNG:20261129,','RNG:'+os.environ['SEED']+',')
+          s=s.replace('p.Count<target+20000','p.Count<target+target/2+20000')
+          s=s.replace('&& s.Score>prev.Score','&& (s.Score>prev.Score || (s.Score==9999 && prev.Score==9999))')
+          pathlib.Path('/tmp/gopher-src/cmd/verificationii/main.go').write_text(s)
+          PY
+          (cd /tmp/gopher-src && go build -o /tmp/wtverify ./cmd/verificationii)
+      - name: Execute 250000 active frames with separate input trace
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/verification-ii"
+          printf '%s\n' "$PROFILE $SEED" > "$P/verification-ii/profile-seed.txt"
+          /tmp/wtverify "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/verification-ii" "$PROFILE" 250000
+          sha256sum "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$P/verification-ii/"*.inputs.bin
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-ii-${{ matrix.profile }}-${{ matrix.seed }}
+          path: production/romdev_v/build/verification-ii/
