@@ -1,0 +1,61 @@
+name: ROM Development V - media addendum
+on:
+  push:
+    branches: [production/romdev-v-media-20261202]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  media-addendum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ROMDEV-V-TARGETED-FINAL-EVIDENCE
+          path: /tmp/wt-evidence
+          repository: Odourman/WRONG-TRACK
+          run-id: 46784828980
+          github-token: ${{ github.token }}
+      - name: Build showcase, contact sheet and complete ZIP addendum
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil zip
+          P=/tmp/wt-evidence
+          SOURCE="$P/WRONG_TRACK_ROMDEV_V_LEVELS_1_TO_9_LONGPLAY.mp4"
+          test -s "$SOURCE"
+          ffmpeg -v error -y -ss 2 -i "$SOURCE" -t 90 -vf "scale=800:560:flags=neighbor" -af "highpass=f=40,volume=1.3" -c:v libx264 -preset ultrafast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest "$P/WRONG_TRACK_ROMDEV_V_TRAIN_GRAPHICS_SHOWCASE.mp4"
+          python3 - "$P" <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1]); names=[f"longplay-{s}.png" for s in (30,60,90,120,180,240,300)]
+          thumbs=[]
+          for name in names:
+              im=Image.open(p/name).convert("RGB")
+              im.thumbnail((320,224))
+              tile=Image.new("RGB",(320,250),"black")
+              tile.paste(im,((320-im.width)//2,20))
+              ImageDraw.Draw(tile).text((8,4),name,fill="white")
+              thumbs.append(tile)
+          sheet=Image.new("RGB",(1280,500),"black")
+          for i,im in enumerate(thumbs): sheet.paste(im,((i%4)*320,(i//4)*250))
+          sheet.save(p/"WRONG_TRACK_ROMDEV_V_LONGPLAY_CONTACT_SHEET.png")
+          PY
+          mkdir -p /tmp/wt-package/GAMEPLAY
+          unzip -q "$P/WRONG_TRACK_ROMDEV_V_COMPLETE.zip" -d /tmp/wt-package
+          cp "$P/WRONG_TRACK_ROMDEV_V_TRAIN_GRAPHICS_SHOWCASE.mp4" /tmp/wt-package/GAMEPLAY/
+          cp "$P/WRONG_TRACK_ROMDEV_V_LONGPLAY_CONTACT_SHEET.png" /tmp/wt-package/GAMEPLAY/
+          (cd /tmp/wt-package && zip -q -r "$P/WRONG_TRACK_ROMDEV_V_COMPLETE_PLUS_MEDIA.zip" .)
+          sha256sum "$P/WRONG_TRACK_ROMDEV_V_COMPLETE_PLUS_MEDIA.zip" | tee "$P/COMPLETE_PLUS_MEDIA_SHA256.txt"
+          echo "CONTACT_SHEET_B64:$(base64 -w0 "$P/WRONG_TRACK_ROMDEV_V_LONGPLAY_CONTACT_SHEET.png")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ROMDEV-V-COMPLETE-PLUS-MEDIA
+          path: |
+            /tmp/wt-evidence/WRONG_TRACK_ROMDEV_V_TRAIN_GRAPHICS_SHOWCASE.mp4
+            /tmp/wt-evidence/WRONG_TRACK_ROMDEV_V_LONGPLAY_CONTACT_SHEET.png
+            /tmp/wt-evidence/WRONG_TRACK_ROMDEV_V_COMPLETE_PLUS_MEDIA.zip
+            /tmp/wt-evidence/COMPLETE_PLUS_MEDIA_SHA256.txt
+          retention-days: 90
