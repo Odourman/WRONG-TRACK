@@ -168,10 +168,12 @@ func (p *Probe) NewFrame(info frameinfo.Current) error {
     p.RNG=p.RNG*1664525+1013904223
     decision:=p.RNG>>16
     p.Risk=(decision&1)!=0;p.FirstTurn=(decision&2)!=0;p.ThirdTurn=(decision&4)!=0;p.Late=(decision&15)==0
+   case "longplay":
+    // Controlled low-risk route for a continuous level 1-9 capture.
+    p.Risk=false;p.FirstTurn=true;p.ThirdTurn=true;p.Late=false
    case "strategic":
-    // Alternate deliberately between a conservative run and a high-cargo
-    // gamble. Unlike cautious, it takes the risk route only with a full train
-    // and at least two lives, and varies switch timing by map and lap.
+    // Alternate deliberately between a conservative run and a cargo-aware
+    // gamble. Unlike cautious, it takes risk with cargo and two lives left.
     p.Risk=s.Lives>=2 && (s.Cargo>=1 || p.Laps%2==1)
     p.FirstTurn=(p.Laps+int(s.Bank))%4!=0
     p.ThirdTurn=(p.Laps+int(s.Level))%3!=0

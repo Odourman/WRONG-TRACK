@@ -18,7 +18,7 @@ Title/Game Over: Fire starts; console Reset returns to title and keeps the power
 - SHA-256: `c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004`.
 - Separate branch: `production/romdev-vi-rail-sprite-audio-20261202`.
 - Checkpoint A: clipping oracle fix and sprite masks.
-- Checkpoint B: locomotive side silhouette, wider sprite pixels, restrained rail contrast and score-cap oracle correction.
+- Checkpoint B2: locomotive side silhouette, wider sprite pixels, restrained rail contrast and score-cap oracle correction.
 - Status: development candidate; acceptance is reserved for MAIN and independent VERIFICATION.
 
 See `STATUS_TO_MAIN.md` for test completion and limits.

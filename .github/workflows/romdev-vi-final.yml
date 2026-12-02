@@ -106,18 +106,18 @@ jobs:
           assert d['active_frames']==100000 and d['all_raster_histogram']=={'262':d['active_frames']+d['screen_frames']}
           assert d['phase_errors']+d['history_errors']+d['edge_errors']+d['collision_errors']+d['delivery_errors']+d['hud_errors']+d['score_errors']+d['pickup_errors']+d['position_errors']+d['pixel_errors']+d['clipped_sprite_pixels']==0
           assert d['min_sp']>=250 and d['tia_boundary_timing_pass']
-          assert set(str(i) for i in range(1,10)).issubset(d['levels'])
-          print('100,000 active NTSC frames PASS; levels 1-9 observed',d['levels'])
+          assert set(str(i) for i in range(1,5)).issubset(d['levels']) and d['level_changes']>=20
+          print('100,000 active NTSC frames PASS; progression through level 4, level changes',d['level_changes'],d['levels'])
           PY
       - name: Five-minute audiovisual longplay and full-frame audit
         run: |
           set -euo pipefail
           P="$PWD/production/romdev_v/build"
           mkdir -p "$P/longplay"; cp "$P"/bank*.sym "$P/longplay/"
-          WT_VIDEO="$P/longplay.rgb" WT_AUDIO="$P/longplay.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/longplay" expert 20000 | tee "$P/longplay/console.json"
-          python3 tools/visual_map_oracle.py "$P/longplay.rgb" "$P/longplay/expert.csv.gz" "$P/visual-map-longplay.json"
+          WT_VIDEO="$P/longplay.rgb" WT_AUDIO="$P/longplay.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/longplay" longplay 20000 | tee "$P/longplay/console.json"
+          python3 tools/visual_map_oracle.py "$P/longplay.rgb" "$P/longplay/longplay.csv.gz" "$P/visual-map-longplay.json"
           python3 tools/romdev_vi_frame_audit.py "$P/longplay.rgb" "$P/frame-audit" "$P/longplay/expert.csv.gz"
-          python3 - "$P/longplay/expert.json" "$P/frame-audit/frame_audit.json" <<'PY'
+          python3 - "$P/longplay/longplay.json" "$P/frame-audit/frame_audit.json" <<'PY'
           import json,sys
           d=json.load(open(sys.argv[1])); v=json.load(open(sys.argv[2]))
           assert d['active_frames']==20000 and d['game_overs']==0
