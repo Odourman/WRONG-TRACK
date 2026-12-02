@@ -1,0 +1,97 @@
+name: ROM Development VI three-way media comparison
+on:
+  push:
+    branches: [production/romdev-vi-media-comparison-20261202]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Install emulator and video dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil pkg-config libgl1-mesa-dev libsdl2-dev fonts-dejavu-core
+      - name: Build exact ROM VI candidate
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm"
+          python3 - "$P/build.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert (d['bytes'],d['mapper'],d['region'],d['cartridge_ram'],d['sha256'])==(16384,'F6','NTSC',0,'c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004')
+          print('exact NTSC F6 candidate identity PASS',d['sha256'])
+          PY
+      - name: Capture actual IV, V and VI emulator gameplay
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/iv" "$P/v" "$P/vi"
+          cp "$P"/bank*.sym "$P/iv/"
+          cp "$P"/bank*.sym "$P/v/"
+          cp "$P"/bank*.sym "$P/vi/"
+          WT_VIDEO="$P/vi.rgb" WT_AUDIO="$P/vi.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/vi" directed 2000
+          set +e
+          WT_VIDEO="$P/v.rgb" WT_AUDIO="$P/v.u8" /tmp/wtprobe "$PWD/production/romdev_vi/reference/ROMDEV_V_BASE_NTSC.bin" "$PWD/production/graphs.json" "$P/v" directed 2000
+          vstatus=$?
+          WT_VIDEO="$P/iv.rgb" WT_AUDIO="$P/iv.u8" /tmp/wtprobe "$PWD/production/evidence/WRONG_TRACK_NTSC.bin" "$PWD/production/graphs.json" "$P/iv" directed 12000
+          ivstatus=$?
+          set -e
+          python3 - "$P" "$vstatus" "$ivstatus" <<'PY'
+          import json,sys,hashlib
+          from pathlib import Path
+          p=Path(sys.argv[1]); vstatus,ivstatus=map(int,sys.argv[2:])
+          vi=json.load(open(p/'vi/directed.json')); v=json.load(open(p/'v/directed.json')); iv=json.load(open(p/'iv/directed.json'))
+          assert vi['active_frames']==v['active_frames']==2000
+          assert vi['input_sha256']==v['input_sha256']
+          assert vi['rom_sha256']=='c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004'
+          assert vi['pixel_errors']==0 and vi['clipped_sprite_pixels']==0 and vi['ghost_errors']==0
+          assert vstatus!=0 and (v['pixel_errors']>0 or v['clipped_sprite_pixels']>0)
+          assert hashlib.sha256((p/'vi.u8').read_bytes()).digest()==hashlib.sha256((p/'v.u8').read_bytes()).digest()
+          assert iv['active_frames']==12000 and ivstatus!=0
+          print(json.dumps({'VI':{'input_sha256':vi['input_sha256'],'pixel_errors':vi['pixel_errors'],'deliveries':vi['all_deliveries'],'audio_nonzero':vi['audio_nonzero']},'V':{'input_sha256':v['input_sha256'],'pixel_errors':v['pixel_errors'],'clipped_sprite_pixels':v['clipped_sprite_pixels']},'IV':{'input_sha256':iv['input_sha256'],'active_frames':iv['active_frames'],'ghost_errors':iv['ghost_errors'],'pixel_errors':iv['pixel_errors']}},indent=2))
+          print('V/VI same-input, exact-audio negative/positive controls PASS; IV capture complete')
+          PY
+          python3 tools/hud_rgb_oracle.py ROMIV "$P/iv.rgb" negative
+          python3 tools/visual_map_oracle.py "$P/vi.rgb" "$P/vi/directed.csv.gz" "$P/vi-map.json"
+          python3 tools/romdev_vi_frame_audit.py "$P/vi.rgb" "$P/vi-frame-audit" "$P/vi/directed.csv.gz"
+      - name: Produce labeled three-way comparison with VI TIA audio
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          ffmpeg -v error -y \
+            -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/iv.rgb" \
+            -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/v.rgb" \
+            -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/vi.rgb" \
+            -f u8 -ar 31440 -ac 1 -i "$P/vi.u8" \
+            -filter_complex "[0:v]trim=end_frame=2000,setpts=PTS-STARTPTS,scale=480:672:flags=neighbor,drawbox=x=0:y=0:w=iw:h=44:color=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='ROM IV':x=12:y=8:fontsize=28:fontcolor=white[iv];[1:v]trim=end_frame=2000,setpts=PTS-STARTPTS,scale=480:672:flags=neighbor,drawbox=x=0:y=0:w=iw:h=44:color=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='ROM V':x=12:y=8:fontsize=28:fontcolor=white[v];[2:v]trim=end_frame=2000,setpts=PTS-STARTPTS,scale=480:672:flags=neighbor,drawbox=x=0:y=0:w=iw:h=44:color=black:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='ROM VI':x=12:y=8:fontsize=28:fontcolor=white[vi];[iv][v][vi]hstack=inputs=3[vout]" \
+            -map "[vout]" -map 3:a -frames:v 2000 -c:v libx264 -preset ultrafast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest "$P/WRONG_TRACK_ROMDEV_IV_V_VI_COMPARISON.mp4"
+          cp "$P/vi-frame-audit/frame-030s.png" "$P/WRONG_TRACK_ROMDEV_VI_COMPARISON_REVIEW.png"
+          sha256sum "$P/WRONG_TRACK_ROMDEV_IV_V_VI_COMPARISON.mp4" "$P/WRONG_TRACK_ROMDEV_VI_COMPARISON_REVIEW.png" "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" > "$P/three-way-sha256.txt"
+      - name: Upload the comparison evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ROMDEV-VI-IV-V-VI-COMPARISON
+          path: |
+            production/romdev_v/build/WRONG_TRACK_ROMDEV_IV_V_VI_COMPARISON.mp4
+            production/romdev_v/build/WRONG_TRACK_ROMDEV_VI_COMPARISON_REVIEW.png
+            production/romdev_v/build/three-way-sha256.txt
+            production/romdev_v/build/build.json
+            production/romdev_v/build/native-build.log
+            production/romdev_v/build/vi-map.json
+            production/romdev_v/build/vi-frame-audit/
+            production/romdev_v/build/vi/
+            production/romdev_v/build/iv/directed.json
+            production/romdev_v/build/v/directed.json
+            production/romdev_v/build/v/directed.csv.gz
+            production/romdev_v/build/iv/directed.csv.gz
+            production/romdev_v/build/WRONG_TRACK_ROMDEV_VI_NTSC.bin
+            production/romdev_vi/reference/ROMDEV_V_BASE_NTSC.bin
+          retention-days: 90
