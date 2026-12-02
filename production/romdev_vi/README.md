@@ -15,7 +15,7 @@ Title/Game Over: Fire starts; console Reset returns to title and keeps the power
 ## Current candidate identity
 
 - NTSC, Atari 2600, F6, 16,384 bytes, 4 × 4 KiB banks, no cartridge RAM.
-- SHA-256: `047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814`.
+- SHA-256: `c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004`.
 - Separate branch: `production/romdev-vi-rail-sprite-audio-20261202`.
 - Checkpoint A: clipping oracle fix and sprite masks.
 - Checkpoint B: locomotive side silhouette, wider sprite pixels, restrained rail contrast and score-cap oracle correction.

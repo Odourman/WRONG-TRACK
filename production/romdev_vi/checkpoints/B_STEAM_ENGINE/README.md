@@ -6,8 +6,11 @@ This candidate changes only presentation and test tooling. The horizontal locomo
 
 The development pixel oracle models the horizontal TIA double width. The level-9 reset oracle accepts a legitimate same-bank reset when score is capped at 9,999, while retaining route, phase, cargo, bank, delivery-count and monotonic-score checks. Eight positive/negative cases cover this boundary.
 
-Native DASM output: 16,384 bytes, 4 × 4,096-byte banks, F6, no cartridge RAM, NTSC. Candidate SHA-256: `047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814`.
+Native DASM output: 16,384 bytes, 4 × 4,096-byte banks, F6, no cartridge RAM, NTSC. Candidate SHA-256: `c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004`.
 
 This is a preserved development checkpoint pending the ROM VI GitHub Actions emulator run. It is not a product-approved release.
 
 The oracle micro-suite additionally verifies a valid and invalid map edge and valid wrap, stalled and skipped movement phases.
+
+
+Checkpoint B revision 2 corrects the Atari NUSIZ value to `$35`, which selects one double-width player. The first published B trial used `$34`, selecting two player copies; Actions caught the visual mismatch (128,060 pixel errors in 1,999 rendered frames). The superseded trial remains in the previous commit for audit.

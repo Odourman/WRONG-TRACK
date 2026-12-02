@@ -27,7 +27,7 @@ jobs:
           import json,sys
           d=json.load(open(sys.argv[1]))
           assert (d['bytes'],d['mapper'],d['region'],d['cartridge_ram'])==(16384,'F6','NTSC',0)
-          assert d['sha256']=='047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814'
+          assert d['sha256']=='c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004'
           print('exact NTSC F6 16 KiB/no RAM PASS',d['sha256'])
           PY
       - name: Build pinned Gopher2600 probe

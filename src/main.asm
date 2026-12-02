@@ -944,7 +944,7 @@ WideHead:
         lda #1
         sta HeadWide
         ; Keep one clean locomotive instead of tiled duplicate copies.
-        lda #$34
+        lda #$35
         sta NUSIZ0
 HeadCoord:
         ldx #0

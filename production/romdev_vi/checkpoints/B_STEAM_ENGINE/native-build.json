@@ -3,31 +3,31 @@
   "mapper": "F6",
   "cartridge_ram": 0,
   "bytes": 16384,
-  "sha256": "047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814",
+  "sha256": "c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004",
   "dasm": "/workspace/scratch/8d1736046a70/WRONG_TRACK_ROMDEV_V/tools/dasm",
   "banks": [
     {
       "bank": 0,
       "bytes": 4096,
-      "sha256": "7b61cf2c32bc74086ee66d7e04bf3a1a6f60d88333abe67ea3e356b458cda5b5",
+      "sha256": "6e2ce0617032e1bc018136337846d5df54c547314cdabb001eff6249cded9c35",
       "symbols": "bank0.sym"
     },
     {
       "bank": 1,
       "bytes": 4096,
-      "sha256": "2629c4be03a89517a3cd40a78dcad730c54a667a12acd60dc8e5320ea591d94c",
+      "sha256": "9dea8376bd3bfa624d630ebdfc7cab330ffdc2b0469e18ca50ebe90b1a461a29",
       "symbols": "bank1.sym"
     },
     {
       "bank": 2,
       "bytes": 4096,
-      "sha256": "74d448deca0de460ba3b3a4f71b8499449130ae9b8f10aaa74af1ea41714db6a",
+      "sha256": "f1e803d0dd798bab9bb00cbc19e5da244026347971d61d0456b9b878b902ff22",
       "symbols": "bank2.sym"
     },
     {
       "bank": 3,
       "bytes": 4096,
-      "sha256": "9b89f83d99144f676eb124380afbde92384d0933c69dc695c295f6054db814c1",
+      "sha256": "5702201cc87509021f92b99f4e70b62ce554efbff7677849c5021737d3ac7ad9",
       "symbols": "bank3.sym"
     }
   ]

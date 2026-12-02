@@ -1,12 +1,12 @@
 # ROM DEVELOPMENT VI – status to MAIN
 
-Status at checkpoint B (candidate SHA-256 `047cd43da95932c80ed680242870bc382ab11f46e5a032b98fa866b33cc8c814`):
+Status at checkpoint B (candidate SHA-256 `c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004`):
 
 | Requirement | Status |
 |---|---|
 | ROM V source and binary preserved | Yes; exact V binary stored under `reference/` for same-input tests |
 | Checkpoint A clipping fix | Published at commit `0957a2992aa886e3b6d98c0f7deba3fede6f8c3f` |
-| Steam locomotive silhouette and mirrored direction | Implemented in checkpoint B; actual emulator review is pending GitHub Actions |
+| Steam locomotive silhouette and mirrored direction | Implemented in checkpoint B2; first Actions run found and documented the `$34` two-copy error; B2 uses `$35`, pending a clean rerun |
 | Rail contrast | Restrained palette experiment implemented; actual emulator review is pending |
 | Gameplay mechanics/topology | No intended changes; needs same-input emulator parity result |
 | Level-9 capped-score oracle | Predicate corrected; positive plus 8 negative input cases pass locally |
