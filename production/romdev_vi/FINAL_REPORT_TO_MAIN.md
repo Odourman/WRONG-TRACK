@@ -38,7 +38,7 @@ Primärt evidenspaket (97 873 019 byte):
 [ROMDEV-VI-FINAL-EVIDENCE](https://github.com/Odourman/WRONG-TRACK/actions/runs/46987661239/artifacts/15662833471)  
 ZIP SHA-256: `92de3a82c297828f505302785017eb0349a032e9d30c95730a343831aa7e90b9`
 
-IV/V/VI-jämförelsepakt (3 864 079 byte):  
+IV/V/VI-jämförelsepaket (3 864 079 byte):  
 [ROMDEV-VI-IV-V-VI-COMPARISON](https://github.com/Odourman/WRONG-TRACK/actions/runs/46991200821/artifacts/15665272432)  
 ZIP SHA-256: `e41c507a715d32693cc7f564d12285966cd42be608ec6ff6ffb19b16292657d3`
 
