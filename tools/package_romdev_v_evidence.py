@@ -23,6 +23,9 @@ def main():
         p=ROOT/rel
         if p.exists(): entries['source/'+rel]=p
     entries['release/WRONG_TRACK_ROMDEV_V_NTSC.bin']=rom
+    for p in sorted((ROOT/'tests').rglob('*')):
+        if p.is_file() and '__pycache__' not in p.parts:
+            entries['verification/source-tests/'+p.relative_to(ROOT/'tests').as_posix()]=p
     for p in BUILD.rglob('*'):
         if not p.is_file() or p==OUT: continue
         rel=p.relative_to(BUILD).as_posix()

@@ -358,7 +358,8 @@ func(v *Video) checkPixels(){
   for dy:=-2;dy<=2;dy++{for dx:=-5;dx<=5;dx++{_,q:=hits(dx,dy);if q>best || (q==best && dx==0&&dy==0){best=q;bx=dx;by=dy}}}
   v.P.PixelOffset[fmt.Sprintf("%s:%d,%d",o.Name,bx,by)]++
  }
- spriteColors:=map[signal.ColorSignal]bool{engineColor:true,wagonColor:true}
+ // Engine color is unique in active-map/HUD regions. Wagon color is reused by rail and HUD pixels, so wagon placement is verified by the per-object mask oracle instead of a global color scan.
+ spriteColors:=map[signal.ColorSignal]bool{engineColor:true}
  for y:=36;y<228;y++{for x:=0;x<160;x++{k:=y*228+68+x;if k<len(v.Sig)&&!v.Sig[k].VBlank&&spriteColors[v.Sig[k].Color]{v.P.GhostPixels++;if !expected[k]{v.P.GhostErrors++}}}}
 }
 func main(){
