@@ -1,0 +1,166 @@
+name: Railway Graphics Lab I reproducible parity
+on:
+  push:
+    branches: [experiment/railway-graphics-lab-i-20261203]
+    paths:
+      - '.github/workflows/railway-graphics-lab-i.yml'
+      - 'lab/railway_graphics_i/**'
+      - '!lab/railway_graphics_i/evidence/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [VI, A, B, C]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil pkg-config libgl1-mesa-dev libsdl2-dev
+          command -v ffmpeg ffprobe
+          test -x tools/dasm
+      - name: Native DASM rebuild and binary scope
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euxo pipefail
+          ROOT="$PWD/lab/railway_graphics_i"
+          BASE="$PWD/production/romdev_vi/checkpoints/B_STEAM_ENGINE/ROMDEV_VI_B_NTSC.bin"
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$PWD/out"
+          if [ "$VARIANT" != VI ]; then cp "$ROOT/$VARIANT/tables.inc" production/tables.inc; fi
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/native-build.log
+          cp "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" out/rom.bin
+          cp "$P"/bank*.sym "$P/build.json" out/
+          python3 - "$BASE" "$ROOT" "$VARIANT" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          base,root,var=Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3]
+          a=base.read_bytes(); b=Path('out/rom.bin').read_bytes()
+          m=json.loads((root/'manifest.json').read_text())
+          assert len(a)==len(b)==16384 and hashlib.sha256(a).hexdigest()==m['base']['sha256']
+          if var=='VI': assert a==b
+          else:
+              v=m['variants'][var]
+              assert b==(root/var/f'WRONG_TRACK_RAIL_{var}_NTSC.bin').read_bytes()
+              assert hashlib.sha256(b).hexdigest()==v['sha256']
+              assert [i for i,(x,y) in enumerate(zip(a,b)) if x!=y]==v['changed_offsets']
+          assert a[8192:]==b[8192:]
+          print('exact native DASM rebuild and binary scope PASS')
+          PY
+      - name: Build Gopher2600 v0.55.0 probe
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD | tee out/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Identical deterministic input and actual emulator video
+        run: |
+          set -euxo pipefail
+          P="$PWD/out"
+          for profile in directed longplay stress; do
+            mkdir -p "$P/$profile"; cp "$P"/bank*.sym "$P/$profile/"
+            case "$profile" in
+              directed) WT_VIDEO="$P/directed.rgb" WT_AUDIO="$P/directed.u8" /tmp/wtprobe "$P/rom.bin" "$PWD/production/graphs.json" "$P/$profile" directed 2000 ;;
+              longplay) /tmp/wtprobe "$P/rom.bin" "$PWD/production/graphs.json" "$P/$profile" longplay 20000 ;;
+              stress) /tmp/wtprobe "$P/rom.bin" "$PWD/production/graphs.json" "$P/$profile" stress 10000 ;;
+            esac
+          done
+          python3 tools/visual_map_oracle.py "$P/directed.rgb" "$P/directed/directed.csv.gz" "$P/visual-map.json"
+          python3 - <<'PY'
+          import csv,gzip,json
+          from pathlib import Path
+          from PIL import Image
+          p=Path('out')
+          for profile,n in [('directed',2000),('longplay',20000),('stress',10000)]:
+              d=json.loads((p/profile/f'{profile}.json').read_text())
+              assert d['active_frames']==n
+              assert d['all_raster_histogram']=={'262':n+d['screen_frames']}
+              assert d['tia_boundary_timing_pass']
+              assert d['min_sp']>=250
+              for k,v in d.items():
+                  if k.endswith('_errors') or k=='clipped_sprite_pixels': assert v==0,(profile,k,v)
+          with gzip.open(p/'directed/directed.csv.gz','rt') as f: rows=list(csv.DictReader(f))
+          raw=(p/'directed.rgb').open('rb'); size=160*224*3
+          for bank in ('0','1'):
+              hits=[i for i,r in enumerate(rows) if i>0 and r['screen']=='1' and r['bank']==bank and rows[i-1]['screen']=='1' and rows[i-1]['bank']==bank]
+              if hits:
+                  i=hits[min(25,len(hits)-1)]; raw.seek(i*size)
+                  Image.frombytes('RGB',(160,224),raw.read(size)).resize((640,896),Image.Resampling.NEAREST).save(p/f'bank{bank}-frame-{i}.png')
+          PY
+          ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/directed.rgb" -f u8 -ar 31440 -ac 1 -i "$P/directed.u8" -vf scale=480:672:flags=neighbor -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p -c:a aac -shortest "$P/gameplay.mp4"
+          sha256sum "$P/directed.u8" | cut -d' ' -f1 > "$P/audio.sha256"
+          ffprobe -v error -show_format -show_streams -of json "$P/gameplay.mp4" > "$P/ffprobe.json"
+          rm "$P/directed.rgb"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: railway-${{ matrix.variant }}
+          path: out/
+          if-no-files-found: error
+  parity:
+    needs: compare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: railway-*
+          path: gathered
+      - name: Full trace comparison, side-by-side video and resource report
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p lab/railway_graphics_i/evidence
+          python3 - <<'PY'
+          import gzip,hashlib,json
+          from pathlib import Path
+          root=Path('gathered'); ref=root/'railway-VI'
+          output={}
+          for var in ['VI','A','B','C']:
+              p=root/f'railway-{var}'; out={}
+              assert (p/'audio.sha256').read_bytes()==(ref/'audio.sha256').read_bytes()
+              for profile in ['directed','longplay','stress']:
+                  def data(q,name):return (q/profile/f'{profile}.{name}').read_bytes()
+                  assert data(p,'inputs.bin')==data(ref,'inputs.bin'),(var,profile,'input')
+                  assert gzip.decompress(data(p,'csv.gz'))==gzip.decompress(data(ref,'csv.gz')),(var,profile,'per-frame state/timing')
+                  d=json.loads(data(p,'json')); b=json.loads(data(ref,'json'))
+                  for k in ['min_sp','min_blank_timer','min_overscan_timer','max_completed_instruction_cycles','all_raster_histogram','input_sha256']:
+                      assert d[k]==b[k],(var,profile,k)
+                  out[profile]={k:d[k] for k in ['active_frames','input_sha256','min_sp','min_blank_timer','min_overscan_timer','max_completed_instruction_cycles','all_raster_histogram','pixel_errors','clipped_sprite_pixels','levels','boards']}
+              output[var]=out
+          Path('lab/railway_graphics_i/evidence/parity.json').write_text(json.dumps(output,indent=2)+'\n')
+          PY
+          E=lab/railway_graphics_i/evidence
+          for v in VI A B C; do
+            mkdir -p "$E/$v"
+            cp gathered/railway-$v/*.png gathered/railway-$v/gameplay.mp4 gathered/railway-$v/build.json gathered/railway-$v/visual-map.json "$E/$v/"
+          done
+          ffmpeg -v error -y -i "$E/VI/gameplay.mp4" -i "$E/A/gameplay.mp4" -i "$E/B/gameplay.mp4" -i "$E/C/gameplay.mp4" -filter_complex 'hstack=inputs=4[v]' -map '[v]' -map 0:a -c:v libx264 -crf 18 -c:a aac -shortest "$E/VI-A-B-C.mp4"
+          find "$E" -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > "$E/SHA256SUMS.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railway-comparison
+          path: lab/railway_graphics_i/evidence/
+      - name: Preserve verified evidence on experiment branch only
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REF" = refs/heads/experiment/railway-graphics-lab-i-20261203
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/railway_graphics_i/evidence
+          git commit -m "Railway Graphics Lab I: preserve emulator evidence and parity"
+          git push origin HEAD:refs/heads/experiment/railway-graphics-lab-i-20261203
