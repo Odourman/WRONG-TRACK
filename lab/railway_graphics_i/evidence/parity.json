@@ -1,0 +1,298 @@
+{
+  "VI": {
+    "directed": {
+      "active_frames": 2000,
+      "input_sha256": "255e3be3e8049505dc64f16b44e141dcaa51661700c6a306e25661234555f445",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 2189
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 1880,
+        "2": 120
+      },
+      "boards": {
+        "0": 1880,
+        "1": 120
+      }
+    },
+    "longplay": {
+      "active_frames": 20000,
+      "input_sha256": "0f0cac48f50b1db90575a870ca235a92f56fd8253dad7a2962453ee56994ea9e",
+      "min_sp": 251,
+      "min_blank_timer": 26,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18614,
+      "all_raster_histogram": {
+        "262": 20088
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 776,
+        "2": 776,
+        "3": 776,
+        "4": 776,
+        "5": 776,
+        "6": 776,
+        "7": 776,
+        "8": 776,
+        "9": 13792
+      },
+      "boards": {
+        "0": 16896,
+        "1": 3104
+      }
+    },
+    "stress": {
+      "active_frames": 10000,
+      "input_sha256": "9b2b63ebe8af46a1058ea32a8db8613c4a14b77a65c544ee59019ff6dcba4747",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 4,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 10009
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 4744,
+        "2": 2760,
+        "3": 2040,
+        "4": 456
+      },
+      "boards": {
+        "0": 6784,
+        "1": 3216
+      }
+    }
+  },
+  "A": {
+    "directed": {
+      "active_frames": 2000,
+      "input_sha256": "255e3be3e8049505dc64f16b44e141dcaa51661700c6a306e25661234555f445",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 2189
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 1880,
+        "2": 120
+      },
+      "boards": {
+        "0": 1880,
+        "1": 120
+      }
+    },
+    "longplay": {
+      "active_frames": 20000,
+      "input_sha256": "0f0cac48f50b1db90575a870ca235a92f56fd8253dad7a2962453ee56994ea9e",
+      "min_sp": 251,
+      "min_blank_timer": 26,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18614,
+      "all_raster_histogram": {
+        "262": 20088
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 776,
+        "2": 776,
+        "3": 776,
+        "4": 776,
+        "5": 776,
+        "6": 776,
+        "7": 776,
+        "8": 776,
+        "9": 13792
+      },
+      "boards": {
+        "0": 16896,
+        "1": 3104
+      }
+    },
+    "stress": {
+      "active_frames": 10000,
+      "input_sha256": "9b2b63ebe8af46a1058ea32a8db8613c4a14b77a65c544ee59019ff6dcba4747",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 4,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 10009
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 4744,
+        "2": 2760,
+        "3": 2040,
+        "4": 456
+      },
+      "boards": {
+        "0": 6784,
+        "1": 3216
+      }
+    }
+  },
+  "B": {
+    "directed": {
+      "active_frames": 2000,
+      "input_sha256": "255e3be3e8049505dc64f16b44e141dcaa51661700c6a306e25661234555f445",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 2189
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 1880,
+        "2": 120
+      },
+      "boards": {
+        "0": 1880,
+        "1": 120
+      }
+    },
+    "longplay": {
+      "active_frames": 20000,
+      "input_sha256": "0f0cac48f50b1db90575a870ca235a92f56fd8253dad7a2962453ee56994ea9e",
+      "min_sp": 251,
+      "min_blank_timer": 26,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18614,
+      "all_raster_histogram": {
+        "262": 20088
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 776,
+        "2": 776,
+        "3": 776,
+        "4": 776,
+        "5": 776,
+        "6": 776,
+        "7": 776,
+        "8": 776,
+        "9": 13792
+      },
+      "boards": {
+        "0": 16896,
+        "1": 3104
+      }
+    },
+    "stress": {
+      "active_frames": 10000,
+      "input_sha256": "9b2b63ebe8af46a1058ea32a8db8613c4a14b77a65c544ee59019ff6dcba4747",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 4,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 10009
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 4744,
+        "2": 2760,
+        "3": 2040,
+        "4": 456
+      },
+      "boards": {
+        "0": 6784,
+        "1": 3216
+      }
+    }
+  },
+  "C": {
+    "directed": {
+      "active_frames": 2000,
+      "input_sha256": "255e3be3e8049505dc64f16b44e141dcaa51661700c6a306e25661234555f445",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 2189
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 1880,
+        "2": 120
+      },
+      "boards": {
+        "0": 1880,
+        "1": 120
+      }
+    },
+    "longplay": {
+      "active_frames": 20000,
+      "input_sha256": "0f0cac48f50b1db90575a870ca235a92f56fd8253dad7a2962453ee56994ea9e",
+      "min_sp": 251,
+      "min_blank_timer": 26,
+      "min_overscan_timer": 5,
+      "max_completed_instruction_cycles": 18614,
+      "all_raster_histogram": {
+        "262": 20088
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 776,
+        "2": 776,
+        "3": 776,
+        "4": 776,
+        "5": 776,
+        "6": 776,
+        "7": 776,
+        "8": 776,
+        "9": 13792
+      },
+      "boards": {
+        "0": 16896,
+        "1": 3104
+      }
+    },
+    "stress": {
+      "active_frames": 10000,
+      "input_sha256": "9b2b63ebe8af46a1058ea32a8db8613c4a14b77a65c544ee59019ff6dcba4747",
+      "min_sp": 251,
+      "min_blank_timer": 21,
+      "min_overscan_timer": 4,
+      "max_completed_instruction_cycles": 18617,
+      "all_raster_histogram": {
+        "262": 10009
+      },
+      "pixel_errors": 0,
+      "clipped_sprite_pixels": 0,
+      "levels": {
+        "1": 4744,
+        "2": 2760,
+        "3": 2040,
+        "4": 456
+      },
+      "boards": {
+        "0": 6784,
+        "1": 3216
+      }
+    }
+  }
+}

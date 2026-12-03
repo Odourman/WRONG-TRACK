@@ -1,0 +1,13 @@
+{
+  "raw_frames": 2189,
+  "active_frames_classified": 2000,
+  "active_bank_counts": {
+    "0": 1880,
+    "1": 120
+  },
+  "minimum_rail_pixels": 158,
+  "active_map_failures": 0,
+  "rgb_tuple_negative_controls": "PASS",
+  "failures_first_20": [],
+  "pass": true
+}
