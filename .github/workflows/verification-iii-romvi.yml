@@ -1,0 +1,136 @@
+name: VERIFICATION III - ROM VI runtime
+on:
+  push:
+    branches: [verification/romdev-vi-independent-20261203]
+    paths: ['.github/workflows/verification-iii-romvi.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gopher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: longplay, frames: 300000, seed: 38782026}
+          - {profile: stress, frames: 300000, seed: 7133901}
+          - {profile: random, frames: 250000, seed: 2488387}
+          - {profile: adversarial, frames: 150000, seed: 6891229}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 083d571b14f5616c02f3074871fc0daa5cbe1b02
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Build exact frozen ROM
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y pkg-config libgl1-mesa-dev libsdl2-dev
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm"
+          echo 'c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004  production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin' | sha256sum -c
+      - name: Build isolated production-derived Gopher probe
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          python3 - <<'PY'
+          import os,pathlib
+          s=pathlib.Path('production/probe.go').read_text()
+          assert 'RNG:20261129,' in s
+          s=s.replace('RNG:20261129,','RNG:'+os.environ['SEED']+',')
+          s=s.replace('p.Count<target+20000','p.Count<2*target+20000')
+          pathlib.Path('/tmp/gopher-src/cmd/wtprobe/main.go').write_text(s)
+          PY
+          (cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe)
+      - name: Execute runtime and score saturation gate
+        env:
+          PROFILE: ${{ matrix.profile }}
+          FRAMES: ${{ matrix.frames }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/v3"; cp "$P"/bank*.sym "$P/v3/"
+          printf '%s %s\n' "$PROFILE" "$SEED" > "$P/v3/profile-seed.txt"
+          /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/v3" "$PROFILE" "$FRAMES" | tee "$P/v3/console.json"
+          python3 - "$P/v3/$PROFILE.json" "$FRAMES" "$PROFILE" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1])); n=int(sys.argv[2])
+          assert d['rom_sha256']=='c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004'
+          assert d['active_frames']==n and d['raster_histogram']=={'262':n}
+          if sys.argv[3]=='longplay':
+              assert d['max_score']==9999 and d['level9_same_bank_resets']>0
+          print('Logic/timing runtime gate only; pixel coverage:',d['pixel_checks'])
+          PY
+      - name: Directed actual RGB and TIA capture
+        if: matrix.profile == 'longplay'
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y ffmpeg
+          P="$PWD/production/romdev_v/build"
+          mkdir -p "$P/v3/pixels"; cp "$P"/bank*.sym "$P/v3/pixels/"
+          WT_VIDEO="$P/v3/pixels/directed.rgb" WT_AUDIO="$P/v3/pixels/directed.u8" /tmp/wtprobe "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "$PWD/production/graphs.json" "$P/v3/pixels" directed 2000
+          python3 - "$P/v3/pixels/directed.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d['pixel_checks']>0 and d['pixel_frames']>0
+          assert d['pixel_errors']==0 and d['clipped_sprite_pixels']==0 and d['ghost_errors']==0
+          assert d['max_cargo']==3 and d['game_overs']>0 and d['risk_deliveries']>0 and d['safe_deliveries']>0
+          PY
+          gzip -9 "$P/v3/pixels/directed.rgb"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-iii-${{ matrix.profile }}-${{ matrix.seed }}
+          path: production/romdev_v/build/v3/
+  stella:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 083d571b14f5616c02f3074871fc0daa5cbe1b02
+      - name: Exact binary and Stella setup
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y stella xvfb xdotool ffmpeg
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm"
+          echo 'c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004  production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin' | sha256sum -c
+      - name: Independent Stella joystick smoke capture
+        run: |
+          set -euxo pipefail
+          mkdir -p v3-stella
+          Xvfb :99 -screen 0 800x600x24 -ac >v3-stella/xvfb.log 2>&1 &
+          export DISPLAY=:99 SDL_RENDER_DRIVER=software SDL_AUDIODRIVER=dummy
+          sleep 2
+          stella -fullscreen 1 -type F6 "$PWD/production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin" >v3-stella/stella.log 2>&1 &
+          EMU=$!
+          WIN=""
+          for i in $(seq 1 20); do
+            kill -0 "$EMU"
+            WIN=$(xdotool search --onlyvisible --pid "$EMU" 2>/dev/null | tail -1 || true)
+            if [ -n "$WIN" ]; then break; fi
+            sleep 1
+          done
+          test -n "$WIN"
+          xdotool windowfocus "$WIN"
+          ffmpeg -hide_banner -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 800x600 -i :99.0 -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p -t 45 v3-stella/stella.mp4 >v3-stella/ffmpeg.log 2>&1 &
+          REC=$!
+          sleep 2
+          xdotool keydown space; sleep .25; xdotool keyup space
+          for i in $(seq 1 8); do xdotool keydown Down; sleep 2; xdotool keyup Down; xdotool keydown Up; sleep 2; xdotool keyup Up; done
+          wait "$REC"
+          kill "$EMU" || true
+          ffprobe -v error -show_format -show_streams -of json v3-stella/stella.mp4 >v3-stella/ffprobe.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-iii-stella
+          path: v3-stella/
