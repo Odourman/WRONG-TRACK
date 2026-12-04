@@ -28,7 +28,7 @@ jobs:
           for v in VI A A1; do
             mkdir -p "out/$v"
             case "$v" in
-              VI) git show 083d571b14f5616c02f3074871fc0daa5cbe1b02:production/tables.inc > production/tables.inc ;;
+              VI) test -f production/tables.inc ;;
               A) cp lab/railway_graphics_i/A/tables.inc production/tables.inc ;;
               A1) cp lab/railway_a1/tables.inc production/tables.inc ;;
             esac
