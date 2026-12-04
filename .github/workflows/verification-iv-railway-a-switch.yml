@@ -1,0 +1,105 @@
+name: VERIFICATION IV - missing switch pixel coverage
+on:
+  push:
+    branches: [verification/railway-a-delta-20261204]
+    paths: ['.github/workflows/verification-iv-railway-a-switch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, VI]
+        profile: [random]
+    env:
+      VARIANT: ${{ matrix.variant }}
+      PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 94e73e321cc7eba2ef64d95a90cf75bddb62b73a
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Dependencies and exact isolated build
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil pkg-config libgl1-mesa-dev libsdl2-dev
+          mkdir -p out
+          if [ "$VARIANT" = A ]; then cp lab/railway_graphics_i/A/tables.inc production/tables.inc; fi
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/native-build.log
+          P=production/romdev_v/build
+          cp "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" out/rom.bin
+          cp "$P"/bank*.sym "$P/build.json" out/
+          python3 - <<'PY'
+          import hashlib,os
+          from pathlib import Path
+          a=Path('out/rom.bin').read_bytes()
+          v=Path('production/romdev_vi/checkpoints/B_STEAM_ENGINE/ROMDEV_VI_B_NTSC.bin').read_bytes()
+          assert len(a)==len(v)==16384
+          assert hashlib.sha256(v).hexdigest()=='c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004'
+          assert a[8192:]==v[8192:]
+          if os.environ['VARIANT']=='A':
+              assert hashlib.sha256(a).hexdigest()=='6e215a26df58a719d1d6adad6e70ea3296c1cb0ae878eef1ff91d30cdbafb014'
+              assert a==Path('lab/railway_graphics_i/A/WRONG_TRACK_RAIL_A_NTSC.bin').read_bytes()
+              diffs=[i for i,(x,y) in enumerate(zip(v,a)) if x!=y]
+              assert len(diffs)==31 and all(x<8192 for x in diffs)
+          else: assert a==v
+          PY
+      - name: Build pinned Gopher2600
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          git -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          (cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe)
+      - name: Actual emulator execution with paired deterministic input
+        run: |
+          set -euxo pipefail
+          P="$PWD/out"
+          case "$PROFILE" in
+            longplay) N=20000; export WT_VIDEO="$P/capture.rgb" WT_AUDIO="$P/capture.u8" ;;
+            directed) N=2000; export WT_VIDEO="$P/capture.rgb" WT_AUDIO="$P/capture.u8" ;;
+            stress) N=20000; export WT_VIDEO="$P/capture.rgb" WT_AUDIO="$P/capture.u8" ;;
+            random) N=4000; export WT_VIDEO="$P/capture.rgb" WT_AUDIO="$P/capture.u8" ;;
+          esac
+          /tmp/wtprobe "$P/rom.bin" "$PWD/production/graphs.json" "$P" "$PROFILE" "$N" | tee "$P/console.json"
+          python3 - "$N" <<'PY'
+          import json,os,sys,hashlib
+          from pathlib import Path
+          p=Path('out'); profile=os.environ['PROFILE']; d=json.loads((p/(profile+'.json')).read_text())
+          n=int(sys.argv[1])
+          assert d['active_frames']==n and d['all_raster_histogram']=={'262':n+d['screen_frames']}
+          assert d['rom_sha256']==hashlib.sha256((p/'rom.bin').read_bytes()).hexdigest()
+          assert d['tia_boundary_timing_pass'] and d['min_sp']>=250
+          assert all(v==0 for k,v in d.items() if k.endswith('_errors') or k=='clipped_sprite_pixels')
+          if profile=='random':
+              assert d['pixel_checks']>0 and d['pixel_frames']>0
+          if profile=='longplay': assert len(d['levels'])==9
+          PY
+      - name: Preserve lossless raw capture and genuine longplay
+        if: always()
+        run: |
+          set -euxo pipefail
+          P="$PWD/out"
+          if [ -s "$P/capture.rgb" ]; then
+            sha256sum "$P/capture.rgb" "$P/capture.u8" > "$P/raw-sha256.txt"
+            if [ "$PROFILE" = longplay ] && [ "$VARIANT" = A ]; then
+              ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/capture.rgb" -f u8 -ar 31440 -ac 1 -i "$P/capture.u8" -vf scale=640:448:flags=neighbor -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -c:a aac -shortest "$P/WRONG_TRACK_RAIL_A_LONGPLAY.mp4"
+              ffprobe -v error -show_format -show_streams -of json "$P/WRONG_TRACK_RAIL_A_LONGPLAY.mp4" > "$P/ffprobe.json"
+            fi
+            gzip -1 "$P/capture.rgb"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-iv-switch-${{ matrix.variant }}-${{ matrix.profile }}
+          path: out/
+          if-no-files-found: error
