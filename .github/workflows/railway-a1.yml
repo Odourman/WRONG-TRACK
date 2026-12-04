@@ -1,0 +1,85 @@
+name: Railway A1 exact micro-correction
+on:
+  push:
+    branches: [experiment/railway-a1-micro-correction-20261204]
+    paths: ['.github/workflows/railway-a1.yml']
+permissions:
+  contents: write
+jobs:
+  targeted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-numpy python3-pil pkg-config libgl1-mesa-dev libsdl2-dev
+          test -x tools/dasm
+          command -v ffmpeg ffprobe
+      - name: Native DASM three builds and exact one-byte delta
+        run: |
+          set -euxo pipefail
+          P="$PWD/production/romdev_v/build"
+          for v in VI A A1; do
+            mkdir -p "out/$v"
+            case "$v" in
+              VI) git show 083d571b14f5616c02f3074871fc0daa5cbe1b02:production/tables.inc > production/tables.inc ;;
+              A) cp lab/railway_graphics_i/A/tables.inc production/tables.inc ;;
+              A1) cp lab/railway_a1/tables.inc production/tables.inc ;;
+            esac
+            python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee "out/$v/native-build.log"
+            cp "$P/WRONG_TRACK_ROMDEV_V_NTSC.bin" "out/$v/rom.bin"
+            cp "$P"/bank*.sym "$P/build.json" "out/$v/"
+          done
+          python3 lab/railway_a1/audit.py build
+      - name: Build pinned Gopher2600
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp production/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Directed same-input gameplay and exact RGB ROI
+        run: |
+          set -euxo pipefail
+          for v in VI A A1; do
+            P="$PWD/out/$v"
+            WT_VIDEO="$P/capture.rgb" WT_AUDIO="$P/audio.u8" /tmp/wtprobe "$P/rom.bin" "$PWD/production/graphs.json" "$P" directed 2000
+          done
+          python3 lab/railway_a1/audit.py runtime
+      - name: Actual synchronized gameplay and permanent evidence
+        run: |
+          set -euxo pipefail
+          for v in VI A A1; do
+            P="out/$v"
+            ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$P/capture.rgb" -f u8 -ar 31440 -ac 1 -i "$P/audio.u8" -vf scale=480:672:flags=neighbor -c:v libx264 -preset fast -crf 15 -pix_fmt yuv420p -c:a aac -shortest "$P/gameplay.mp4"
+            rm "$P/capture.rgb"
+          done
+          ffmpeg -v error -y -i out/VI/gameplay.mp4 -i out/A/gameplay.mp4 -i out/A1/gameplay.mp4 -filter_complex 'hstack=inputs=3[v]' -map '[v]' -map 0:a -c:v libx264 -crf 17 -c:a aac -shortest out/VI-A-A1.mp4
+          ffprobe -v error -show_format -show_streams -of json out/VI-A-A1.mp4 > out/ffprobe.json
+          cp lab/railway_a1/tables.inc lab/railway_a1/audit.py out/
+          cp lab/railway_a1/WRONG_TRACK_RAIL_A1_NTSC.bin out/
+          find out -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: railway-a1-targeted
+          path: |
+            out/
+            !out/**/capture.rgb
+      - name: Archive on A1 branch only
+        run: |
+          set -euxo pipefail
+          test "$GITHUB_REF" = refs/heads/experiment/railway-a1-micro-correction-20261204
+          mkdir -p lab/railway_a1/evidence
+          cp -a out/. lab/railway_a1/evidence/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab/railway_a1/evidence
+          git commit -m "Railway A1: preserve targeted native build and actual emulator evidence"
+          git push origin HEAD:refs/heads/experiment/railway-a1-micro-correction-20261204
