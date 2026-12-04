@@ -1,0 +1,26 @@
+{
+  "rom_bytes": 16384,
+  "mapper": "F6",
+  "region": "NTSC",
+  "cartridge_ram": 0,
+  "A_sha256": "6e215a26df58a719d1d6adad6e70ea3296c1cb0ae878eef1ff91d30cdbafb014",
+  "VI_sha256": "c1ae765c7845de9ca49aa15e2055ec4792e2c6890c772ba27282de52cd21a004",
+  "A1_sha256": "e51893e0d5fb920ac61fdbb8e6d038d89eadafcdab60ce6f31aaa1836457fac6",
+  "offset_decimal": 6717,
+  "offset_hex": "0x1A3D",
+  "bank": 1,
+  "bank_offset_hex": "0xA3D",
+  "table": "Rail1",
+  "row": 13,
+  "columns": [
+    8,
+    9
+  ],
+  "A_byte": "FF",
+  "A1_byte": "F3",
+  "VI_byte": "92",
+  "xor_mask": "0C",
+  "changed_bytes": 1,
+  "changed_bits": 2,
+  "source_token_changes": 1
+}
