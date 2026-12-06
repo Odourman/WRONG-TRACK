@@ -1,0 +1,65 @@
+name: Q2 experimental contract progression validation
+on:
+  push:
+    branches: [experiment/balance-progression-q2-20261206]
+    paths: ['.github/workflows/wt-balance-q2.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [visual-yellow, cautious, balance-expert, novice, stress, directed]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          test -x tools/dasm
+      - name: Reproduce exact experimental ROM
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          cp lab/balance_progression_q2/Q2/game.asm production/game.asm
+          cp lab/balance_progression_q2/Q2/game.asm src/main.asm
+          cp lab/balance_progression_q2/Q2/tables.inc production/tables.inc
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "4e4b43381982df2b7bb693f42c972afb9c512d56a07d35514b2a468d3ca208db  out/rom.bin" | sha256sum -c
+      - name: Build pinned project emulator instrumentation
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp lab/balance_progression_q2/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Actual emulator campaign
+        run: |
+          set -euxo pipefail
+          export WT_FORECAST=1
+          policy="${{ matrix.policy }}"
+          N=18750
+          if [ "$policy" = stress ]; then N=30000; fi
+          if [ "$policy" = directed ]; then N=2000; fi
+          if [ "$policy" = visual-yellow ] || [ "$policy" = directed ]; then
+            export WT_VIDEO="$PWD/out/capture.rgb" WT_AUDIO="$PWD/out/audio.u8"
+          fi
+          /tmp/wtprobe "$PWD/out/rom.bin" "$PWD/production/graphs.json" "$PWD/out" "$policy" "$N" | tee out/runtime.log
+          if [ -f out/capture.rgb ]; then
+            ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i out/capture.rgb -f u8 -ar 31440 -ac 1 -i out/audio.u8 -vf scale=480:672:flags=neighbor -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -shortest out/gameplay.mp4
+            rm out/capture.rgb
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q2-${{ matrix.policy }}
+          path: out/
