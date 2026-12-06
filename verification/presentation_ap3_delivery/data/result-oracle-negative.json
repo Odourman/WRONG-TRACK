@@ -1,0 +1,12 @@
+{
+  "actual_frame": 7661,
+  "score": 2220,
+  "best": 2220,
+  "actual_mismatches": 0,
+  "synthetic_deleted_cell": [
+    2,
+    5
+  ],
+  "mutated_copy_mismatches": 4,
+  "note": "Synthetic observation negative; no ROM modified, not emulator negative run."
+}

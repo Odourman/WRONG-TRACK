@@ -1,0 +1,37 @@
+{
+  "disposition": "PRESENTATION_VERIFICATION_PASS_WITH_LIMITATIONS",
+  "authority": "https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7466303225",
+  "frozen_ap3": "1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a",
+  "test_commit": "44857c80eaa967272011496f3bbda0e21411c966",
+  "run": 47715823786,
+  "drive_folder": "https://drive.google.com/drive/folders/1L9AgNXYstqy0Vnyx2_M6IopW4-7ogDL4",
+  "files": [
+    {
+      "name": "report",
+      "id": "15dcV2oscOVUNLFnyzi82O7feBZRiByeK",
+      "sha256": "85ac6cb3ef71ad47a0c75c0ba0f9ff6d77bd57fb12b5b09fb8ed2ada02cd7ecd"
+    },
+    {
+      "name": "complete independent evidence",
+      "id": "1KDz-KcZS8_D6E6gqrDpIqR0vZhxXSV6v",
+      "sha256": "c84f9d86ef3c5b5bfb23d5be1e8ea6f839e513dbd1194a7abfc5960856569ac2"
+    },
+    {
+      "name": "manifest",
+      "id": "1qSu5ds56twc27nvk5a9sqUduRu8eOby3",
+      "sha256": "91f044dbc032dd9e404e8154f73a007eb472a55ac05c78e773ee61ce368de1ce"
+    },
+    {
+      "name": "new actual synchronized TIA longplay",
+      "id": "1GfdQOCWr3y-ZHiQZod5vLPl2vX3Cly5b",
+      "sha256": "815bebc48a285939defe04d220f747dee3c82513f2f2bc2bf630d180b6c94a06"
+    },
+    {
+      "name": "unchanged verified player distribution",
+      "id": "1aCsukt_sVhPrSrBfON63rZaeI-0g_-nb",
+      "sha256": "fccb6001641300b449f5518ef88f456f392b722dea98201c0917f214d91fb460",
+      "git_blob": "e669013bcd7e4d976788350ee827fa9608eeeab6"
+    }
+  ],
+  "note": "All five permanent Drive objects read back using SHA-256 metadata, exact local match. Raw CI archives and large synchronized MP4 stored on Drive; immutable references in GitHub. No production changes, no release authorization."
+}

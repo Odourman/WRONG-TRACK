@@ -1,0 +1,2121 @@
+test,observed,expected,pass
+cold-bank0/before,0,0,true
+cold-bank0/title-bank,3,3,true
+cold-bank0/state,00 01 00 00 00 00 03 a5,00 01 00 00 00 00 03 a5,true
+cold-bank0/fire-start,1,1,true
+cold-bank0/play-bank,0,0,true
+cold-bank1/before,1,1,true
+cold-bank1/title-bank,3,3,true
+cold-bank1/state,00 01 00 00 00 00 03 a5,00 01 00 00 00 00 03 a5,true
+cold-bank1/fire-start,1,1,true
+cold-bank1/play-bank,0,0,true
+cold-bank2/before,2,2,true
+cold-bank2/title-bank,3,3,true
+cold-bank2/state,00 01 00 00 00 00 03 a5,00 01 00 00 00 00 03 a5,true
+cold-bank2/fire-start,1,1,true
+cold-bank2/play-bank,0,0,true
+cold-bank3/before,3,3,true
+cold-bank3/title-bank,3,3,true
+cold-bank3/state,00 01 00 00 00 00 03 a5,00 01 00 00 00 00 03 a5,true
+cold-bank3/fire-start,1,1,true
+cold-bank3/play-bank,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/score,10,10,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/best,10,10,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/decimal_flag,00 10,00 10,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best0/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/score,10,10,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/decimal_flag,00 10,00 10,true
+injected-delivery/bank0/riskfalse/cargo1/score0/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/score,109,109,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/best,109,109,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/decimal_flag,01 09,01 09,true
+injected-delivery/bank0/riskfalse/cargo1/score99/best99/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/score,110,110,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/best,110,110,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/decimal_flag,01 10,01 10,true
+injected-delivery/bank0/riskfalse/cargo1/score100/best100/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/score,1009,1009,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/best,1009,1009,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/decimal_flag,10 09,10 09,true
+injected-delivery/bank0/riskfalse/cargo1/score999/best999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/score,1010,1010,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/best,1010,1010,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/decimal_flag,10 10,10 10,true
+injected-delivery/bank0/riskfalse/cargo1/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo1/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo1/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/score,99,99,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/best,99,99,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/decimal_flag,00 99,00 99,true
+injected-delivery/bank0/riskfalse/cargo1/score89/best89/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/score,100,100,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/best,100,100,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/decimal_flag,01 00,01 00,true
+injected-delivery/bank0/riskfalse/cargo1/score90/best90/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/score,101,101,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/best,101,101,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/decimal_flag,01 01,01 01,true
+injected-delivery/bank0/riskfalse/cargo1/score91/best91/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/score,999,999,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/best,999,999,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/riskfalse/cargo1/score989/best989/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/score,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/best,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/riskfalse/cargo1/score990/best990/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/score,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/best,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/riskfalse/cargo1/score991/best991/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/score,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/best,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/riskfalse/cargo1/score9988/best9988/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo1/score9989/best9989/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo1/score9990/best9990/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/score,40,40,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/best,40,40,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/decimal_flag,00 40,00 40,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best0/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/score,40,40,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/decimal_flag,00 40,00 40,true
+injected-delivery/bank0/riskfalse/cargo2/score0/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/score,139,139,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/best,139,139,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/decimal_flag,01 39,01 39,true
+injected-delivery/bank0/riskfalse/cargo2/score99/best99/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/score,140,140,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/best,140,140,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/decimal_flag,01 40,01 40,true
+injected-delivery/bank0/riskfalse/cargo2/score100/best100/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/score,1039,1039,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/best,1039,1039,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/decimal_flag,10 39,10 39,true
+injected-delivery/bank0/riskfalse/cargo2/score999/best999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/score,1040,1040,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/best,1040,1040,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/decimal_flag,10 40,10 40,true
+injected-delivery/bank0/riskfalse/cargo2/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo2/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo2/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/score,99,99,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/best,99,99,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/decimal_flag,00 99,00 99,true
+injected-delivery/bank0/riskfalse/cargo2/score59/best59/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/score,100,100,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/best,100,100,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/decimal_flag,01 00,01 00,true
+injected-delivery/bank0/riskfalse/cargo2/score60/best60/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/score,101,101,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/best,101,101,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/decimal_flag,01 01,01 01,true
+injected-delivery/bank0/riskfalse/cargo2/score61/best61/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/score,999,999,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/best,999,999,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/riskfalse/cargo2/score959/best959/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/score,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/best,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/riskfalse/cargo2/score960/best960/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/score,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/best,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/riskfalse/cargo2/score961/best961/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/score,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/best,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/riskfalse/cargo2/score9958/best9958/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo2/score9959/best9959/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo2/score9960/best9960/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/score,90,90,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/best,90,90,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/decimal_flag,00 90,00 90,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best0/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/score,90,90,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/decimal_flag,00 90,00 90,true
+injected-delivery/bank0/riskfalse/cargo3/score0/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/score,189,189,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/best,189,189,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/decimal_flag,01 89,01 89,true
+injected-delivery/bank0/riskfalse/cargo3/score99/best99/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/score,190,190,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/best,190,190,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/decimal_flag,01 90,01 90,true
+injected-delivery/bank0/riskfalse/cargo3/score100/best100/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/score,1089,1089,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/best,1089,1089,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/decimal_flag,10 89,10 89,true
+injected-delivery/bank0/riskfalse/cargo3/score999/best999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/score,1090,1090,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/best,1090,1090,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/decimal_flag,10 90,10 90,true
+injected-delivery/bank0/riskfalse/cargo3/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo3/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo3/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/score,99,99,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/best,99,99,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/decimal_flag,00 99,00 99,true
+injected-delivery/bank0/riskfalse/cargo3/score9/best9/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/score,100,100,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/best,100,100,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/decimal_flag,01 00,01 00,true
+injected-delivery/bank0/riskfalse/cargo3/score10/best10/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/score,101,101,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/best,101,101,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/decimal_flag,01 01,01 01,true
+injected-delivery/bank0/riskfalse/cargo3/score11/best11/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/score,999,999,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/best,999,999,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/riskfalse/cargo3/score909/best909/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/score,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/best,1000,1000,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/riskfalse/cargo3/score910/best910/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/score,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/best,1001,1001,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/riskfalse/cargo3/score911/best911/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/score,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/best,9998,9998,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/riskfalse/cargo3/score9908/best9908/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo3/score9909/best9909/guard,165,165,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/score,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/best,9999,9999,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/cargo,0,0,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/delivery,1,1,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/riskfalse/cargo3/score9910/best9910/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/score,20,20,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/best,20,20,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/decimal_flag,00 20,00 20,true
+injected-delivery/bank0/risktrue/cargo1/score0/best0/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/score,20,20,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/decimal_flag,00 20,00 20,true
+injected-delivery/bank0/risktrue/cargo1/score0/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/score,119,119,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/best,119,119,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/decimal_flag,01 19,01 19,true
+injected-delivery/bank0/risktrue/cargo1/score99/best99/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/score,120,120,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/best,120,120,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/decimal_flag,01 20,01 20,true
+injected-delivery/bank0/risktrue/cargo1/score100/best100/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/score,1019,1019,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/best,1019,1019,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/decimal_flag,10 19,10 19,true
+injected-delivery/bank0/risktrue/cargo1/score999/best999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/score,1020,1020,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/best,1020,1020,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/decimal_flag,10 20,10 20,true
+injected-delivery/bank0/risktrue/cargo1/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo1/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo1/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/score,99,99,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/best,99,99,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/decimal_flag,00 99,00 99,true
+injected-delivery/bank0/risktrue/cargo1/score79/best79/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/score,100,100,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/best,100,100,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/decimal_flag,01 00,01 00,true
+injected-delivery/bank0/risktrue/cargo1/score80/best80/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/score,101,101,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/best,101,101,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/decimal_flag,01 01,01 01,true
+injected-delivery/bank0/risktrue/cargo1/score81/best81/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/score,999,999,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/best,999,999,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/risktrue/cargo1/score979/best979/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/score,1000,1000,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/best,1000,1000,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/risktrue/cargo1/score980/best980/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/score,1001,1001,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/best,1001,1001,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/risktrue/cargo1/score981/best981/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/score,9998,9998,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/best,9998,9998,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/risktrue/cargo1/score9978/best9978/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo1/score9979/best9979/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo1/score9980/best9980/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/score,60,60,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/best,60,60,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/decimal_flag,00 60,00 60,true
+injected-delivery/bank0/risktrue/cargo2/score0/best0/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/score,60,60,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/decimal_flag,00 60,00 60,true
+injected-delivery/bank0/risktrue/cargo2/score0/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/score,159,159,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/best,159,159,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/decimal_flag,01 59,01 59,true
+injected-delivery/bank0/risktrue/cargo2/score99/best99/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/score,160,160,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/best,160,160,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/decimal_flag,01 60,01 60,true
+injected-delivery/bank0/risktrue/cargo2/score100/best100/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/score,1059,1059,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/best,1059,1059,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/decimal_flag,10 59,10 59,true
+injected-delivery/bank0/risktrue/cargo2/score999/best999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/score,1060,1060,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/best,1060,1060,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/decimal_flag,10 60,10 60,true
+injected-delivery/bank0/risktrue/cargo2/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo2/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo2/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/score,99,99,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/best,99,99,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/decimal_flag,00 99,00 99,true
+injected-delivery/bank0/risktrue/cargo2/score39/best39/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/score,100,100,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/best,100,100,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/decimal_flag,01 00,01 00,true
+injected-delivery/bank0/risktrue/cargo2/score40/best40/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/score,101,101,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/best,101,101,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/decimal_flag,01 01,01 01,true
+injected-delivery/bank0/risktrue/cargo2/score41/best41/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/score,999,999,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/best,999,999,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/risktrue/cargo2/score939/best939/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/score,1000,1000,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/best,1000,1000,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/risktrue/cargo2/score940/best940/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/score,1001,1001,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/best,1001,1001,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/risktrue/cargo2/score941/best941/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/score,9998,9998,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/best,9998,9998,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/risktrue/cargo2/score9938/best9938/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo2/score9939/best9939/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo2/score9940/best9940/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/score,120,120,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/best,120,120,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/decimal_flag,01 20,01 20,true
+injected-delivery/bank0/risktrue/cargo3/score0/best0/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/score,120,120,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/decimal_flag,01 20,01 20,true
+injected-delivery/bank0/risktrue/cargo3/score0/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/score,219,219,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/best,219,219,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/decimal_flag,02 19,02 19,true
+injected-delivery/bank0/risktrue/cargo3/score99/best99/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/score,220,220,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/best,220,220,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/decimal_flag,02 20,02 20,true
+injected-delivery/bank0/risktrue/cargo3/score100/best100/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/score,1119,1119,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/best,1119,1119,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/decimal_flag,11 19,11 19,true
+injected-delivery/bank0/risktrue/cargo3/score999/best999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/score,1120,1120,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/best,1120,1120,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/decimal_flag,11 20,11 20,true
+injected-delivery/bank0/risktrue/cargo3/score1000/best1000/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo3/score9998/best9998/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo3/score9999/best9999/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/score,999,999,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/best,999,999,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/decimal_flag,09 99,09 99,true
+injected-delivery/bank0/risktrue/cargo3/score879/best879/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/score,1000,1000,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/best,1000,1000,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/decimal_flag,10 00,10 00,true
+injected-delivery/bank0/risktrue/cargo3/score880/best880/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/score,1001,1001,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/best,1001,1001,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/decimal_flag,10 01,10 01,true
+injected-delivery/bank0/risktrue/cargo3/score881/best881/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/score,9998,9998,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/best,9998,9998,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/decimal_flag,99 98,99 98,true
+injected-delivery/bank0/risktrue/cargo3/score9878/best9878/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo3/score9879/best9879/guard,165,165,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/score,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/best,9999,9999,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/cargo,0,0,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/delivery,1,1,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/decimal_flag,99 99,99 99,true
+injected-delivery/bank0/risktrue/cargo3/score9880/best9880/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/score,10,10,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/best,10,10,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/decimal_flag,00 10,00 10,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best0/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/score,10,10,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/decimal_flag,00 10,00 10,true
+injected-delivery/bank1/riskfalse/cargo1/score0/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/score,109,109,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/best,109,109,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/decimal_flag,01 09,01 09,true
+injected-delivery/bank1/riskfalse/cargo1/score99/best99/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/score,110,110,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/best,110,110,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/decimal_flag,01 10,01 10,true
+injected-delivery/bank1/riskfalse/cargo1/score100/best100/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/score,1009,1009,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/best,1009,1009,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/decimal_flag,10 09,10 09,true
+injected-delivery/bank1/riskfalse/cargo1/score999/best999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/score,1010,1010,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/best,1010,1010,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/decimal_flag,10 10,10 10,true
+injected-delivery/bank1/riskfalse/cargo1/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo1/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo1/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/score,99,99,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/best,99,99,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/decimal_flag,00 99,00 99,true
+injected-delivery/bank1/riskfalse/cargo1/score89/best89/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/score,100,100,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/best,100,100,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/decimal_flag,01 00,01 00,true
+injected-delivery/bank1/riskfalse/cargo1/score90/best90/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/score,101,101,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/best,101,101,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/decimal_flag,01 01,01 01,true
+injected-delivery/bank1/riskfalse/cargo1/score91/best91/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/score,999,999,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/best,999,999,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/riskfalse/cargo1/score989/best989/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/score,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/best,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/riskfalse/cargo1/score990/best990/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/score,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/best,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/riskfalse/cargo1/score991/best991/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/score,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/best,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/riskfalse/cargo1/score9988/best9988/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo1/score9989/best9989/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo1/score9990/best9990/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/score,40,40,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/best,40,40,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/decimal_flag,00 40,00 40,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best0/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/score,40,40,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/decimal_flag,00 40,00 40,true
+injected-delivery/bank1/riskfalse/cargo2/score0/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/score,139,139,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/best,139,139,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/decimal_flag,01 39,01 39,true
+injected-delivery/bank1/riskfalse/cargo2/score99/best99/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/score,140,140,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/best,140,140,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/decimal_flag,01 40,01 40,true
+injected-delivery/bank1/riskfalse/cargo2/score100/best100/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/score,1039,1039,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/best,1039,1039,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/decimal_flag,10 39,10 39,true
+injected-delivery/bank1/riskfalse/cargo2/score999/best999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/score,1040,1040,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/best,1040,1040,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/decimal_flag,10 40,10 40,true
+injected-delivery/bank1/riskfalse/cargo2/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo2/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo2/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/score,99,99,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/best,99,99,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/decimal_flag,00 99,00 99,true
+injected-delivery/bank1/riskfalse/cargo2/score59/best59/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/score,100,100,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/best,100,100,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/decimal_flag,01 00,01 00,true
+injected-delivery/bank1/riskfalse/cargo2/score60/best60/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/score,101,101,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/best,101,101,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/decimal_flag,01 01,01 01,true
+injected-delivery/bank1/riskfalse/cargo2/score61/best61/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/score,999,999,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/best,999,999,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/riskfalse/cargo2/score959/best959/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/score,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/best,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/riskfalse/cargo2/score960/best960/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/score,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/best,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/riskfalse/cargo2/score961/best961/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/score,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/best,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/riskfalse/cargo2/score9958/best9958/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo2/score9959/best9959/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo2/score9960/best9960/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/score,90,90,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/best,90,90,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/decimal_flag,00 90,00 90,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best0/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/score,90,90,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/decimal_flag,00 90,00 90,true
+injected-delivery/bank1/riskfalse/cargo3/score0/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/score,189,189,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/best,189,189,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/decimal_flag,01 89,01 89,true
+injected-delivery/bank1/riskfalse/cargo3/score99/best99/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/score,190,190,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/best,190,190,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/decimal_flag,01 90,01 90,true
+injected-delivery/bank1/riskfalse/cargo3/score100/best100/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/score,1089,1089,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/best,1089,1089,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/decimal_flag,10 89,10 89,true
+injected-delivery/bank1/riskfalse/cargo3/score999/best999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/score,1090,1090,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/best,1090,1090,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/decimal_flag,10 90,10 90,true
+injected-delivery/bank1/riskfalse/cargo3/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo3/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo3/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/score,99,99,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/best,99,99,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/decimal_flag,00 99,00 99,true
+injected-delivery/bank1/riskfalse/cargo3/score9/best9/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/score,100,100,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/best,100,100,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/decimal_flag,01 00,01 00,true
+injected-delivery/bank1/riskfalse/cargo3/score10/best10/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/score,101,101,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/best,101,101,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/decimal_flag,01 01,01 01,true
+injected-delivery/bank1/riskfalse/cargo3/score11/best11/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/score,999,999,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/best,999,999,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/riskfalse/cargo3/score909/best909/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/score,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/best,1000,1000,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/riskfalse/cargo3/score910/best910/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/score,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/best,1001,1001,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/riskfalse/cargo3/score911/best911/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/score,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/best,9998,9998,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/riskfalse/cargo3/score9908/best9908/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo3/score9909/best9909/guard,165,165,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/score,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/best,9999,9999,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/cargo,0,0,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/delivery,1,1,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/riskfalse/cargo3/score9910/best9910/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/score,20,20,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/best,20,20,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/decimal_flag,00 20,00 20,true
+injected-delivery/bank1/risktrue/cargo1/score0/best0/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/score,20,20,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/decimal_flag,00 20,00 20,true
+injected-delivery/bank1/risktrue/cargo1/score0/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/score,119,119,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/best,119,119,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/decimal_flag,01 19,01 19,true
+injected-delivery/bank1/risktrue/cargo1/score99/best99/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/score,120,120,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/best,120,120,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/decimal_flag,01 20,01 20,true
+injected-delivery/bank1/risktrue/cargo1/score100/best100/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/score,1019,1019,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/best,1019,1019,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/decimal_flag,10 19,10 19,true
+injected-delivery/bank1/risktrue/cargo1/score999/best999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/score,1020,1020,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/best,1020,1020,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/decimal_flag,10 20,10 20,true
+injected-delivery/bank1/risktrue/cargo1/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo1/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo1/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/score,99,99,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/best,99,99,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/decimal_flag,00 99,00 99,true
+injected-delivery/bank1/risktrue/cargo1/score79/best79/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/score,100,100,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/best,100,100,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/decimal_flag,01 00,01 00,true
+injected-delivery/bank1/risktrue/cargo1/score80/best80/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/score,101,101,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/best,101,101,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/decimal_flag,01 01,01 01,true
+injected-delivery/bank1/risktrue/cargo1/score81/best81/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/score,999,999,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/best,999,999,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/risktrue/cargo1/score979/best979/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/score,1000,1000,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/best,1000,1000,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/risktrue/cargo1/score980/best980/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/score,1001,1001,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/best,1001,1001,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/risktrue/cargo1/score981/best981/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/score,9998,9998,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/best,9998,9998,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/risktrue/cargo1/score9978/best9978/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo1/score9979/best9979/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo1/score9980/best9980/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/score,60,60,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/best,60,60,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/decimal_flag,00 60,00 60,true
+injected-delivery/bank1/risktrue/cargo2/score0/best0/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/score,60,60,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/decimal_flag,00 60,00 60,true
+injected-delivery/bank1/risktrue/cargo2/score0/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/score,159,159,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/best,159,159,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/decimal_flag,01 59,01 59,true
+injected-delivery/bank1/risktrue/cargo2/score99/best99/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/score,160,160,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/best,160,160,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/decimal_flag,01 60,01 60,true
+injected-delivery/bank1/risktrue/cargo2/score100/best100/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/score,1059,1059,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/best,1059,1059,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/decimal_flag,10 59,10 59,true
+injected-delivery/bank1/risktrue/cargo2/score999/best999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/score,1060,1060,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/best,1060,1060,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/decimal_flag,10 60,10 60,true
+injected-delivery/bank1/risktrue/cargo2/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo2/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo2/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/score,99,99,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/best,99,99,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/decimal_flag,00 99,00 99,true
+injected-delivery/bank1/risktrue/cargo2/score39/best39/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/score,100,100,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/best,100,100,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/decimal_flag,01 00,01 00,true
+injected-delivery/bank1/risktrue/cargo2/score40/best40/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/score,101,101,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/best,101,101,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/decimal_flag,01 01,01 01,true
+injected-delivery/bank1/risktrue/cargo2/score41/best41/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/score,999,999,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/best,999,999,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/risktrue/cargo2/score939/best939/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/score,1000,1000,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/best,1000,1000,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/risktrue/cargo2/score940/best940/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/score,1001,1001,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/best,1001,1001,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/risktrue/cargo2/score941/best941/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/score,9998,9998,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/best,9998,9998,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/risktrue/cargo2/score9938/best9938/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo2/score9939/best9939/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo2/score9940/best9940/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/score,120,120,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/best,120,120,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/decimal_flag,01 20,01 20,true
+injected-delivery/bank1/risktrue/cargo3/score0/best0/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/score,120,120,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/decimal_flag,01 20,01 20,true
+injected-delivery/bank1/risktrue/cargo3/score0/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/score,219,219,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/best,219,219,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/decimal_flag,02 19,02 19,true
+injected-delivery/bank1/risktrue/cargo3/score99/best99/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/score,220,220,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/best,220,220,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/decimal_flag,02 20,02 20,true
+injected-delivery/bank1/risktrue/cargo3/score100/best100/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/score,1119,1119,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/best,1119,1119,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/decimal_flag,11 19,11 19,true
+injected-delivery/bank1/risktrue/cargo3/score999/best999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/score,1120,1120,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/best,1120,1120,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/decimal_flag,11 20,11 20,true
+injected-delivery/bank1/risktrue/cargo3/score1000/best1000/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo3/score9998/best9998/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo3/score9999/best9999/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/score,999,999,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/best,999,999,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/decimal_flag,09 99,09 99,true
+injected-delivery/bank1/risktrue/cargo3/score879/best879/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/score,1000,1000,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/best,1000,1000,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/decimal_flag,10 00,10 00,true
+injected-delivery/bank1/risktrue/cargo3/score880/best880/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/score,1001,1001,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/best,1001,1001,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/decimal_flag,10 01,10 01,true
+injected-delivery/bank1/risktrue/cargo3/score881/best881/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/score,9998,9998,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/best,9998,9998,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/decimal_flag,99 98,99 98,true
+injected-delivery/bank1/risktrue/cargo3/score9878/best9878/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo3/score9879/best9879/guard,165,165,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/score,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/best,9999,9999,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/cargo,0,0,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/delivery,1,1,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/decimal_flag,99 99,99 99,true
+injected-delivery/bank1/risktrue/cargo3/score9880/best9880/guard,165,165,true
+injected-crash/bank0/index0/hazard2c/impact,00 00 01 18 01,00 00 01 18 01,true
+injected-crash/bank0/index0/hazard2c/pause23,23,23,true
+injected-crash/bank0/index0/hazard2c/frozen23,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause22,22,22,true
+injected-crash/bank0/index0/hazard2c/frozen22,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause21,21,21,true
+injected-crash/bank0/index0/hazard2c/frozen21,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause20,20,20,true
+injected-crash/bank0/index0/hazard2c/frozen20,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause19,19,19,true
+injected-crash/bank0/index0/hazard2c/frozen19,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause18,18,18,true
+injected-crash/bank0/index0/hazard2c/frozen18,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause17,17,17,true
+injected-crash/bank0/index0/hazard2c/frozen17,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause16,16,16,true
+injected-crash/bank0/index0/hazard2c/frozen16,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause15,15,15,true
+injected-crash/bank0/index0/hazard2c/frozen15,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause14,14,14,true
+injected-crash/bank0/index0/hazard2c/frozen14,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause13,13,13,true
+injected-crash/bank0/index0/hazard2c/frozen13,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause12,12,12,true
+injected-crash/bank0/index0/hazard2c/frozen12,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause11,11,11,true
+injected-crash/bank0/index0/hazard2c/frozen11,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause10,10,10,true
+injected-crash/bank0/index0/hazard2c/frozen10,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause09,9,9,true
+injected-crash/bank0/index0/hazard2c/frozen09,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause08,8,8,true
+injected-crash/bank0/index0/hazard2c/frozen08,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause07,7,7,true
+injected-crash/bank0/index0/hazard2c/frozen07,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause06,6,6,true
+injected-crash/bank0/index0/hazard2c/frozen06,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause05,5,5,true
+injected-crash/bank0/index0/hazard2c/frozen05,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause04,4,4,true
+injected-crash/bank0/index0/hazard2c/frozen04,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause03,3,3,true
+injected-crash/bank0/index0/hazard2c/frozen03,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause02,2,2,true
+injected-crash/bank0/index0/hazard2c/frozen02,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause01,1,1,true
+injected-crash/bank0/index0/hazard2c/frozen01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/pause00,0,0,true
+injected-crash/bank0/index0/hazard2c/frozen00,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index0/hazard2c/gameover-bank,2,2,true
+injected-crash/bank0/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index0/hazard2c/released,2,2,true
+injected-crash/bank0/index0/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index0/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank0/index0/hazard8a/impact,00 00 01 18 01,00 00 01 18 01,true
+injected-crash/bank0/index0/hazard8a/pause23,23,23,true
+injected-crash/bank0/index0/hazard8a/frozen23,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause22,22,22,true
+injected-crash/bank0/index0/hazard8a/frozen22,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause21,21,21,true
+injected-crash/bank0/index0/hazard8a/frozen21,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause20,20,20,true
+injected-crash/bank0/index0/hazard8a/frozen20,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause19,19,19,true
+injected-crash/bank0/index0/hazard8a/frozen19,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause18,18,18,true
+injected-crash/bank0/index0/hazard8a/frozen18,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause17,17,17,true
+injected-crash/bank0/index0/hazard8a/frozen17,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause16,16,16,true
+injected-crash/bank0/index0/hazard8a/frozen16,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause15,15,15,true
+injected-crash/bank0/index0/hazard8a/frozen15,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause14,14,14,true
+injected-crash/bank0/index0/hazard8a/frozen14,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause13,13,13,true
+injected-crash/bank0/index0/hazard8a/frozen13,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause12,12,12,true
+injected-crash/bank0/index0/hazard8a/frozen12,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause11,11,11,true
+injected-crash/bank0/index0/hazard8a/frozen11,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause10,10,10,true
+injected-crash/bank0/index0/hazard8a/frozen10,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause09,9,9,true
+injected-crash/bank0/index0/hazard8a/frozen09,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause08,8,8,true
+injected-crash/bank0/index0/hazard8a/frozen08,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause07,7,7,true
+injected-crash/bank0/index0/hazard8a/frozen07,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause06,6,6,true
+injected-crash/bank0/index0/hazard8a/frozen06,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause05,5,5,true
+injected-crash/bank0/index0/hazard8a/frozen05,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause04,4,4,true
+injected-crash/bank0/index0/hazard8a/frozen04,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause03,3,3,true
+injected-crash/bank0/index0/hazard8a/frozen03,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause02,2,2,true
+injected-crash/bank0/index0/hazard8a/frozen02,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause01,1,1,true
+injected-crash/bank0/index0/hazard8a/frozen01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/pause00,0,0,true
+injected-crash/bank0/index0/hazard8a/frozen00,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index0/hazard8a/gameover-bank,2,2,true
+injected-crash/bank0/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index0/hazard8a/released,2,2,true
+injected-crash/bank0/index0/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index0/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank0/index1/hazard2c/impact,00 00 02 18 01,00 00 02 18 01,true
+injected-crash/bank0/index1/hazard2c/pause23,23,23,true
+injected-crash/bank0/index1/hazard2c/frozen23,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause22,22,22,true
+injected-crash/bank0/index1/hazard2c/frozen22,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause21,21,21,true
+injected-crash/bank0/index1/hazard2c/frozen21,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause20,20,20,true
+injected-crash/bank0/index1/hazard2c/frozen20,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause19,19,19,true
+injected-crash/bank0/index1/hazard2c/frozen19,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause18,18,18,true
+injected-crash/bank0/index1/hazard2c/frozen18,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause17,17,17,true
+injected-crash/bank0/index1/hazard2c/frozen17,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause16,16,16,true
+injected-crash/bank0/index1/hazard2c/frozen16,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause15,15,15,true
+injected-crash/bank0/index1/hazard2c/frozen15,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause14,14,14,true
+injected-crash/bank0/index1/hazard2c/frozen14,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause13,13,13,true
+injected-crash/bank0/index1/hazard2c/frozen13,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause12,12,12,true
+injected-crash/bank0/index1/hazard2c/frozen12,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause11,11,11,true
+injected-crash/bank0/index1/hazard2c/frozen11,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause10,10,10,true
+injected-crash/bank0/index1/hazard2c/frozen10,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause09,9,9,true
+injected-crash/bank0/index1/hazard2c/frozen09,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause08,8,8,true
+injected-crash/bank0/index1/hazard2c/frozen08,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause07,7,7,true
+injected-crash/bank0/index1/hazard2c/frozen07,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause06,6,6,true
+injected-crash/bank0/index1/hazard2c/frozen06,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause05,5,5,true
+injected-crash/bank0/index1/hazard2c/frozen05,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause04,4,4,true
+injected-crash/bank0/index1/hazard2c/frozen04,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause03,3,3,true
+injected-crash/bank0/index1/hazard2c/frozen03,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause02,2,2,true
+injected-crash/bank0/index1/hazard2c/frozen02,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause01,1,1,true
+injected-crash/bank0/index1/hazard2c/frozen01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/pause00,0,0,true
+injected-crash/bank0/index1/hazard2c/frozen00,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index1/hazard2c/gameover-bank,2,2,true
+injected-crash/bank0/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index1/hazard2c/released,2,2,true
+injected-crash/bank0/index1/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index1/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank0/index1/hazard8a/impact,00 00 02 18 01,00 00 02 18 01,true
+injected-crash/bank0/index1/hazard8a/pause23,23,23,true
+injected-crash/bank0/index1/hazard8a/frozen23,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause22,22,22,true
+injected-crash/bank0/index1/hazard8a/frozen22,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause21,21,21,true
+injected-crash/bank0/index1/hazard8a/frozen21,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause20,20,20,true
+injected-crash/bank0/index1/hazard8a/frozen20,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause19,19,19,true
+injected-crash/bank0/index1/hazard8a/frozen19,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause18,18,18,true
+injected-crash/bank0/index1/hazard8a/frozen18,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause17,17,17,true
+injected-crash/bank0/index1/hazard8a/frozen17,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause16,16,16,true
+injected-crash/bank0/index1/hazard8a/frozen16,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause15,15,15,true
+injected-crash/bank0/index1/hazard8a/frozen15,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause14,14,14,true
+injected-crash/bank0/index1/hazard8a/frozen14,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause13,13,13,true
+injected-crash/bank0/index1/hazard8a/frozen13,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause12,12,12,true
+injected-crash/bank0/index1/hazard8a/frozen12,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause11,11,11,true
+injected-crash/bank0/index1/hazard8a/frozen11,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause10,10,10,true
+injected-crash/bank0/index1/hazard8a/frozen10,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause09,9,9,true
+injected-crash/bank0/index1/hazard8a/frozen09,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause08,8,8,true
+injected-crash/bank0/index1/hazard8a/frozen08,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause07,7,7,true
+injected-crash/bank0/index1/hazard8a/frozen07,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause06,6,6,true
+injected-crash/bank0/index1/hazard8a/frozen06,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause05,5,5,true
+injected-crash/bank0/index1/hazard8a/frozen05,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause04,4,4,true
+injected-crash/bank0/index1/hazard8a/frozen04,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause03,3,3,true
+injected-crash/bank0/index1/hazard8a/frozen03,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause02,2,2,true
+injected-crash/bank0/index1/hazard8a/frozen02,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause01,1,1,true
+injected-crash/bank0/index1/hazard8a/frozen01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/pause00,0,0,true
+injected-crash/bank0/index1/hazard8a/frozen00,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index1/hazard8a/gameover-bank,2,2,true
+injected-crash/bank0/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index1/hazard8a/released,2,2,true
+injected-crash/bank0/index1/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index1/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank0/index2/hazard2c/impact,00 00 03 18 01,00 00 03 18 01,true
+injected-crash/bank0/index2/hazard2c/pause23,23,23,true
+injected-crash/bank0/index2/hazard2c/frozen23,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause22,22,22,true
+injected-crash/bank0/index2/hazard2c/frozen22,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause21,21,21,true
+injected-crash/bank0/index2/hazard2c/frozen21,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause20,20,20,true
+injected-crash/bank0/index2/hazard2c/frozen20,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause19,19,19,true
+injected-crash/bank0/index2/hazard2c/frozen19,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause18,18,18,true
+injected-crash/bank0/index2/hazard2c/frozen18,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause17,17,17,true
+injected-crash/bank0/index2/hazard2c/frozen17,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause16,16,16,true
+injected-crash/bank0/index2/hazard2c/frozen16,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause15,15,15,true
+injected-crash/bank0/index2/hazard2c/frozen15,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause14,14,14,true
+injected-crash/bank0/index2/hazard2c/frozen14,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause13,13,13,true
+injected-crash/bank0/index2/hazard2c/frozen13,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause12,12,12,true
+injected-crash/bank0/index2/hazard2c/frozen12,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause11,11,11,true
+injected-crash/bank0/index2/hazard2c/frozen11,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause10,10,10,true
+injected-crash/bank0/index2/hazard2c/frozen10,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause09,9,9,true
+injected-crash/bank0/index2/hazard2c/frozen09,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause08,8,8,true
+injected-crash/bank0/index2/hazard2c/frozen08,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause07,7,7,true
+injected-crash/bank0/index2/hazard2c/frozen07,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause06,6,6,true
+injected-crash/bank0/index2/hazard2c/frozen06,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause05,5,5,true
+injected-crash/bank0/index2/hazard2c/frozen05,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause04,4,4,true
+injected-crash/bank0/index2/hazard2c/frozen04,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause03,3,3,true
+injected-crash/bank0/index2/hazard2c/frozen03,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause02,2,2,true
+injected-crash/bank0/index2/hazard2c/frozen02,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause01,1,1,true
+injected-crash/bank0/index2/hazard2c/frozen01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/pause00,0,0,true
+injected-crash/bank0/index2/hazard2c/frozen00,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index2/hazard2c/gameover-bank,2,2,true
+injected-crash/bank0/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index2/hazard2c/released,2,2,true
+injected-crash/bank0/index2/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index2/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank0/index2/hazard8a/impact,00 00 03 18 01,00 00 03 18 01,true
+injected-crash/bank0/index2/hazard8a/pause23,23,23,true
+injected-crash/bank0/index2/hazard8a/frozen23,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause22,22,22,true
+injected-crash/bank0/index2/hazard8a/frozen22,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause21,21,21,true
+injected-crash/bank0/index2/hazard8a/frozen21,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause20,20,20,true
+injected-crash/bank0/index2/hazard8a/frozen20,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause19,19,19,true
+injected-crash/bank0/index2/hazard8a/frozen19,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause18,18,18,true
+injected-crash/bank0/index2/hazard8a/frozen18,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause17,17,17,true
+injected-crash/bank0/index2/hazard8a/frozen17,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause16,16,16,true
+injected-crash/bank0/index2/hazard8a/frozen16,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause15,15,15,true
+injected-crash/bank0/index2/hazard8a/frozen15,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause14,14,14,true
+injected-crash/bank0/index2/hazard8a/frozen14,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause13,13,13,true
+injected-crash/bank0/index2/hazard8a/frozen13,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause12,12,12,true
+injected-crash/bank0/index2/hazard8a/frozen12,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause11,11,11,true
+injected-crash/bank0/index2/hazard8a/frozen11,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause10,10,10,true
+injected-crash/bank0/index2/hazard8a/frozen10,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause09,9,9,true
+injected-crash/bank0/index2/hazard8a/frozen09,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause08,8,8,true
+injected-crash/bank0/index2/hazard8a/frozen08,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause07,7,7,true
+injected-crash/bank0/index2/hazard8a/frozen07,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause06,6,6,true
+injected-crash/bank0/index2/hazard8a/frozen06,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause05,5,5,true
+injected-crash/bank0/index2/hazard8a/frozen05,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause04,4,4,true
+injected-crash/bank0/index2/hazard8a/frozen04,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause03,3,3,true
+injected-crash/bank0/index2/hazard8a/frozen03,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause02,2,2,true
+injected-crash/bank0/index2/hazard8a/frozen02,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause01,1,1,true
+injected-crash/bank0/index2/hazard8a/frozen01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/pause00,0,0,true
+injected-crash/bank0/index2/hazard8a/frozen00,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index2/hazard8a/gameover-bank,2,2,true
+injected-crash/bank0/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index2/hazard8a/released,2,2,true
+injected-crash/bank0/index2/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index2/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank0/index3/hazard2c/impact,00 00 04 18 01,00 00 04 18 01,true
+injected-crash/bank0/index3/hazard2c/pause23,23,23,true
+injected-crash/bank0/index3/hazard2c/frozen23,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause22,22,22,true
+injected-crash/bank0/index3/hazard2c/frozen22,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause21,21,21,true
+injected-crash/bank0/index3/hazard2c/frozen21,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause20,20,20,true
+injected-crash/bank0/index3/hazard2c/frozen20,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause19,19,19,true
+injected-crash/bank0/index3/hazard2c/frozen19,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause18,18,18,true
+injected-crash/bank0/index3/hazard2c/frozen18,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause17,17,17,true
+injected-crash/bank0/index3/hazard2c/frozen17,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause16,16,16,true
+injected-crash/bank0/index3/hazard2c/frozen16,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause15,15,15,true
+injected-crash/bank0/index3/hazard2c/frozen15,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause14,14,14,true
+injected-crash/bank0/index3/hazard2c/frozen14,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause13,13,13,true
+injected-crash/bank0/index3/hazard2c/frozen13,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause12,12,12,true
+injected-crash/bank0/index3/hazard2c/frozen12,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause11,11,11,true
+injected-crash/bank0/index3/hazard2c/frozen11,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause10,10,10,true
+injected-crash/bank0/index3/hazard2c/frozen10,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause09,9,9,true
+injected-crash/bank0/index3/hazard2c/frozen09,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause08,8,8,true
+injected-crash/bank0/index3/hazard2c/frozen08,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause07,7,7,true
+injected-crash/bank0/index3/hazard2c/frozen07,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause06,6,6,true
+injected-crash/bank0/index3/hazard2c/frozen06,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause05,5,5,true
+injected-crash/bank0/index3/hazard2c/frozen05,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause04,4,4,true
+injected-crash/bank0/index3/hazard2c/frozen04,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause03,3,3,true
+injected-crash/bank0/index3/hazard2c/frozen03,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause02,2,2,true
+injected-crash/bank0/index3/hazard2c/frozen02,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause01,1,1,true
+injected-crash/bank0/index3/hazard2c/frozen01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/pause00,0,0,true
+injected-crash/bank0/index3/hazard2c/frozen00,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 01 01,true
+injected-crash/bank0/index3/hazard2c/gameover-bank,2,2,true
+injected-crash/bank0/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank0/index3/hazard2c/released,2,2,true
+injected-crash/bank0/index3/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index3/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank0/index3/hazard8a/impact,00 00 04 18 01,00 00 04 18 01,true
+injected-crash/bank0/index3/hazard8a/pause23,23,23,true
+injected-crash/bank0/index3/hazard8a/frozen23,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause22,22,22,true
+injected-crash/bank0/index3/hazard8a/frozen22,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause21,21,21,true
+injected-crash/bank0/index3/hazard8a/frozen21,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause20,20,20,true
+injected-crash/bank0/index3/hazard8a/frozen20,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause19,19,19,true
+injected-crash/bank0/index3/hazard8a/frozen19,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause18,18,18,true
+injected-crash/bank0/index3/hazard8a/frozen18,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause17,17,17,true
+injected-crash/bank0/index3/hazard8a/frozen17,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause16,16,16,true
+injected-crash/bank0/index3/hazard8a/frozen16,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause15,15,15,true
+injected-crash/bank0/index3/hazard8a/frozen15,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause14,14,14,true
+injected-crash/bank0/index3/hazard8a/frozen14,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause13,13,13,true
+injected-crash/bank0/index3/hazard8a/frozen13,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause12,12,12,true
+injected-crash/bank0/index3/hazard8a/frozen12,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause11,11,11,true
+injected-crash/bank0/index3/hazard8a/frozen11,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause10,10,10,true
+injected-crash/bank0/index3/hazard8a/frozen10,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause09,9,9,true
+injected-crash/bank0/index3/hazard8a/frozen09,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause08,8,8,true
+injected-crash/bank0/index3/hazard8a/frozen08,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause07,7,7,true
+injected-crash/bank0/index3/hazard8a/frozen07,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause06,6,6,true
+injected-crash/bank0/index3/hazard8a/frozen06,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause05,5,5,true
+injected-crash/bank0/index3/hazard8a/frozen05,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause04,4,4,true
+injected-crash/bank0/index3/hazard8a/frozen04,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause03,3,3,true
+injected-crash/bank0/index3/hazard8a/frozen03,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause02,2,2,true
+injected-crash/bank0/index3/hazard8a/frozen02,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause01,1,1,true
+injected-crash/bank0/index3/hazard8a/frozen01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/pause00,0,0,true
+injected-crash/bank0/index3/hazard8a/frozen00,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 01 01,true
+injected-crash/bank0/index3/hazard8a/gameover-bank,2,2,true
+injected-crash/bank0/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank0/index3/hazard8a/released,2,2,true
+injected-crash/bank0/index3/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank0/index3/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank1/index0/hazard2c/impact,00 00 01 18 01,00 00 01 18 01,true
+injected-crash/bank1/index0/hazard2c/pause23,23,23,true
+injected-crash/bank1/index0/hazard2c/frozen23,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause22,22,22,true
+injected-crash/bank1/index0/hazard2c/frozen22,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause21,21,21,true
+injected-crash/bank1/index0/hazard2c/frozen21,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause20,20,20,true
+injected-crash/bank1/index0/hazard2c/frozen20,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause19,19,19,true
+injected-crash/bank1/index0/hazard2c/frozen19,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause18,18,18,true
+injected-crash/bank1/index0/hazard2c/frozen18,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause17,17,17,true
+injected-crash/bank1/index0/hazard2c/frozen17,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause16,16,16,true
+injected-crash/bank1/index0/hazard2c/frozen16,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause15,15,15,true
+injected-crash/bank1/index0/hazard2c/frozen15,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause14,14,14,true
+injected-crash/bank1/index0/hazard2c/frozen14,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause13,13,13,true
+injected-crash/bank1/index0/hazard2c/frozen13,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause12,12,12,true
+injected-crash/bank1/index0/hazard2c/frozen12,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause11,11,11,true
+injected-crash/bank1/index0/hazard2c/frozen11,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause10,10,10,true
+injected-crash/bank1/index0/hazard2c/frozen10,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause09,9,9,true
+injected-crash/bank1/index0/hazard2c/frozen09,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause08,8,8,true
+injected-crash/bank1/index0/hazard2c/frozen08,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause07,7,7,true
+injected-crash/bank1/index0/hazard2c/frozen07,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause06,6,6,true
+injected-crash/bank1/index0/hazard2c/frozen06,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause05,5,5,true
+injected-crash/bank1/index0/hazard2c/frozen05,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause04,4,4,true
+injected-crash/bank1/index0/hazard2c/frozen04,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause03,3,3,true
+injected-crash/bank1/index0/hazard2c/frozen03,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause02,2,2,true
+injected-crash/bank1/index0/hazard2c/frozen02,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause01,1,1,true
+injected-crash/bank1/index0/hazard2c/frozen01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/pause00,0,0,true
+injected-crash/bank1/index0/hazard2c/frozen00,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,2c 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index0/hazard2c/gameover-bank,2,2,true
+injected-crash/bank1/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index0/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index0/hazard2c/released,2,2,true
+injected-crash/bank1/index0/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index0/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank1/index0/hazard8a/impact,00 00 01 18 01,00 00 01 18 01,true
+injected-crash/bank1/index0/hazard8a/pause23,23,23,true
+injected-crash/bank1/index0/hazard8a/frozen23,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause22,22,22,true
+injected-crash/bank1/index0/hazard8a/frozen22,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause21,21,21,true
+injected-crash/bank1/index0/hazard8a/frozen21,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause20,20,20,true
+injected-crash/bank1/index0/hazard8a/frozen20,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause19,19,19,true
+injected-crash/bank1/index0/hazard8a/frozen19,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause18,18,18,true
+injected-crash/bank1/index0/hazard8a/frozen18,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause17,17,17,true
+injected-crash/bank1/index0/hazard8a/frozen17,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause16,16,16,true
+injected-crash/bank1/index0/hazard8a/frozen16,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause15,15,15,true
+injected-crash/bank1/index0/hazard8a/frozen15,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause14,14,14,true
+injected-crash/bank1/index0/hazard8a/frozen14,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause13,13,13,true
+injected-crash/bank1/index0/hazard8a/frozen13,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause12,12,12,true
+injected-crash/bank1/index0/hazard8a/frozen12,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause11,11,11,true
+injected-crash/bank1/index0/hazard8a/frozen11,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause10,10,10,true
+injected-crash/bank1/index0/hazard8a/frozen10,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause09,9,9,true
+injected-crash/bank1/index0/hazard8a/frozen09,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause08,8,8,true
+injected-crash/bank1/index0/hazard8a/frozen08,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause07,7,7,true
+injected-crash/bank1/index0/hazard8a/frozen07,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause06,6,6,true
+injected-crash/bank1/index0/hazard8a/frozen06,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause05,5,5,true
+injected-crash/bank1/index0/hazard8a/frozen05,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause04,4,4,true
+injected-crash/bank1/index0/hazard8a/frozen04,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause03,3,3,true
+injected-crash/bank1/index0/hazard8a/frozen03,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause02,2,2,true
+injected-crash/bank1/index0/hazard8a/frozen02,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause01,1,1,true
+injected-crash/bank1/index0/hazard8a/frozen01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/pause00,0,0,true
+injected-crash/bank1/index0/hazard8a/frozen00,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,8a 22 32 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index0/hazard8a/gameover-bank,2,2,true
+injected-crash/bank1/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index0/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index0/hazard8a/released,2,2,true
+injected-crash/bank1/index0/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index0/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank1/index1/hazard2c/impact,00 00 02 18 01,00 00 02 18 01,true
+injected-crash/bank1/index1/hazard2c/pause23,23,23,true
+injected-crash/bank1/index1/hazard2c/frozen23,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause22,22,22,true
+injected-crash/bank1/index1/hazard2c/frozen22,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause21,21,21,true
+injected-crash/bank1/index1/hazard2c/frozen21,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause20,20,20,true
+injected-crash/bank1/index1/hazard2c/frozen20,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause19,19,19,true
+injected-crash/bank1/index1/hazard2c/frozen19,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause18,18,18,true
+injected-crash/bank1/index1/hazard2c/frozen18,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause17,17,17,true
+injected-crash/bank1/index1/hazard2c/frozen17,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause16,16,16,true
+injected-crash/bank1/index1/hazard2c/frozen16,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause15,15,15,true
+injected-crash/bank1/index1/hazard2c/frozen15,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause14,14,14,true
+injected-crash/bank1/index1/hazard2c/frozen14,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause13,13,13,true
+injected-crash/bank1/index1/hazard2c/frozen13,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause12,12,12,true
+injected-crash/bank1/index1/hazard2c/frozen12,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause11,11,11,true
+injected-crash/bank1/index1/hazard2c/frozen11,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause10,10,10,true
+injected-crash/bank1/index1/hazard2c/frozen10,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause09,9,9,true
+injected-crash/bank1/index1/hazard2c/frozen09,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause08,8,8,true
+injected-crash/bank1/index1/hazard2c/frozen08,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause07,7,7,true
+injected-crash/bank1/index1/hazard2c/frozen07,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause06,6,6,true
+injected-crash/bank1/index1/hazard2c/frozen06,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause05,5,5,true
+injected-crash/bank1/index1/hazard2c/frozen05,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause04,4,4,true
+injected-crash/bank1/index1/hazard2c/frozen04,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause03,3,3,true
+injected-crash/bank1/index1/hazard2c/frozen03,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause02,2,2,true
+injected-crash/bank1/index1/hazard2c/frozen02,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause01,1,1,true
+injected-crash/bank1/index1/hazard2c/frozen01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/pause00,0,0,true
+injected-crash/bank1/index1/hazard2c/frozen00,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 2c 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index1/hazard2c/gameover-bank,2,2,true
+injected-crash/bank1/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index1/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index1/hazard2c/released,2,2,true
+injected-crash/bank1/index1/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index1/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank1/index1/hazard8a/impact,00 00 02 18 01,00 00 02 18 01,true
+injected-crash/bank1/index1/hazard8a/pause23,23,23,true
+injected-crash/bank1/index1/hazard8a/frozen23,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause22,22,22,true
+injected-crash/bank1/index1/hazard8a/frozen22,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause21,21,21,true
+injected-crash/bank1/index1/hazard8a/frozen21,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause20,20,20,true
+injected-crash/bank1/index1/hazard8a/frozen20,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause19,19,19,true
+injected-crash/bank1/index1/hazard8a/frozen19,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause18,18,18,true
+injected-crash/bank1/index1/hazard8a/frozen18,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause17,17,17,true
+injected-crash/bank1/index1/hazard8a/frozen17,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause16,16,16,true
+injected-crash/bank1/index1/hazard8a/frozen16,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause15,15,15,true
+injected-crash/bank1/index1/hazard8a/frozen15,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause14,14,14,true
+injected-crash/bank1/index1/hazard8a/frozen14,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause13,13,13,true
+injected-crash/bank1/index1/hazard8a/frozen13,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause12,12,12,true
+injected-crash/bank1/index1/hazard8a/frozen12,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause11,11,11,true
+injected-crash/bank1/index1/hazard8a/frozen11,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause10,10,10,true
+injected-crash/bank1/index1/hazard8a/frozen10,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause09,9,9,true
+injected-crash/bank1/index1/hazard8a/frozen09,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause08,8,8,true
+injected-crash/bank1/index1/hazard8a/frozen08,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause07,7,7,true
+injected-crash/bank1/index1/hazard8a/frozen07,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause06,6,6,true
+injected-crash/bank1/index1/hazard8a/frozen06,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause05,5,5,true
+injected-crash/bank1/index1/hazard8a/frozen05,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause04,4,4,true
+injected-crash/bank1/index1/hazard8a/frozen04,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause03,3,3,true
+injected-crash/bank1/index1/hazard8a/frozen03,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause02,2,2,true
+injected-crash/bank1/index1/hazard8a/frozen02,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause01,1,1,true
+injected-crash/bank1/index1/hazard8a/frozen01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/pause00,0,0,true
+injected-crash/bank1/index1/hazard8a/frozen00,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 8a 42 52 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index1/hazard8a/gameover-bank,2,2,true
+injected-crash/bank1/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index1/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index1/hazard8a/released,2,2,true
+injected-crash/bank1/index1/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index1/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank1/index2/hazard2c/impact,00 00 03 18 01,00 00 03 18 01,true
+injected-crash/bank1/index2/hazard2c/pause23,23,23,true
+injected-crash/bank1/index2/hazard2c/frozen23,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause22,22,22,true
+injected-crash/bank1/index2/hazard2c/frozen22,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause21,21,21,true
+injected-crash/bank1/index2/hazard2c/frozen21,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause20,20,20,true
+injected-crash/bank1/index2/hazard2c/frozen20,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause19,19,19,true
+injected-crash/bank1/index2/hazard2c/frozen19,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause18,18,18,true
+injected-crash/bank1/index2/hazard2c/frozen18,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause17,17,17,true
+injected-crash/bank1/index2/hazard2c/frozen17,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause16,16,16,true
+injected-crash/bank1/index2/hazard2c/frozen16,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause15,15,15,true
+injected-crash/bank1/index2/hazard2c/frozen15,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause14,14,14,true
+injected-crash/bank1/index2/hazard2c/frozen14,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause13,13,13,true
+injected-crash/bank1/index2/hazard2c/frozen13,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause12,12,12,true
+injected-crash/bank1/index2/hazard2c/frozen12,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause11,11,11,true
+injected-crash/bank1/index2/hazard2c/frozen11,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause10,10,10,true
+injected-crash/bank1/index2/hazard2c/frozen10,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause09,9,9,true
+injected-crash/bank1/index2/hazard2c/frozen09,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause08,8,8,true
+injected-crash/bank1/index2/hazard2c/frozen08,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause07,7,7,true
+injected-crash/bank1/index2/hazard2c/frozen07,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause06,6,6,true
+injected-crash/bank1/index2/hazard2c/frozen06,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause05,5,5,true
+injected-crash/bank1/index2/hazard2c/frozen05,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause04,4,4,true
+injected-crash/bank1/index2/hazard2c/frozen04,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause03,3,3,true
+injected-crash/bank1/index2/hazard2c/frozen03,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause02,2,2,true
+injected-crash/bank1/index2/hazard2c/frozen02,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause01,1,1,true
+injected-crash/bank1/index2/hazard2c/frozen01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/pause00,0,0,true
+injected-crash/bank1/index2/hazard2c/frozen00,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 2c 62 72 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index2/hazard2c/gameover-bank,2,2,true
+injected-crash/bank1/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index2/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index2/hazard2c/released,2,2,true
+injected-crash/bank1/index2/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index2/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank1/index2/hazard8a/impact,00 00 03 18 01,00 00 03 18 01,true
+injected-crash/bank1/index2/hazard8a/pause23,23,23,true
+injected-crash/bank1/index2/hazard8a/frozen23,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause22,22,22,true
+injected-crash/bank1/index2/hazard8a/frozen22,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause21,21,21,true
+injected-crash/bank1/index2/hazard8a/frozen21,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause20,20,20,true
+injected-crash/bank1/index2/hazard8a/frozen20,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause19,19,19,true
+injected-crash/bank1/index2/hazard8a/frozen19,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause18,18,18,true
+injected-crash/bank1/index2/hazard8a/frozen18,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause17,17,17,true
+injected-crash/bank1/index2/hazard8a/frozen17,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause16,16,16,true
+injected-crash/bank1/index2/hazard8a/frozen16,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause15,15,15,true
+injected-crash/bank1/index2/hazard8a/frozen15,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause14,14,14,true
+injected-crash/bank1/index2/hazard8a/frozen14,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause13,13,13,true
+injected-crash/bank1/index2/hazard8a/frozen13,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause12,12,12,true
+injected-crash/bank1/index2/hazard8a/frozen12,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause11,11,11,true
+injected-crash/bank1/index2/hazard8a/frozen11,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause10,10,10,true
+injected-crash/bank1/index2/hazard8a/frozen10,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause09,9,9,true
+injected-crash/bank1/index2/hazard8a/frozen09,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause08,8,8,true
+injected-crash/bank1/index2/hazard8a/frozen08,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause07,7,7,true
+injected-crash/bank1/index2/hazard8a/frozen07,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause06,6,6,true
+injected-crash/bank1/index2/hazard8a/frozen06,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause05,5,5,true
+injected-crash/bank1/index2/hazard8a/frozen05,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause04,4,4,true
+injected-crash/bank1/index2/hazard8a/frozen04,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause03,3,3,true
+injected-crash/bank1/index2/hazard8a/frozen03,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause02,2,2,true
+injected-crash/bank1/index2/hazard8a/frozen02,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause01,1,1,true
+injected-crash/bank1/index2/hazard8a/frozen01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/pause00,0,0,true
+injected-crash/bank1/index2/hazard8a/frozen00,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 8a 62 72 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index2/hazard8a/gameover-bank,2,2,true
+injected-crash/bank1/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index2/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index2/hazard8a/released,2,2,true
+injected-crash/bank1/index2/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index2/hazard8a/record-preserved,5678,5678,true
+injected-crash/bank1/index3/hazard2c/impact,00 00 04 18 01,00 00 04 18 01,true
+injected-crash/bank1/index3/hazard2c/pause23,23,23,true
+injected-crash/bank1/index3/hazard2c/frozen23,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause22,22,22,true
+injected-crash/bank1/index3/hazard2c/frozen22,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause21,21,21,true
+injected-crash/bank1/index3/hazard2c/frozen21,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause20,20,20,true
+injected-crash/bank1/index3/hazard2c/frozen20,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause19,19,19,true
+injected-crash/bank1/index3/hazard2c/frozen19,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause18,18,18,true
+injected-crash/bank1/index3/hazard2c/frozen18,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause17,17,17,true
+injected-crash/bank1/index3/hazard2c/frozen17,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause16,16,16,true
+injected-crash/bank1/index3/hazard2c/frozen16,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause15,15,15,true
+injected-crash/bank1/index3/hazard2c/frozen15,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause14,14,14,true
+injected-crash/bank1/index3/hazard2c/frozen14,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause13,13,13,true
+injected-crash/bank1/index3/hazard2c/frozen13,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause12,12,12,true
+injected-crash/bank1/index3/hazard2c/frozen12,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause11,11,11,true
+injected-crash/bank1/index3/hazard2c/frozen11,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause10,10,10,true
+injected-crash/bank1/index3/hazard2c/frozen10,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause09,9,9,true
+injected-crash/bank1/index3/hazard2c/frozen09,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause08,8,8,true
+injected-crash/bank1/index3/hazard2c/frozen08,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause07,7,7,true
+injected-crash/bank1/index3/hazard2c/frozen07,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause06,6,6,true
+injected-crash/bank1/index3/hazard2c/frozen06,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause05,5,5,true
+injected-crash/bank1/index3/hazard2c/frozen05,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause04,4,4,true
+injected-crash/bank1/index3/hazard2c/frozen04,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause03,3,3,true
+injected-crash/bank1/index3/hazard2c/frozen03,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause02,2,2,true
+injected-crash/bank1/index3/hazard2c/frozen02,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause01,1,1,true
+injected-crash/bank1/index3/hazard2c/frozen01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/pause00,0,0,true
+injected-crash/bank1/index3/hazard2c/frozen00,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,23 22 32 42 52 62 2c 24 01 5b 40 34 12 78 56 18 00 00 64 07 00 02 01,true
+injected-crash/bank1/index3/hazard2c/gameover-bank,2,2,true
+injected-crash/bank1/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index3/hazard2c/held-fire,2,2,true
+injected-crash/bank1/index3/hazard2c/released,2,2,true
+injected-crash/bank1/index3/hazard2c/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index3/hazard2c/record-preserved,5678,5678,true
+injected-crash/bank1/index3/hazard8a/impact,00 00 04 18 01,00 00 04 18 01,true
+injected-crash/bank1/index3/hazard8a/pause23,23,23,true
+injected-crash/bank1/index3/hazard8a/frozen23,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause22,22,22,true
+injected-crash/bank1/index3/hazard8a/frozen22,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause21,21,21,true
+injected-crash/bank1/index3/hazard8a/frozen21,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause20,20,20,true
+injected-crash/bank1/index3/hazard8a/frozen20,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause19,19,19,true
+injected-crash/bank1/index3/hazard8a/frozen19,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause18,18,18,true
+injected-crash/bank1/index3/hazard8a/frozen18,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause17,17,17,true
+injected-crash/bank1/index3/hazard8a/frozen17,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause16,16,16,true
+injected-crash/bank1/index3/hazard8a/frozen16,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause15,15,15,true
+injected-crash/bank1/index3/hazard8a/frozen15,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause14,14,14,true
+injected-crash/bank1/index3/hazard8a/frozen14,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause13,13,13,true
+injected-crash/bank1/index3/hazard8a/frozen13,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause12,12,12,true
+injected-crash/bank1/index3/hazard8a/frozen12,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause11,11,11,true
+injected-crash/bank1/index3/hazard8a/frozen11,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause10,10,10,true
+injected-crash/bank1/index3/hazard8a/frozen10,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause09,9,9,true
+injected-crash/bank1/index3/hazard8a/frozen09,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause08,8,8,true
+injected-crash/bank1/index3/hazard8a/frozen08,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause07,7,7,true
+injected-crash/bank1/index3/hazard8a/frozen07,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause06,6,6,true
+injected-crash/bank1/index3/hazard8a/frozen06,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause05,5,5,true
+injected-crash/bank1/index3/hazard8a/frozen05,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause04,4,4,true
+injected-crash/bank1/index3/hazard8a/frozen04,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause03,3,3,true
+injected-crash/bank1/index3/hazard8a/frozen03,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause02,2,2,true
+injected-crash/bank1/index3/hazard8a/frozen02,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause01,1,1,true
+injected-crash/bank1/index3/hazard8a/frozen01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/pause00,0,0,true
+injected-crash/bank1/index3/hazard8a/frozen00,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,23 22 32 42 52 62 8a 24 01 5b 40 34 12 78 56 18 00 00 54 1f 00 02 01,true
+injected-crash/bank1/index3/hazard8a/gameover-bank,2,2,true
+injected-crash/bank1/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index3/hazard8a/held-fire,2,2,true
+injected-crash/bank1/index3/hazard8a/released,2,2,true
+injected-crash/bank1/index3/hazard8a/restart,01 01 00 00 00 03,01 01 00 00 00 03,true
+injected-crash/bank1/index3/hazard8a/record-preserved,5678,5678,true
+injected-reset/state0,00 03 00 00 03 00 01,00 03 00 00 03 00 01,true
+reset/state0/best,456,456,true
+reset/state0/held-fire,0,0,true
+reset/state0/repress,1,1,true
+injected-reset/state1,00 03 00 00 03 00 01,00 03 00 00 03 00 01,true
+reset/state1/best,456,456,true
+reset/state1/held-fire,0,0,true
+reset/state1/repress,1,1,true
+injected-reset/state2,00 03 00 00 03 00 01,00 03 00 00 03 00 01,true
+reset/state2/best,456,456,true
+reset/state2/held-fire,0,0,true
+reset/state2/repress,1,1,true
+injected-reset/state3,00 03 00 00 03 00 01,00 03 00 00 03 00 01,true
+reset/state3/best,456,456,true
+reset/state3/held-fire,0,0,true
+reset/state3/repress,1,1,true

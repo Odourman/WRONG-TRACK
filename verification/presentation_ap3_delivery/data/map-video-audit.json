@@ -1,0 +1,23 @@
+{
+  "all_decoded_frames": 15496,
+  "expected_track_cell_checks": 7326386,
+  "missing_cells": 0,
+  "frames_with_missing": 0,
+  "witnesses": [],
+  "III_historical_actual_image_missing_cells": 401,
+  "III_historical_frame": {
+    "frame0": "4718",
+    "render_screen": "1",
+    "render_level": "3",
+    "reported_bank": "2",
+    "cargo": "0",
+    "missing_map": "6416",
+    "extra_map_nontrain": "1872",
+    "hud_engine": "0",
+    "hud_wagon": "0",
+    "clip": "0",
+    "sprite_missing": "0",
+    "sprite_extra": "0",
+    "transition": "1"
+  }
+}

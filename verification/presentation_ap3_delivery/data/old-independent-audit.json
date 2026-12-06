@@ -1,0 +1,611 @@
+{
+  "AP2-directed": {
+    "rows": 3112,
+    "levels": [
+      1,
+      2,
+      3
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 3111,
+      "score_range": 3111,
+      "idle_score": 87,
+      "record_retention": 88,
+      "restart": 1,
+      "logic_updates": 2999,
+      "clock": 2999,
+      "score_update": 2999,
+      "best_update": 2999,
+      "progression": 2999,
+      "phase": 2997,
+      "path_hold": 2625,
+      "life_loss": 2997,
+      "cargo_update": 2997,
+      "collision_event": 2997,
+      "path_shift": 372,
+      "natural_crashes": 1,
+      "collision_index": 1,
+      "crash_origin": 1,
+      "pause_countdown": 24,
+      "pause_freeze": 24,
+      "pause_transition": 24,
+      "completed_pauses": 1,
+      "level_reset": 2
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ]
+    ]
+  },
+  "AP3-adversarial": {
+    "rows": 33724,
+    "levels": [
+      1
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 33723,
+      "score_range": 33723,
+      "idle_score": 2187,
+      "record_retention": 2209,
+      "restart": 22,
+      "logic_updates": 29978,
+      "clock": 29978,
+      "score_update": 29978,
+      "best_update": 29978,
+      "progression": 29978,
+      "phase": 29978,
+      "path_hold": 26231,
+      "life_loss": 29978,
+      "cargo_update": 29978,
+      "collision_event": 29978,
+      "path_shift": 3747,
+      "natural_crashes": 64,
+      "collision_index": 64,
+      "crash_origin": 64,
+      "pause_countdown": 1536,
+      "pause_freeze": 1536,
+      "pause_transition": 1536,
+      "completed_pauses": 64
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ]
+    ]
+  },
+  "AP3-aggressive": {
+    "rows": 20800,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 20799,
+      "score_range": 20799,
+      "idle_score": 487,
+      "record_retention": 492,
+      "restart": 5,
+      "logic_updates": 19995,
+      "clock": 19995,
+      "score_update": 19995,
+      "best_update": 19995,
+      "progression": 19995,
+      "phase": 19976,
+      "path_hold": 17496,
+      "life_loss": 19976,
+      "cargo_update": 19976,
+      "collision_event": 19976,
+      "path_shift": 2480,
+      "level_reset": 19,
+      "natural_crashes": 13,
+      "collision_index": 13,
+      "crash_origin": 13,
+      "pause_countdown": 312,
+      "pause_freeze": 312,
+      "pause_transition": 312,
+      "completed_pauses": 13
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        138
+      ],
+      [
+        0,
+        2,
+        138
+      ],
+      [
+        1,
+        2,
+        138
+      ]
+    ]
+  },
+  "AP3-balance-expert": {
+    "rows": 20088,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 20087,
+      "score_range": 20087,
+      "idle_score": 87,
+      "record_retention": 88,
+      "restart": 1,
+      "logic_updates": 19999,
+      "clock": 19999,
+      "score_update": 19999,
+      "best_update": 19999,
+      "progression": 19999,
+      "phase": 19974,
+      "path_hold": 17500,
+      "life_loss": 19974,
+      "cargo_update": 19974,
+      "collision_event": 19974,
+      "path_shift": 2474,
+      "level_reset": 25
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": []
+  },
+  "AP3-directed": {
+    "rows": 20800,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 20799,
+      "score_range": 20799,
+      "idle_score": 487,
+      "record_retention": 492,
+      "restart": 5,
+      "logic_updates": 19995,
+      "clock": 19995,
+      "score_update": 19995,
+      "best_update": 19995,
+      "progression": 19995,
+      "phase": 19979,
+      "path_hold": 17496,
+      "life_loss": 19979,
+      "cargo_update": 19979,
+      "collision_event": 19979,
+      "path_shift": 2483,
+      "natural_crashes": 13,
+      "collision_index": 13,
+      "crash_origin": 13,
+      "pause_countdown": 312,
+      "pause_freeze": 312,
+      "pause_transition": 312,
+      "completed_pauses": 13,
+      "level_reset": 16
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ],
+      [
+        0,
+        1,
+        138
+      ],
+      [
+        0,
+        2,
+        138
+      ],
+      [
+        1,
+        1,
+        44
+      ],
+      [
+        1,
+        2,
+        138
+      ]
+    ]
+  },
+  "AP3-novice": {
+    "rows": 20972,
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 20971,
+      "score_range": 20971,
+      "idle_score": 587,
+      "record_retention": 593,
+      "restart": 6,
+      "logic_updates": 19994,
+      "clock": 19994,
+      "score_update": 19994,
+      "best_update": 19994,
+      "progression": 19994,
+      "phase": 19980,
+      "path_hold": 17495,
+      "life_loss": 19980,
+      "cargo_update": 19980,
+      "collision_event": 19980,
+      "path_shift": 2485,
+      "natural_crashes": 16,
+      "collision_index": 16,
+      "crash_origin": 16,
+      "pause_countdown": 384,
+      "pause_freeze": 384,
+      "pause_transition": 384,
+      "completed_pauses": 16,
+      "level_reset": 14
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ],
+      [
+        0,
+        2,
+        138
+      ],
+      [
+        1,
+        1,
+        44
+      ],
+      [
+        1,
+        2,
+        138
+      ]
+    ]
+  },
+  "AP3-random": {
+    "rows": 31856,
+    "levels": [
+      1,
+      2,
+      3
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 31855,
+      "score_range": 31855,
+      "idle_score": 1087,
+      "record_retention": 1098,
+      "restart": 11,
+      "logic_updates": 29989,
+      "clock": 29989,
+      "score_update": 29989,
+      "best_update": 29989,
+      "progression": 29989,
+      "phase": 29978,
+      "path_hold": 26241,
+      "life_loss": 29978,
+      "cargo_update": 29978,
+      "collision_event": 29978,
+      "path_shift": 3737,
+      "level_reset": 11,
+      "natural_crashes": 32,
+      "collision_index": 32,
+      "crash_origin": 32,
+      "pause_countdown": 768,
+      "pause_freeze": 768,
+      "pause_transition": 768,
+      "completed_pauses": 32
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ],
+      [
+        1,
+        1,
+        44
+      ]
+    ]
+  },
+  "AP3-strategic": {
+    "rows": 30604,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 30603,
+      "score_range": 30603,
+      "idle_score": 387,
+      "record_retention": 391,
+      "restart": 4,
+      "logic_updates": 29996,
+      "clock": 29996,
+      "score_update": 29996,
+      "best_update": 29996,
+      "progression": 29996,
+      "phase": 29969,
+      "path_hold": 26247,
+      "life_loss": 29969,
+      "cargo_update": 29969,
+      "collision_event": 29969,
+      "path_shift": 3722,
+      "level_reset": 27,
+      "natural_crashes": 9,
+      "collision_index": 9,
+      "crash_origin": 9,
+      "pause_countdown": 216,
+      "pause_freeze": 216,
+      "pause_transition": 216,
+      "completed_pauses": 9
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ],
+      [
+        1,
+        1,
+        44
+      ]
+    ]
+  },
+  "AP3-stress": {
+    "rows": 30444,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 30443,
+      "score_range": 30443,
+      "logic_updates": 29993,
+      "clock": 29993,
+      "score_update": 29993,
+      "best_update": 29993,
+      "progression": 29993,
+      "phase": 29966,
+      "path_hold": 26245,
+      "life_loss": 29966,
+      "cargo_update": 29966,
+      "collision_event": 29966,
+      "path_shift": 3721,
+      "level_reset": 27,
+      "natural_crashes": 18,
+      "collision_index": 18,
+      "crash_origin": 18,
+      "pause_countdown": 432,
+      "pause_freeze": 432,
+      "pause_transition": 432,
+      "completed_pauses": 18,
+      "idle_score": 12,
+      "record_retention": 18,
+      "restart": 6
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ],
+      [
+        0,
+        1,
+        138
+      ],
+      [
+        0,
+        2,
+        138
+      ],
+      [
+        1,
+        1,
+        44
+      ],
+      [
+        1,
+        1,
+        138
+      ],
+      [
+        1,
+        2,
+        138
+      ]
+    ]
+  },
+  "F2-directed": {
+    "rows": 3088,
+    "levels": [
+      1,
+      2,
+      3
+    ],
+    "cargoes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "counts": {
+      "raster": 3087,
+      "score_range": 3087,
+      "idle_score": 87,
+      "record_retention": 88,
+      "restart": 1,
+      "logic_updates": 2999,
+      "clock": 2999,
+      "score_update": 2999,
+      "best_update": 2999,
+      "progression": 2999,
+      "phase": 2997,
+      "path_hold": 2625,
+      "life_loss": 2997,
+      "cargo_update": 2997,
+      "collision_event": 2997,
+      "path_shift": 372,
+      "natural_crashes": 1,
+      "collision_index": 1,
+      "level_reset": 2
+    },
+    "errors": {},
+    "witness": [],
+    "crash_locations": [
+      [
+        0,
+        1,
+        44
+      ]
+    ]
+  },
+  "parity": {
+    "archive/evidence/actions/AP2-directed/directed.csv.gz": {
+      "compared_rows": 3088,
+      "fields": 22,
+      "different_rows": 0,
+      "first_witnesses": [],
+      "lengths": [
+        3088,
+        3088
+      ]
+    },
+    "archive/evidence/actions/AP3-directed/directed.csv.gz": {
+      "compared_rows": 3088,
+      "fields": 22,
+      "different_rows": 0,
+      "first_witnesses": [],
+      "lengths": [
+        3088,
+        20488
+      ]
+    }
+  },
+  "media": {
+    "frames": 20800,
+    "expected_rows": 20800,
+    "all_black": 0,
+    "result_frames": 404,
+    "result_frames_with_mask_mismatch": 0,
+    "missing_lit_center_pixels": 0,
+    "extra_lit_center_pixels": 0,
+    "witness": [],
+    "color_bins": {
+      "(1, (np.int64(15), np.int64(15), np.int64(15)))": 404,
+      "(2, (np.int64(15), np.int64(4), np.int64(4)))": 404,
+      "(3, (np.int64(15), np.int64(15), np.int64(2)))": 404,
+      "(4, (np.int64(15), np.int64(15), np.int64(4)))": 402,
+      "(5, (np.int64(15), np.int64(15), np.int64(15)))": 404,
+      "(4, (np.int64(15), np.int64(15), np.int64(5)))": 2
+    }
+  }
+}
