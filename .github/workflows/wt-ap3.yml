@@ -1,0 +1,91 @@
+name: AP3 presentation evidence
+on:
+  push:
+    branches: [experiment/arcade-ap3-20261206]
+    paths: ['.github/workflows/wt-ap3.yml','lab/arcade_presentation/AP3/**']
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: F2, policy: directed, n: 3000, media: yes}
+          - {version: AP2, policy: directed, n: 3000, media: yes}
+          - {version: AP3, policy: directed, n: 20000, media: yes}
+          - {version: AP3, policy: stress, n: 30000, media: no}
+          - {version: AP3, policy: novice, n: 20000, media: no}
+          - {version: AP3, policy: aggressive, n: 20000, media: no}
+          - {version: AP3, policy: balance-expert, n: 20000, media: no}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Native dependencies and pinned Gopher source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp lab/arcade_presentation/AP3/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Native build identity
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          L=lab/arcade_presentation
+          case "${{ matrix.version }}" in
+            F2)
+              cp lab/balance_20261206/F2/game.asm production/game.asm
+              cp lab/balance_20261206/F2/game.asm src/main.asm
+              cp lab/balance_20261206/F2/tables.inc production/tables.inc
+              H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac
+              ;;
+            AP2)
+              cp "$L/AP2/production/"{game.asm,tables.inc,graphs.json} production/
+              cp "$L/AP2/src/main.asm" src/main.asm
+              H=c99d43a4591f8ca76869e17675ab4abd5ef46c17c3688912f354e48ea4e56d59
+              ;;
+            AP3)
+              cp "$L/AP3/production/"{game.asm,tables.inc,graphs.json} production/
+              cp "$L/AP3/src/main.asm" src/main.asm
+              H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a
+              ;;
+          esac
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "$H  out/rom.bin" | sha256sum -c
+          git -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt
+      - name: Emulator and pixel campaign
+        run: |
+          set -euxo pipefail
+          export WT_FORECAST=1
+          case "${{ matrix.version }}" in F2) export WT_AP=0;; AP2) export WT_AP=2;; AP3) export WT_AP=3;; esac
+          if [ "${{ matrix.media }}" = yes ]; then export WT_VIDEO="$PWD/out/capture.rgb" WT_AUDIO="$PWD/out/audio.u8"; fi
+          set +e
+          /tmp/wtprobe "$PWD/out/rom.bin" "$PWD/production/graphs.json" "$PWD/out" "${{ matrix.policy }}" "${{ matrix.n }}" | tee out/runtime.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "$status" > out/probe_exit_code.txt
+          if [ -s out/capture.rgb ]; then
+            ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i out/capture.rgb -f u8 -ar 31440 -ac 1 -i out/audio.u8 -vf scale=480:672:flags=neighbor -af 'highpass=f=40' -c:v libx264 -preset ultrafast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest out/gameplay.mp4
+            ffprobe -v error -show_streams -show_format -of json out/gameplay.mp4 > out/ffprobe.json
+            ffmpeg -v error -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i out/capture.rgb -f framemd5 out/frames.md5
+            rm out/capture.rgb
+          fi
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AP3-${{ matrix.version }}-${{ matrix.policy }}
+          path: out/
+          retention-days: 90
