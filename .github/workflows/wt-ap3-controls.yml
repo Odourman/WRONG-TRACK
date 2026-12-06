@@ -1,0 +1,159 @@
+name: AP3 targeted evidence and oracle controls
+on:
+  push:
+    branches: [experiment/arcade-ap3-20261206]
+    paths: ['.github/workflows/wt-ap3-controls.yml']
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: F2, policy: directed, n: 3000, media: no}
+          - {version: AP2, policy: directed, n: 3000, media: no}
+          - {version: AP3, policy: directed, n: 3000, media: no}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Native dependencies and pinned Gopher source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp lab/arcade_presentation/AP3/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Native build identity
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          L=lab/arcade_presentation
+          case "${{ matrix.version }}" in
+            F2)
+              cp lab/balance_20261206/F2/game.asm production/game.asm
+              cp lab/balance_20261206/F2/game.asm src/main.asm
+              cp lab/balance_20261206/F2/tables.inc production/tables.inc
+              H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac
+              ;;
+            AP2)
+              cp "$L/AP2/production/"{game.asm,tables.inc,graphs.json} production/
+              cp "$L/AP2/src/main.asm" src/main.asm
+              H=c99d43a4591f8ca76869e17675ab4abd5ef46c17c3688912f354e48ea4e56d59
+              ;;
+            AP3)
+              cp "$L/AP3/production/"{game.asm,tables.inc,graphs.json} production/
+              cp "$L/AP3/src/main.asm" src/main.asm
+              H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a
+              ;;
+          esac
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "$H  out/rom.bin" | sha256sum -c
+          git -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt
+      - name: Add bus-write trace to pinned instrumentation
+        run: |
+          cp lab/arcade_presentation/AP3/probe.go out/probe-original.go.txt
+          cp .github/workflows/wt-ap3*.yml out/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('/tmp/gopher-src/cmd/wtprobe/main.go')
+          s=p.read_text()
+          s=s.replace(' target:=n',' aftrace,e:=os.Create(filepath.Join(out,"audio-registers.csv"));check(e);aw:=csv.NewWriter(aftrace);check(aw.Write([]string{"frame","scanline","clock","pc","register","value","sfx","timer","anim","screen"}))\n target:=n')
+          s=s.replace('  if v.CPU.Jammed {panic("CPU JAM")}','''  if v.CPU.Jammed {panic("CPU JAM")}
+            if wasReady && v.CPU.LastResult.Final && v.Mem.LastCPUWrite && ((pcBefore>=sym["AudioTick"] && pcBefore<sym["PositionX"]) || (sym["EffectDispatch"]!=0 && pcBefore>=sym["EffectDispatch"] && pcBefore<sym["NormalEffect"]+6)) {
+              addr:=v.Mem.LastCPUAddressMapped&0x3f
+              if addr>=0x15 && addr<=0x1a {
+                c:=tv.GetCoords()
+                check(aw.Write([]string{strconv.Itoa(p.Count),strconv.Itoa(c.Scanline),strconv.Itoa(c.Clock),fmt.Sprintf("%04x",pcBefore),strconv.Itoa(int(addr)),strconv.Itoa(int(v.Mem.LastCPUData)),strconv.Itoa(p.read(0xb7)),strconv.Itoa(p.read(0xb8)),strconv.Itoa(p.read(0xc7)),strconv.Itoa(p.read(0xae))}))
+              }
+            }''')
+          s=s.replace(' csvw.Flush();',' aw.Flush();check(aw.Error());check(aftrace.Close());csvw.Flush();')
+          p.write_text(s)
+          PY
+          cp /tmp/gopher-src/cmd/wtprobe/main.go out/probe-trace.go.txt
+          cd /tmp/gopher-src
+          go build -o /tmp/wtprobe-trace ./cmd/wtprobe
+      - name: Actual TIA audio bus writes and positive/negative controls
+        run: |
+          set -euxo pipefail
+          export WT_FORECAST=1
+          case "${{ matrix.version }}" in F2) export WT_AP=0;; AP2) export WT_AP=2;; AP3) export WT_AP=3;; esac
+          /tmp/wtprobe-trace "$PWD/out/rom.bin" "$PWD/production/graphs.json" "$PWD/out" directed 3000 | tee out/trace.log
+          if [ "${{ matrix.version }}" = AP3 ]; then
+            python3 - <<'PY'
+          import csv,json
+          from pathlib import Path
+          p=Path('out')
+          r=list(csv.DictReader((p/'audio-registers.csv').open()))
+          s=[x for x in r if x['sfx']=='4' and x['register']=='26' and int(x['value'])>0]
+          assert len(s)==28, len(s)
+          assert [int(x['timer']) for x in s]==list(range(27,-1,-1))
+          assert [int(x['value']) for x in s]==[t//2+1 for t in range(27,-1,-1)]
+          for x in s:
+              f=x['frame']; t=int(x['timer'])
+              a=[y for y in r if y['frame']==f and y['sfx']=='4']
+              assert any(y['register']=='22' and y['value']=='8' for y in a)
+              assert any(y['register']=='24' and int(y['value'])==(t^31) for y in a)
+              if int(x['anim'])>0:
+                  assert any(y['register']=='25' and y['value']=='0' for y in a)
+          (p/'audio-verdict.json').write_text(json.dumps({'crash_frames':len(s),'volume':[int(x['value']) for x in s],'frequency':[int(x['timer'])^31 for x in s],'control':8,'actual_bus_write_checks':'PASS'},indent=2))
+          PY
+            mkdir -p out/negative-explosion out/negative-lives out/negative-score
+            for d in out/negative-*; do cp out/bank*.sym "$d/"; done
+            python3 - <<'PY'
+          from pathlib import Path
+          p=Path('out')
+          b=(p/'rom.bin').read_bytes()
+          for kind in ('explosion','lives','score'):
+              a=bytearray(b)
+              for bank in (0,1):
+                  off=bank*4096
+                  if kind=='explosion':
+                      assert a[off+0xecc:off+0xed1]==bytes.fromhex('245aff7e24')
+                      a[off+0xecc:off+0xed1]=bytes(5)
+                  elif kind=='lives':
+                      assert a[off+0x528:off+0x52a]==bytes.fromhex('c6df')
+                      a[off+0x528:off+0x52a]=bytes.fromhex('eaea')
+                  else:
+                      assert a[off+0x483:off+0x485]==bytes.fromhex('85de')
+                      a[off+0x483:off+0x485]=bytes.fromhex('eaea')
+              (p/('negative-'+kind)/'rom.bin').write_bytes(a)
+          PY
+            for kind in explosion lives score; do
+              d="$PWD/out/negative-$kind"
+              set +e
+              /tmp/wtprobe "$d/rom.bin" "$PWD/production/graphs.json" "$d" directed 3000 >"$d/runtime.log" 2>&1
+              code=$?
+              set -e
+              echo "$code" > "$d/exit_code.txt"
+              test "$code" = 2
+            done
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('out')
+          out={}
+          for kind,keys in [('explosion',['explosion_errors']),('lives',['collision_errors','expected_collision_errors','state_errors']),('score',['delivery_errors','score_errors'])]:
+              r=json.loads((p/('negative-'+kind)/'directed.json').read_text())
+              out[kind]={k:r[k] for k in keys}
+              assert sum(out[kind].values())>0,(kind,out[kind])
+          (p/'negative-verdict.json').write_text(json.dumps(out,indent=2))
+          PY
+          fi
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AP3-controls-${{ matrix.version }}
+          path: out/
+          retention-days: 90
