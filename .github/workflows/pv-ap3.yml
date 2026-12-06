@@ -1,0 +1,114 @@
+name: AP3 independent presentation verification
+on:
+  push:
+    branches: [verification/presentation-ap3-20261207]
+    paths: ['.github/workflows/pv-ap3.yml','verification/presentation_ap3/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [F2, AP2, AP3, fixtures]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Pinned simulator and exact native build
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p out /tmp/gopher-src/cmd/pvprobe /tmp/gopher-src/cmd/pvfixtures
+          L=lab/arcade_presentation
+          case "${{ matrix.version }}" in
+            F2)
+              cp lab/balance_20261206/F2/{game.asm,tables.inc} production/
+              cp production/game.asm src/main.asm
+              H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac
+              ;;
+            AP2)
+              cp "$L/AP2/production/"{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              H=c99d43a4591f8ca76869e17675ab4abd5ef46c17c3688912f354e48ea4e56d59
+              ;;
+            AP3|fixtures)
+              cp "$L/AP3/production/"{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a
+              ;;
+          esac
+          echo 'cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291  tools/dasm' | sha256sum -c
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "$H  out/rom.bin" | sha256sum -c
+          git -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt
+          if [ "${{ matrix.version }}" = fixtures ]; then
+            cp verification/presentation_ap3/fixtures.go /tmp/gopher-src/cmd/pvfixtures/main.go
+            cd /tmp/gopher-src; go build -o /tmp/pvfixtures ./cmd/pvfixtures
+          else
+            python3 verification/presentation_ap3/augment_probe.py "$L/AP3/probe.go" /tmp/gopher-src/cmd/pvprobe/main.go
+            cp /tmp/gopher-src/cmd/pvprobe/main.go out/instrument.go.txt
+            cd /tmp/gopher-src; go build -o /tmp/pvprobe ./cmd/pvprobe
+          fi
+      - name: Fresh independent target tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          export WT_FORECAST=1
+          case "${{ matrix.version }}" in F2) export WT_AP=0;; AP2) export WT_AP=2;; AP3) export WT_AP=3;; esac
+          if [ "${{ matrix.version }}" = fixtures ]; then
+            set +e
+            /tmp/pvfixtures "$PWD/out/rom.bin" "$PWD/out" | tee out/fixtures.log
+            st=${PIPESTATUS[0]}
+            set -e
+            echo "$st" >out/exit-code.txt
+            exit "$st"
+          fi
+          status=0
+          for policy in pv-nine strategic; do
+            d="$PWD/out/$policy"; mkdir -p "$d"; cp out/bank*.sym "$d/"
+            n=14500; if [ "$policy" = strategic ]; then n=8500; fi
+            if [ "$WT_AP" = 3 ] && [ "$policy" = pv-nine ]; then export WT_VIDEO="$d/capture.rgb" WT_AUDIO="$d/audio.u8"; else unset WT_VIDEO WT_AUDIO; fi
+            set +e
+            /tmp/pvprobe "$PWD/out/rom.bin" "$PWD/production/graphs.json" "$d" "$policy" "$n" >"$d/runtime.log" 2>&1
+            st=$?
+            set -e
+            echo "$st" >"$d/exit-code.txt"
+            if [ "$st" != 0 ]; then status=1; fi
+            if [ -s "$d/capture.rgb" ]; then
+              python3 - "$d" <<'PY'
+          from pathlib import Path
+          import sys,json
+          p=Path(sys.argv[1]); n=(p/'capture.rgb').stat().st_size//(160*224*3)
+          data=(p/'audio.u8').read_bytes(); excess=len(data)-524*n
+          assert 0<=excess<=7000,(n,len(data),excess)
+          (p/'aligned.u8').write_bytes(data[excess:])
+          (p/'alignment.json').write_text(json.dumps({'frames':n,'samples':len(data),'trim_samples':excess,'sample_rate':31440},indent=2))
+          PY
+              ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$d/capture.rgb" -f u8 -ar 31440 -ac 1 -i "$d/aligned.u8" -vf scale=480:672:flags=neighbor -af 'highpass=f=40' -c:v libx264 -preset ultrafast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 96k -shortest "$d/longplay.mp4"
+              ffmpeg -v error -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i "$d/capture.rgb" -f framemd5 "$d/frames.md5"
+              ffprobe -v error -show_streams -show_format -of json "$d/longplay.mp4" > "$d/ffprobe.json"
+              rm "$d/capture.rgb" "$d/aligned.u8"
+            fi
+          done
+          exit "$status"
+      - name: Evidence manifest
+        if: always()
+        run: |
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PV-${{ matrix.version }}
+          path: out/
+          retention-days: 90
