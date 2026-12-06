@@ -1,0 +1,73 @@
+name: Balance laboratory A1 versus F2
+on:
+  push:
+    branches: [experiment/balance-lab-20261206]
+    paths: ['.github/workflows/wt-balance-lab.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [A1, F2]
+        policy: [balance-blue, balance-expert, aggressive, novice, directed, stress]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          test -x tools/dasm
+      - name: Reproduce exact ROM
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          if [ "${{ matrix.version }}" = F2 ]; then
+            cp lab/balance_20261206/F2/game.asm production/game.asm
+            cp lab/balance_20261206/F2/game.asm src/main.asm
+            cp lab/balance_20261206/F2/tables.inc production/tables.inc
+            H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac
+          else
+            cp lab/railway_a1/tables.inc production/tables.inc
+            H=e51893e0d5fb920ac61fdbb8e6d038d89eadafcdab60ce6f31aaa1836457fac6
+          fi
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "$H  out/rom.bin" | sha256sum -c
+      - name: Build pinned project emulator instrumentation
+        run: |
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/wtprobe
+          cp lab/balance_20261206/probe.go /tmp/gopher-src/cmd/wtprobe/main.go
+          cd /tmp/gopher-src && go build -o /tmp/wtprobe ./cmd/wtprobe
+      - name: Actual emulator campaign
+        run: |
+          set -euxo pipefail
+          export WT_FORECAST=0
+          if [ "${{ matrix.version }}" = F2 ]; then export WT_FORECAST=1; fi
+          policy="${{ matrix.policy }}"
+          N=12000
+          if [ "$policy" = stress ]; then N=30000; fi
+          if [ "$policy" = directed ]; then
+            N=2000
+            export WT_VIDEO="$PWD/out/capture.rgb" WT_AUDIO="$PWD/out/audio.u8"
+          fi
+          /tmp/wtprobe "$PWD/out/rom.bin" "$PWD/production/graphs.json" "$PWD/out" "$policy" "$N" | tee out/runtime.log
+          if [ "$policy" = directed ]; then
+            ffmpeg -v error -y -f rawvideo -pixel_format rgb24 -video_size 160x224 -framerate 60 -i out/capture.rgb -f u8 -ar 31440 -ac 1 -i out/audio.u8 -vf scale=480:672:flags=neighbor -c:v libx264 -crf 15 -pix_fmt yuv420p -c:a aac -shortest out/gameplay.mp4
+            rm out/capture.rgb
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: balance-${{ matrix.version }}-${{ matrix.policy }}
+          path: out/
