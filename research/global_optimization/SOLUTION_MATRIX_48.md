@@ -197,7 +197,7 @@
 - **Beroenden:** B05 U05
 - **Risk:** Medel
 - **Övrig påverkan:** B04 B07
-- **Praktiskt resultat:** Q2 separat byggd; Q3 modell
+- **Praktiskt resultat:** Q2 separat byggd; Q3 modell och isolerad maskinkodsrutin
 - **Acceptansmetod:** Jämför försiktig/expert och mänskliga grupper
 
 ## B02 — Spelet blir förutsägbart när spelaren lär sig bommönstren.
@@ -269,7 +269,7 @@
 - **Beroenden:** B01 U05
 - **Risk:** Medel
 - **Övrig påverkan:** B07 B04
-- **Praktiskt resultat:** Q2 CI tidigare PASS separat, ny logikmodell
+- **Praktiskt resultat:** Q2 CI tidigare PASS separat; Q3 258 maskinkodsfall PASS, ingen full gameplay
 - **Acceptansmetod:** G1T-baserad isolerad kandidat, faktisk controllerkampanj
 
 ## B06 — Skickliga spelare kan nå poängtaket relativt snabbt.
@@ -760,21 +760,21 @@
 
 ## V03 — Naturliga kollisioner med samtliga tre godsvagnar.
 
-- **Klassificering:** Kräver oberoende verifiering
-- **Evidens:** G1T pv-nine 17 krascher, 16 lok; ingen full naturlig vagncoverage
-- **Grundorsak:** Sällsynta naturliga historik/clock-kombinationer
-- **Alternativ:** Styrsekvenssökning; fixture separat
-- **Rekommendation:** Sök naturliga fall för varje vagnindex; märk injektion
-- **Matematisk/teknisk motivering:** Reachability via fas och historik
-- **Förväntad förbättring:** Full collision-coverage
+- **Klassificering:** Delvis lösbar; kravet behöver omklassificeras
+- **Evidens:** G1T pv-nine 17 krascher, 16 lok; grafbevis i collision_reachability.json
+- **Grundorsak:** Vid 4 noder efter $8A ligger lok på $8E och lasten töms före kollisionskontroll; yttre $2C tömmer lasten, närmaste pickup 39 noder bort
+- **Alternativ:** Naturlig lok/första vagn; märkta fixtures för vagn 2/3; alternativt regeländring
+- **Rekommendation:** Begär att MAIN accepterar fixture för strukturellt onåbara fall, ändra inte spelet bara för coverage
+- **Matematisk/teknisk motivering:** Båda kartor: $8A→$8B→$8C→$8D→$8E; avstånd yttre hazard från gate minst 38 noder, immunitet 24 ticks
+- **Förväntad förbättring:** Korrekt verifieringskrav utan falsk coverage
 - **ROM:** 0
 - **RAM:** 0
 - **CPU:** 0
 - **Beroenden:** T06 B07
-- **Risk:** Medel–hög
+- **Risk:** Medel; oberoende bevisgranskning
 - **Övrig påverkan:** U07
-- **Praktiskt resultat:** Ej full vagncoverage
-- **Acceptansmetod:** Naturlig input, logg och bild för index 1–3
+- **Praktiskt resultat:** Grafens avstånd verifierade maskinellt, ej full formell CPU-reachability
+- **Acceptansmetod:** Oberoende kontroll av bevis; naturlig input för nåbara fall, fixture för resten
 
 ## V04 — Mänskligt nybörjartest.
 
