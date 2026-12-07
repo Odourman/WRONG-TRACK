@@ -1,0 +1,49 @@
+{
+  "policy": "pv-nine",
+  "frames": 15781,
+  "transitions": 15780,
+  "checks": 536520,
+  "mismatches": {},
+  "first": {},
+  "events": {
+    "start": 8,
+    "delivery_8e_cargo3": 23,
+    "level_up": 8,
+    "delivery_5d_cargo1": 5,
+    "gameover": 6
+  },
+  "collisions": {
+    "0/2c/0": 20
+  },
+  "witnesses": {
+    "0/2c/0": {
+      "frame": 5261,
+      "clock": 40,
+      "gate": 84,
+      "phase": 0
+    }
+  },
+  "branches": {
+    "0/24/34": 17,
+    "0/58/68": 14,
+    "1/25/35": 11,
+    "1/57/67": 9,
+    "0/58/59": 3,
+    "1/57/58": 2,
+    "0/24/25": 25,
+    "0/2a/2b": 20,
+    "0/2a/3a": 5
+  },
+  "maxscore": 1850,
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

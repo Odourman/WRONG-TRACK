@@ -1,0 +1,490 @@
+{
+  "banks": [
+    {
+      "bank": 0,
+      "valid_edge_phase_combinations": 568,
+      "x_min": 20,
+      "x_max": 124,
+      "y_min": 7,
+      "y_max": 39,
+      "sprite_pointer_bounds": {
+        "G0-horizontal": {
+          "pointer_low_min": 9,
+          "pointer_low_max": 41,
+          "highest_indexed_address": "0xfe58",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "G0-vertical": {
+          "pointer_low_min": 111,
+          "pointer_low_max": 143,
+          "highest_indexed_address": "0xfebe",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "G1": {
+          "pointer_low_min": 9,
+          "pointer_low_max": 41,
+          "highest_indexed_address": "0xff58",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "M0/M1": {
+          "pointer_low_min": 111,
+          "pointer_low_max": 143,
+          "highest_indexed_address": "0xffbe",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "explosionA": {
+          "pointer_low_min": 165,
+          "pointer_low_max": 197,
+          "highest_indexed_address": "0xfef4",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "explosionB": {
+          "pointer_low_min": 161,
+          "pointer_low_max": 193,
+          "highest_indexed_address": "0xfff0",
+          "crossing": false,
+          "hotspot_overlap": false
+        }
+      },
+      "pf_ranges": [
+        [
+          "Rail0",
+          "0xfa00",
+          "0xfa2f"
+        ],
+        [
+          "Rail1",
+          "0xfa30",
+          "0xfa5f"
+        ],
+        [
+          "Rail2",
+          "0xfa60",
+          "0xfa8f"
+        ],
+        [
+          "Rail3",
+          "0xfa90",
+          "0xfabf"
+        ],
+        [
+          "Rail4",
+          "0xfc00",
+          "0xfc2f"
+        ],
+        [
+          "Rail5",
+          "0xfc30",
+          "0xfc5f"
+        ],
+        [
+          "RailColor",
+          "0xfb00",
+          "0xfb2f"
+        ],
+        [
+          "RailColorArmed",
+          "0xfb30",
+          "0xfb5f"
+        ],
+        [
+          "RailColorWarning",
+          "0xf8c0",
+          "0xf8ef"
+        ],
+        [
+          "RailColorWarningArmed",
+          "0xf9c0",
+          "0xf9ef"
+        ],
+        [
+          "RailColorClosed",
+          "0xfb60",
+          "0xfb8f"
+        ],
+        [
+          "RailColorClosedArmed",
+          "0xfb90",
+          "0xfbbf"
+        ],
+        [
+          "BaseColor",
+          "0xf860",
+          "0xf88f"
+        ],
+        [
+          "BaseColorArmed",
+          "0xf890",
+          "0xf8bf"
+        ]
+      ],
+      "indexed_tables": [
+        {
+          "label": "GraphPacked",
+          "start": "0xf800",
+          "max_index": 95,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "PackedDelta",
+          "start": "0xf929",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "Q4Quota",
+          "start": "0xf9a6",
+          "max_index": 9,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "GateLimits",
+          "start": "0xfc74",
+          "max_index": 9,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "Points",
+          "start": "0xfc64",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "RiskPoints",
+          "start": "0xfc68",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "RiskHundreds",
+          "start": "0xfc6c",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontHigh",
+          "start": "0xfc99",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontLow",
+          "start": "0xfccb",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontRevLow",
+          "start": "0xfcfd",
+          "max_index": 49,
+          "page_crossing_possible": true
+        },
+        {
+          "label": "FontRevHigh",
+          "start": "0xfd2f",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "ColorOffsets",
+          "start": "0xfbc0",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "ColorHigh",
+          "start": "0xfbc6",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "SfxPitch",
+          "start": "0xfc85",
+          "max_index": 6,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "SfxType",
+          "start": "0xfc7e",
+          "max_index": 6,
+          "page_crossing_possible": false
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "valid_edge_phase_combinations": 552,
+      "x_min": 20,
+      "x_max": 124,
+      "y_min": 7,
+      "y_max": 39,
+      "sprite_pointer_bounds": {
+        "G0-horizontal": {
+          "pointer_low_min": 9,
+          "pointer_low_max": 41,
+          "highest_indexed_address": "0xfe58",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "G0-vertical": {
+          "pointer_low_min": 111,
+          "pointer_low_max": 143,
+          "highest_indexed_address": "0xfebe",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "G1": {
+          "pointer_low_min": 9,
+          "pointer_low_max": 41,
+          "highest_indexed_address": "0xff58",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "M0/M1": {
+          "pointer_low_min": 111,
+          "pointer_low_max": 143,
+          "highest_indexed_address": "0xffbe",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "explosionA": {
+          "pointer_low_min": 165,
+          "pointer_low_max": 197,
+          "highest_indexed_address": "0xfef4",
+          "crossing": false,
+          "hotspot_overlap": false
+        },
+        "explosionB": {
+          "pointer_low_min": 161,
+          "pointer_low_max": 193,
+          "highest_indexed_address": "0xfff0",
+          "crossing": false,
+          "hotspot_overlap": false
+        }
+      },
+      "pf_ranges": [
+        [
+          "Rail0",
+          "0xfa00",
+          "0xfa2f"
+        ],
+        [
+          "Rail1",
+          "0xfa30",
+          "0xfa5f"
+        ],
+        [
+          "Rail2",
+          "0xfa60",
+          "0xfa8f"
+        ],
+        [
+          "Rail3",
+          "0xfa90",
+          "0xfabf"
+        ],
+        [
+          "Rail4",
+          "0xfc00",
+          "0xfc2f"
+        ],
+        [
+          "Rail5",
+          "0xfc30",
+          "0xfc5f"
+        ],
+        [
+          "RailColor",
+          "0xfb00",
+          "0xfb2f"
+        ],
+        [
+          "RailColorArmed",
+          "0xfb30",
+          "0xfb5f"
+        ],
+        [
+          "RailColorWarning",
+          "0xf8c0",
+          "0xf8ef"
+        ],
+        [
+          "RailColorWarningArmed",
+          "0xf9c0",
+          "0xf9ef"
+        ],
+        [
+          "RailColorClosed",
+          "0xfb60",
+          "0xfb8f"
+        ],
+        [
+          "RailColorClosedArmed",
+          "0xfb90",
+          "0xfbbf"
+        ],
+        [
+          "BaseColor",
+          "0xf860",
+          "0xf88f"
+        ],
+        [
+          "BaseColorArmed",
+          "0xf890",
+          "0xf8bf"
+        ]
+      ],
+      "indexed_tables": [
+        {
+          "label": "GraphPacked",
+          "start": "0xf800",
+          "max_index": 95,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "PackedDelta",
+          "start": "0xf929",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "Q4Quota",
+          "start": "0xf9a6",
+          "max_index": 9,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "GateLimits",
+          "start": "0xfc74",
+          "max_index": 9,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "Points",
+          "start": "0xfc64",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "RiskPoints",
+          "start": "0xfc68",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "RiskHundreds",
+          "start": "0xfc6c",
+          "max_index": 3,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontHigh",
+          "start": "0xfc99",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontLow",
+          "start": "0xfccb",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "FontRevLow",
+          "start": "0xfcfd",
+          "max_index": 49,
+          "page_crossing_possible": true
+        },
+        {
+          "label": "FontRevHigh",
+          "start": "0xfd2f",
+          "max_index": 49,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "ColorOffsets",
+          "start": "0xfbc0",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "ColorHigh",
+          "start": "0xfbc6",
+          "max_index": 5,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "SfxPitch",
+          "start": "0xfc85",
+          "max_index": 6,
+          "page_crossing_possible": false
+        },
+        {
+          "label": "SfxType",
+          "start": "0xfc7e",
+          "max_index": 6,
+          "page_crossing_possible": false
+        }
+      ]
+    }
+  ],
+  "static_branch_page_crossings": 10,
+  "crossing_branches": [
+    [
+      0,
+      "0xf4ed",
+      "0xf510"
+    ],
+    [
+      0,
+      "0xf4fa",
+      "0xf511"
+    ],
+    [
+      0,
+      "0xf50c",
+      "0xf4f6"
+    ],
+    [
+      0,
+      "0xf50e",
+      "0xf4f6"
+    ],
+    [
+      0,
+      "0xf5fa",
+      "0xf606"
+    ],
+    [
+      1,
+      "0xf4ed",
+      "0xf510"
+    ],
+    [
+      1,
+      "0xf4fa",
+      "0xf511"
+    ],
+    [
+      1,
+      "0xf50c",
+      "0xf4f6"
+    ],
+    [
+      1,
+      "0xf50e",
+      "0xf4f6"
+    ],
+    [
+      1,
+      "0xf5fa",
+      "0xf606"
+    ]
+  ],
+  "scope": "Valid graph nodes and substeps; font page crossings in nonvisible HUD included by interpreter; no proof for arbitrary RAM corruption or every possible pointer state."
+}

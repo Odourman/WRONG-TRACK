@@ -1,0 +1,15 @@
+injected-stress/L3/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L3/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L4/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L4/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L5/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L5/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L6/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L6/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L7/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L7/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L8/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L8/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 085 minSP=fb
+injected-stress/L9/score9998 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 073 minSP=fb
+injected-stress/L9/score9999 INTIM=2 start=Frame: 3  Scanline: 228  Clock: -17 end=Frame: 3  Scanline: 255  Clock: 073 minSP=fb
+STRESS checks=112 fails=0

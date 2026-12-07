@@ -1,0 +1,702 @@
+[
+  {
+    "startbank": 0,
+    "snapshots": [
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      }
+    ]
+  },
+  {
+    "startbank": 1,
+    "snapshots": [
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      }
+    ]
+  },
+  {
+    "startbank": 2,
+    "snapshots": [
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      }
+    ]
+  },
+  {
+    "startbank": 3,
+    "snapshots": [
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      },
+      {
+        "state": 0,
+        "bank": 3,
+        "level": 1,
+        "delivered": 0,
+        "lives": 3,
+        "phase": 0,
+        "glyph": "0000000000",
+        "guard": 165
+      }
+    ]
+  }
+]

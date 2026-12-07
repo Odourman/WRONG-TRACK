@@ -1,0 +1,82 @@
+{
+  "research": {
+    "archive_sha": "2781c1642dc6e8c32cd4cfb3c3d494ad14e11a1bfbce3ccbac9bdc6c9df90339",
+    "manifest_entries": 354,
+    "rom_sha": null
+  },
+  "B5": {
+    "archive_sha": "9c14b9bcc324163ea108a1938d5ea626ebf910f42caaa3ce79e28bcb72193f08",
+    "manifest_entries": 35,
+    "rom_sha": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48",
+    "diff_by_bank_vs_B5": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "B4": {
+    "archive_sha": "cf80bd496da8133cfef290da196bc79abcece83988b8f77422cddfdfbe59ca27",
+    "manifest_entries": 35,
+    "rom_sha": "dd00404a4385de85387361a57bd1856c7b9fd98a3ff09e017cb0cdcd3ad0950f",
+    "diff_by_bank_vs_B5": [
+      0,
+      0,
+      19,
+      19
+    ]
+  },
+  "B1": {
+    "archive_sha": "2ea00f263e948b5b651fbcf37ba21d939f7f912693ecbdc8d1268c4b9d5f9cc2",
+    "manifest_entries": 35,
+    "rom_sha": "dab6a64e8c43faa0c44bd98f58fcf9eb33e857f056e2d788c12d30fb09dafaa5",
+    "diff_by_bank_vs_B5": [
+      549,
+      372,
+      19,
+      19
+    ]
+  },
+  "G2K": {
+    "archive_sha": "898455f0d697aa1092d79de872a43ced894beee5c855581177dc641bd9eede5a",
+    "manifest_entries": 35,
+    "rom_sha": "b921c89fbf880492f5b4a5583cdb1f35f4aa1b73f81f730c5f12ead21651d53a",
+    "diff_by_bank_vs_B5": [
+      864,
+      687,
+      41,
+      41
+    ]
+  },
+  "G2": {
+    "archive_sha": "31e3efea2b06c25834efdea4f3bf3b556f81738c00f8eced3456a47ee915ce26",
+    "manifest_entries": 35,
+    "rom_sha": "93aab0110e8f16f267924f117f2a79b42438f05e83ae0bcb0308412097ea3594",
+    "diff_by_bank_vs_B5": [
+      933,
+      756,
+      41,
+      41
+    ]
+  },
+  "G1T": {
+    "archive_sha": "338da0287d7681618930893ca081915a9e1eefd4ff761a576ae9c3431b452be3",
+    "manifest_entries": 35,
+    "rom_sha": "fdd36d204c16b18cf9815b031862eabd28df899c850cb05c931c03fe6e13de9c",
+    "diff_by_bank_vs_B5": [
+      1083,
+      912,
+      41,
+      41
+    ]
+  },
+  "native": {
+    "sha": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48",
+    "bank_sha": [
+      "73d6d27bee75200dd8d67bbba7696fa53fd0a0964fdeaf08aa68c10d95b2e506",
+      "da5a072405e17dfce668329b56f0afa28f39f3ff5d0b458431fb6950c6ac317d",
+      "772cf8a6390b93ecbe133a03ad8311e754e225302c7a76602654234721eed803",
+      "ed718d38a7b3b5b7475eb3504d62599d75b45abcae4256c3d8ef4ffbe7337ff7"
+    ]
+  }
+}

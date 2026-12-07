@@ -1,0 +1,83 @@
+{
+  "frames": 15668,
+  "counts": {
+    "black_frames": 0,
+    "screen_0": 89,
+    "screen_1": 14973,
+    "map0_cell_checks": 2813941,
+    "map0_low_contrast_cells": 0,
+    "map0_frames": 12077,
+    "map1_cell_checks": 1430624,
+    "map1_low_contrast_cells": 0,
+    "map1_frames": 2896,
+    "screen_2": 606
+  },
+  "witness_low_contrast": [],
+  "synthetic_observation_negatives": {
+    "wrong_map": {
+      "frame_index": 89,
+      "actual_missing": 0,
+      "modified_missing": 147,
+      "deleted_cell_count": 147
+    },
+    "deleted_rail_cell": {
+      "actual_missing": 0,
+      "modified_missing": 1,
+      "cell": [
+        2,
+        5
+      ]
+    }
+  },
+  "alignment": "video index i mapped to state row index i+11 (pre-render previous state)",
+  "shot_labels": [
+    [
+      21,
+      "title"
+    ],
+    [
+      90,
+      "level 1"
+    ],
+    [
+      205,
+      "full train map 0"
+    ],
+    [
+      225,
+      "risk delivery"
+    ],
+    [
+      1013,
+      "full train map 1"
+    ],
+    [
+      2753,
+      "safe delivery"
+    ],
+    [
+      5178,
+      "level 9"
+    ],
+    [
+      5249,
+      "explosion 24"
+    ],
+    [
+      5257,
+      "explosion 16"
+    ],
+    [
+      5265,
+      "explosion 8"
+    ],
+    [
+      5272,
+      "explosion 1"
+    ],
+    [
+      5993,
+      "gameover"
+    ]
+  ]
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 6208.0,
+    "median_score": 920.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 6368.0,
+    "median_score": 6190.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "n": 6,
+    "L9": 3,
+    "median_t9": 7936,
+    "median_score": 685.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 0,
+    "median_t9": null,
+    "median_score": 1560.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 13600.0,
+    "median_score": 790.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 6096.0,
+    "median_score": 6580.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "n": 6,
+    "L9": 1,
+    "median_t9": 10480,
+    "median_score": 760.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 0,
+    "median_t9": null,
+    "median_score": 2060.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 10240.0,
+    "median_score": 810.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 6096.0,
+    "median_score": 6710.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "n": 6,
+    "L9": 0,
+    "median_t9": null,
+    "median_score": 760.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 0,
+    "median_t9": null,
+    "median_score": 2060.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 9232.0,
+    "median_score": 830.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 5088.0,
+    "median_score": 8730.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "n": 6,
+    "L9": 4,
+    "median_t9": 9192.0,
+    "median_score": 800.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 4832.0,
+    "median_score": 2180.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 8224.0,
+    "median_score": 830.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 4384.0,
+    "median_score": 9190.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "n": 6,
+    "L9": 2,
+    "median_t9": 8084.0,
+    "median_score": 860.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 0,
+    "median_t9": null,
+    "median_score": 1720.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 9584.0,
+    "median_score": 770.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 5088.0,
+    "median_score": 6350.0,
+    "median_crashes": 0.0
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "n": 6,
+    "L9": 3,
+    "median_t9": 9568,
+    "median_score": 875.0,
+    "median_crashes": 3.0
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "n": 6,
+    "L9": 6,
+    "median_t9": 4832.0,
+    "median_score": 2180.0,
+    "median_crashes": 3.0
+  }
+]

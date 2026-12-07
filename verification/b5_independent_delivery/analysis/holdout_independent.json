@@ -1,0 +1,3143 @@
+[
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6208,
+    "crashes": 0,
+    "score": 920,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6368,
+    "crashes": 0,
+    "score": 6190,
+    "cap": null,
+    "deliveries": 91,
+    "witnesses": {}
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 7857,
+    "level": 9,
+    "t9": 7056,
+    "crashes": 3,
+    "score": 1250,
+    "cap": null,
+    "deliveries": 25,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 5092,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      },
+      "1/8a/1": {
+        "t": 6380,
+        "level": 8,
+        "clock": 212,
+        "gate": 84,
+        "phase": 4
+      },
+      "0/8a/0": {
+        "t": 7832,
+        "level": 9,
+        "clock": 104,
+        "gate": 76,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 3777,
+    "level": 3,
+    "t9": null,
+    "crashes": 3,
+    "score": 740,
+    "cap": null,
+    "deliveries": 8,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2192,
+        "level": 2,
+        "clock": 144,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3752,
+        "level": 3,
+        "clock": 120,
+        "gate": 116,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7325,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 680,
+    "cap": null,
+    "deliveries": 23,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 5328,
+        "level": 6,
+        "clock": 208,
+        "gate": 100,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6160,
+        "level": 7,
+        "clock": 248,
+        "gate": 92,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 7300,
+        "level": 8,
+        "clock": 84,
+        "gate": 84,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 8085,
+    "level": 9,
+    "t9": 7936,
+    "crashes": 3,
+    "score": 470,
+    "cap": null,
+    "deliveries": 24,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1184,
+        "level": 2,
+        "clock": 160,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6132,
+        "level": 7,
+        "clock": 220,
+        "gate": 92,
+        "phase": 4
+      },
+      "0/8a/1": {
+        "t": 8060,
+        "level": 9,
+        "clock": 76,
+        "gate": 76,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 9493,
+    "level": 9,
+    "t9": 8672,
+    "crashes": 3,
+    "score": 690,
+    "cap": null,
+    "deliveries": 25,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "1/8a/1": {
+        "t": 3848,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 9468,
+        "level": 9,
+        "clock": 204,
+        "gate": 76,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 6513,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 650,
+    "cap": null,
+    "deliveries": 20,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 3104,
+        "level": 4,
+        "clock": 32,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6160,
+        "level": 7,
+        "clock": 248,
+        "gate": 92,
+        "phase": 0
+      },
+      "0/2c/0": {
+        "t": 6488,
+        "level": 7,
+        "clock": 40,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "F2",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 4417,
+    "level": 5,
+    "t9": null,
+    "crashes": 3,
+    "score": 1560,
+    "cap": null,
+    "deliveries": 13,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 3712,
+        "level": 5,
+        "clock": 104,
+        "gate": 104,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 4392,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 13600,
+    "crashes": 0,
+    "score": 790,
+    "cap": null,
+    "deliveries": 79,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6580,
+    "cap": null,
+    "deliveries": 86,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 11285,
+    "level": 9,
+    "t9": 10480,
+    "crashes": 3,
+    "score": 1540,
+    "cap": null,
+    "deliveries": 32,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 6620,
+        "level": 7,
+        "clock": 220,
+        "gate": 92,
+        "phase": 4
+      },
+      "1/8a/0": {
+        "t": 9452,
+        "level": 8,
+        "clock": 212,
+        "gate": 84,
+        "phase": 4
+      },
+      "0/8a/0": {
+        "t": 11260,
+        "level": 9,
+        "clock": 204,
+        "gate": 76,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 7973,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 1090,
+    "cap": null,
+    "deliveries": 21,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2192,
+        "level": 2,
+        "clock": 144,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 7948,
+        "level": 7,
+        "clock": 220,
+        "gate": 92,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7617,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 680,
+    "cap": null,
+    "deliveries": 23,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 5560,
+        "level": 5,
+        "clock": 184,
+        "gate": 104,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 7432,
+        "level": 6,
+        "clock": 240,
+        "gate": 100,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 7592,
+        "level": 7,
+        "clock": 120,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 8897,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 570,
+    "cap": null,
+    "deliveries": 24,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1184,
+        "level": 2,
+        "clock": 160,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 8564,
+        "level": 7,
+        "clock": 92,
+        "gate": 92,
+        "phase": 4
+      },
+      "0/2c/0": {
+        "t": 8872,
+        "level": 7,
+        "clock": 120,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 10397,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 840,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3600,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      },
+      "1/8a/1": {
+        "t": 10372,
+        "level": 8,
+        "clock": 84,
+        "gate": 84,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 6777,
+    "level": 6,
+    "t9": null,
+    "crashes": 3,
+    "score": 650,
+    "cap": null,
+    "deliveries": 20,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 3336,
+        "level": 3,
+        "clock": 8,
+        "gate": 116,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3728,
+        "level": 3,
+        "clock": 120,
+        "gate": 116,
+        "phase": 0
+      },
+      "1/2c/0": {
+        "t": 6752,
+        "level": 6,
+        "clock": 48,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q2",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 10240,
+    "crashes": 0,
+    "score": 810,
+    "cap": null,
+    "deliveries": 81,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 6096,
+    "crashes": 0,
+    "score": 6710,
+    "cap": null,
+    "deliveries": 88,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 9501,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1350,
+    "cap": null,
+    "deliveries": 25,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 6620,
+        "level": 7,
+        "clock": 220,
+        "gate": 92,
+        "phase": 4
+      },
+      "1/8a/1": {
+        "t": 7788,
+        "level": 8,
+        "clock": 84,
+        "gate": 84,
+        "phase": 4
+      },
+      "1/8a/0": {
+        "t": 9476,
+        "level": 8,
+        "clock": 212,
+        "gate": 84,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 7973,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 1090,
+    "cap": null,
+    "deliveries": 21,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2192,
+        "level": 2,
+        "clock": 144,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 7948,
+        "level": 7,
+        "clock": 220,
+        "gate": 92,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7589,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 680,
+    "cap": null,
+    "deliveries": 23,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 5560,
+        "level": 5,
+        "clock": 184,
+        "gate": 104,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 6396,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      },
+      "0/8a/0": {
+        "t": 7564,
+        "level": 7,
+        "clock": 92,
+        "gate": 92,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 8897,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 570,
+    "cap": null,
+    "deliveries": 24,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1184,
+        "level": 2,
+        "clock": 160,
+        "gate": 120,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 8564,
+        "level": 7,
+        "clock": 92,
+        "gate": 92,
+        "phase": 4
+      },
+      "0/2c/0": {
+        "t": 8872,
+        "level": 7,
+        "clock": 120,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 10409,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 840,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3600,
+        "level": 5,
+        "clock": 248,
+        "gate": 104,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 10384,
+        "level": 8,
+        "clock": 96,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 6577,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 650,
+    "cap": null,
+    "deliveries": 20,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 3336,
+        "level": 3,
+        "clock": 8,
+        "gate": 116,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3728,
+        "level": 3,
+        "clock": 120,
+        "gate": 116,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q3",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 5161,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 2060,
+    "cap": null,
+    "deliveries": 18,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 2544,
+        "level": 4,
+        "clock": 240,
+        "gate": 112,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 3836,
+        "level": 6,
+        "clock": 228,
+        "gate": 100,
+        "phase": 4
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9232,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 8730,
+    "cap": null,
+    "deliveries": 92,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 13609,
+    "level": 9,
+    "t9": 8136,
+    "crashes": 3,
+    "score": 1850,
+    "cap": null,
+    "deliveries": 41,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 6752,
+        "level": 8,
+        "clock": 96,
+        "gate": 92,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 12816,
+        "level": 9,
+        "clock": 248,
+        "gate": 84,
+        "phase": 0
+      },
+      "0/2c/0": {
+        "t": 13584,
+        "level": 9,
+        "clock": 224,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 9889,
+    "level": 9,
+    "t9": 9072,
+    "crashes": 3,
+    "score": 1380,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2192,
+        "level": 2,
+        "clock": 144,
+        "gate": 124,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 9864,
+        "level": 9,
+        "clock": 88,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7601,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 660,
+    "cap": null,
+    "deliveries": 22,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 5328,
+        "level": 6,
+        "clock": 208,
+        "gate": 108,
+        "phase": 0
+      },
+      "1/8a/1": {
+        "t": 6408,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/1": {
+        "t": 7576,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 11457,
+    "level": 9,
+    "t9": 9312,
+    "crashes": 3,
+    "score": 760,
+    "cap": null,
+    "deliveries": 32,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1184,
+        "level": 2,
+        "clock": 160,
+        "gate": 124,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 11432,
+        "level": 9,
+        "clock": 120,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 10145,
+    "level": 9,
+    "t9": 9680,
+    "crashes": 3,
+    "score": 840,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3600,
+        "level": 5,
+        "clock": 248,
+        "gate": 112,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 6513,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 650,
+    "cap": null,
+    "deliveries": 20,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 3104,
+        "level": 4,
+        "clock": 32,
+        "gate": 116,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6160,
+        "level": 7,
+        "clock": 248,
+        "gate": 100,
+        "phase": 0
+      },
+      "0/2c/0": {
+        "t": 6488,
+        "level": 7,
+        "clock": 40,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q4",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 8224,
+    "crashes": 0,
+    "score": 830,
+    "cap": null,
+    "deliveries": 83,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 4384,
+    "crashes": 0,
+    "score": 9190,
+    "cap": null,
+    "deliveries": 94,
+    "witnesses": {}
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 7585,
+    "level": 9,
+    "t9": 6424,
+    "crashes": 3,
+    "score": 1150,
+    "cap": null,
+    "deliveries": 25,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 6368,
+        "level": 8,
+        "clock": 224,
+        "gate": 92,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6528,
+        "level": 9,
+        "clock": 104,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 7985,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 1090,
+    "cap": null,
+    "deliveries": 21,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2192,
+        "level": 2,
+        "clock": 144,
+        "gate": 124,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 7960,
+        "level": 7,
+        "clock": 232,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7217,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 540,
+    "cap": null,
+    "deliveries": 21,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 5328,
+        "level": 6,
+        "clock": 208,
+        "gate": 108,
+        "phase": 0
+      },
+      "1/8a/1": {
+        "t": 6408,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 7192,
+        "level": 7,
+        "clock": 232,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 8665,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 590,
+    "cap": null,
+    "deliveries": 25,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1184,
+        "level": 2,
+        "clock": 160,
+        "gate": 124,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 8312,
+        "level": 8,
+        "clock": 96,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 10545,
+    "level": 9,
+    "t9": 9744,
+    "crashes": 3,
+    "score": 940,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "1/8a/1": {
+        "t": 5128,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 10520,
+        "level": 9,
+        "clock": 232,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 7721,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 780,
+    "cap": null,
+    "deliveries": 23,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 3104,
+        "level": 4,
+        "clock": 32,
+        "gate": 116,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "Q5",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 4153,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1720,
+    "cap": null,
+    "deliveries": 16,
+    "witnesses": {
+      "1/8a/0": {
+        "t": 2800,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 2960,
+        "level": 7,
+        "clock": 120,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "safe",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 9584,
+    "crashes": 0,
+    "score": 770,
+    "cap": null,
+    "deliveries": 77,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120701,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120702,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120703,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120704,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120705,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "informed",
+    "seed": 120706,
+    "frames": 24000,
+    "level": 9,
+    "t9": 5088,
+    "crashes": 0,
+    "score": 6350,
+    "cap": null,
+    "deliveries": 85,
+    "witnesses": {}
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120701,
+    "frames": 8105,
+    "level": 8,
+    "t9": null,
+    "crashes": 3,
+    "score": 1130,
+    "cap": null,
+    "deliveries": 24,
+    "witnesses": {
+      "1/8a/1": {
+        "t": 5360,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6912,
+        "level": 7,
+        "clock": 232,
+        "gate": 100,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 8080,
+        "level": 8,
+        "clock": 96,
+        "gate": 92,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120702,
+    "frames": 10529,
+    "level": 9,
+    "t9": 9328,
+    "crashes": 3,
+    "score": 1500,
+    "cap": null,
+    "deliveries": 29,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 2256,
+        "level": 2,
+        "clock": 208,
+        "gate": 124,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 10504,
+        "level": 9,
+        "clock": 216,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120703,
+    "frames": 7233,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 440,
+    "cap": null,
+    "deliveries": 21,
+    "witnesses": {
+      "0/8a/0": {
+        "t": 3192,
+        "level": 3,
+        "clock": 120,
+        "gate": 120,
+        "phase": 0
+      },
+      "1/2c/0": {
+        "t": 5640,
+        "level": 6,
+        "clock": 240,
+        "gate": 108,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120704,
+    "frames": 13113,
+    "level": 9,
+    "t9": 9568,
+    "crashes": 3,
+    "score": 910,
+    "cap": null,
+    "deliveries": 36,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 1216,
+        "level": 2,
+        "clock": 192,
+        "gate": 124,
+        "phase": 0
+      },
+      "0/2c/0": {
+        "t": 13088,
+        "level": 9,
+        "clock": 240,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120705,
+    "frames": 10529,
+    "level": 9,
+    "t9": 10032,
+    "crashes": 3,
+    "score": 840,
+    "cap": null,
+    "deliveries": 28,
+    "witnesses": {
+      "0/2c/0": {
+        "t": 72,
+        "level": 1,
+        "clock": 72,
+        "gate": 128,
+        "phase": 0
+      },
+      "1/8a/0": {
+        "t": 9976,
+        "level": 8,
+        "clock": 224,
+        "gate": 92,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 10504,
+        "level": 9,
+        "clock": 216,
+        "gate": 84,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "novice",
+    "seed": 120706,
+    "frames": 6769,
+    "level": 7,
+    "t9": null,
+    "crashes": 3,
+    "score": 650,
+    "cap": null,
+    "deliveries": 20,
+    "witnesses": {
+      "1/2c/0": {
+        "t": 3232,
+        "level": 4,
+        "clock": 160,
+        "gate": 116,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 6416,
+        "level": 7,
+        "clock": 248,
+        "gate": 100,
+        "phase": 0
+      },
+      "0/2c/0": {
+        "t": 6744,
+        "level": 7,
+        "clock": 40,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120701,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120702,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120703,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120704,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120705,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  },
+  {
+    "curve": "B5",
+    "profile": "risk_always",
+    "seed": 120706,
+    "frames": 5297,
+    "level": 9,
+    "t9": 4832,
+    "crashes": 3,
+    "score": 2180,
+    "cap": null,
+    "deliveries": 19,
+    "witnesses": {
+      "0/8a/1": {
+        "t": 2680,
+        "level": 5,
+        "clock": 120,
+        "gate": 112,
+        "phase": 0
+      },
+      "0/8a/0": {
+        "t": 3968,
+        "level": 7,
+        "clock": 104,
+        "gate": 100,
+        "phase": 0
+      }
+    }
+  }
+]

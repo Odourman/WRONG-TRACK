@@ -1,0 +1,962 @@
+{
+  "base": "build",
+  "context_nodes": 5567,
+  "edges": 6006,
+  "max_nested_jsr": 2,
+  "static_min_sp": 251,
+  "max_stackpaths": [
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf5b8",
+          "target": "GateSignalClock"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf610",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf667",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf682",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf698",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6ae",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6cc",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6d3",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6da",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6e1",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf371",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf404",
+          "target": "NextAltPacked"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf4b3",
+          "target": "Q4Progress"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf4d7",
+          "target": "InitPath"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xfbd3",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf70b",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf714",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf721",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf72a",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 0,
+      "calls": [
+        {
+          "callsite": "0xf2ff",
+          "target": "AudioTick"
+        },
+        {
+          "callsite": "0xf78f",
+          "target": "MotorAllowed"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf5b8",
+          "target": "GateSignalClock"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf610",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf667",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf682",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf698",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6ae",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6cc",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6d3",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6da",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6e1",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf371",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf404",
+          "target": "NextAltPacked"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf4b3",
+          "target": "Q4Progress"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf4d7",
+          "target": "InitPath"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xfbd3",
+          "target": "Coord"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf70b",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf714",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf721",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "HudFast"
+        },
+        {
+          "callsite": "0xf72a",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 1,
+      "calls": [
+        {
+          "callsite": "0xf2ff",
+          "target": "AudioTick"
+        },
+        {
+          "callsite": "0xf78f",
+          "target": "MotorAllowed"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf5b8",
+          "target": "GateSignalClock"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf6c8",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf6cf",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf6d6",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf6dd",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf906",
+          "target": "ResultMake"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "PrepareResult"
+        },
+        {
+          "callsite": "0xf90f",
+          "target": "ResultMake"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf371",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf38f",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf707",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf710",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf71d",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf726",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 2,
+      "calls": [
+        {
+          "callsite": "0xf2ff",
+          "target": "AudioTick"
+        },
+        {
+          "callsite": "0xf78f",
+          "target": "MotorAllowed"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf5b8",
+          "target": "GateSignalClock"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6c8",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6cf",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6d6",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf05d",
+          "target": "Render"
+        },
+        {
+          "callsite": "0xf6dd",
+          "target": "PositionX"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf371",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2f9",
+          "target": "Update"
+        },
+        {
+          "callsite": "0xf38f",
+          "target": "Init"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf707",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf710",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf71d",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2fc",
+          "target": "MakeHud"
+        },
+        {
+          "callsite": "0xf726",
+          "target": "HudPair"
+        }
+      ]
+    },
+    {
+      "bank": 3,
+      "calls": [
+        {
+          "callsite": "0xf2ff",
+          "target": "AudioTick"
+        },
+        {
+          "callsite": "0xf78f",
+          "target": "MotorAllowed"
+        }
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "bank": 0,
+      "instruction_count": 1264,
+      "reachable_instruction_count": 1240,
+      "instruction_bytes": 2478,
+      "unreachable_instruction_bytes": 46,
+      "unreachable_not_rom_read_bytes": 46,
+      "contiguous_ranges": 6,
+      "largest": 21
+    },
+    {
+      "bank": 1,
+      "instruction_count": 1264,
+      "reachable_instruction_count": 1240,
+      "instruction_bytes": 2478,
+      "unreachable_instruction_bytes": 46,
+      "unreachable_not_rom_read_bytes": 46,
+      "contiguous_ranges": 6,
+      "largest": 21
+    },
+    {
+      "bank": 2,
+      "instruction_count": 1363,
+      "reachable_instruction_count": 657,
+      "instruction_bytes": 2680,
+      "unreachable_instruction_bytes": 1388,
+      "unreachable_not_rom_read_bytes": 1281,
+      "contiguous_ranges": 4,
+      "largest": 554
+    },
+    {
+      "bank": 3,
+      "instruction_count": 1176,
+      "reachable_instruction_count": 745,
+      "instruction_bytes": 2314,
+      "unreachable_instruction_bytes": 834,
+      "unreachable_not_rom_read_bytes": 727,
+      "contiguous_ranges": 3,
+      "largest": 506
+    }
+  ],
+  "page_crossing_branches_reachable": [
+    [
+      0,
+      "0xf4ed",
+      "0xf510"
+    ],
+    [
+      0,
+      "0xf4fa",
+      "0xf511"
+    ],
+    [
+      0,
+      "0xf50c",
+      "0xf4f6"
+    ],
+    [
+      0,
+      "0xf50e",
+      "0xf4f6"
+    ],
+    [
+      0,
+      "0xf5fa",
+      "0xf606"
+    ],
+    [
+      1,
+      "0xf4ed",
+      "0xf510"
+    ],
+    [
+      1,
+      "0xf4fa",
+      "0xf511"
+    ],
+    [
+      1,
+      "0xf50c",
+      "0xf4f6"
+    ],
+    [
+      1,
+      "0xf50e",
+      "0xf4f6"
+    ],
+    [
+      1,
+      "0xf5fa",
+      "0xf606"
+    ]
+  ],
+  "limitations": "Conservative branches, no exact loop counts, known stable screen bank assumptions, indirect ROM pages overapproximated, no async interrupts. Does not prove arbitrary corrupted RAM or global exact WCET."
+}

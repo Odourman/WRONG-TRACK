@@ -1,0 +1,24 @@
+[
+  {
+    "bank": 0,
+    "domain_cases": 192,
+    "domain_next_errors": 0,
+    "domain_alt_errors": 0,
+    "stack_errors": 0,
+    "outside_domain_cases": 64,
+    "outside_next_not_ff": 38,
+    "outside_alt_not_ff": 0,
+    "fixture_sha": "8ce0669b8b7f01259f6e0475d5afd17937f3f3a642ec0090f4ce2923a188b563"
+  },
+  {
+    "bank": 1,
+    "domain_cases": 192,
+    "domain_next_errors": 0,
+    "domain_alt_errors": 0,
+    "stack_errors": 0,
+    "outside_domain_cases": 64,
+    "outside_next_not_ff": 38,
+    "outside_alt_not_ff": 0,
+    "fixture_sha": "d7405096b668fba5ac653078f7a8629989da5fbe40753740b5134cdf34e8ceec"
+  }
+]

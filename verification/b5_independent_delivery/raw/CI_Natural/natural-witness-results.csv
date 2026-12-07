@@ -1,0 +1,12 @@
+test,observed,expected,pass
+risk_always/natural_start,01 01 00 00 03 00,01 01 00 00 03 00,true
+risk_always/t2680,0/8a/1/L5/clock120/gate112/anim24,0/8a/1/L5/clock120/gate112/anim24,true
+risk_always/t3968,0/8a/0/L7/clock104/gate100/anim24,0/8a/0/L7/clock104/gate100/anim24,true
+risk_always/guard,165,165,true
+risk_always/minSP,251,251,true
+novice_120701/natural_start,01 01 00 00 03 00,01 01 00 00 03 00,true
+novice_120701/t5360,1/8a/1/L6/clock240/gate108/anim24,1/8a/1/L6/clock240/gate108/anim24,true
+novice_120701/t6912,0/8a/0/L7/clock232/gate100/anim24,0/8a/0/L7/clock232/gate100/anim24,true
+novice_120701/t8080,1/8a/0/L8/clock96/gate92/anim24,1/8a/0/L8/clock96/gate92/anim24,true
+novice_120701/guard,165,165,true
+novice_120701/minSP,251,251,true

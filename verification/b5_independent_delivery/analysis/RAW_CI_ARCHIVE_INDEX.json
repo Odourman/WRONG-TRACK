@@ -1,0 +1,37 @@
+{
+  "WT_Independent_B4.zip": {
+    "archive_sha256": "ef8a77e33921ff1aadb0005a78f38627590a1f128ac52f8c5acebcfe4630695e",
+    "entries": 35,
+    "rom_sha256": "dd00404a4385de85387361a57bd1856c7b9fd98a3ff09e017cb0cdcd3ad0950f"
+  },
+  "WT_Independent_B5.zip": {
+    "archive_sha256": "4d1443c2f6fb6a0db4f1745b900ca361d28c81b0c428556ad0375e994c80f40a",
+    "entries": 57,
+    "rom_sha256": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48"
+  },
+  "WT_Independent_Fixtures_B4.zip": {
+    "archive_sha256": "0cf65c03e70405cdaaa2dff47b84ce6c43afc3f3716cfff8a6be4617df95c3a6",
+    "entries": 14,
+    "rom_sha256": "dd00404a4385de85387361a57bd1856c7b9fd98a3ff09e017cb0cdcd3ad0950f"
+  },
+  "WT_Independent_Fixtures_B5.zip": {
+    "archive_sha256": "715da5c9b3234f5d3f405c1992e67708fe1eca4e4ac6ab4ec7cc8668fc7170ab",
+    "entries": 14,
+    "rom_sha256": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48"
+  },
+  "WT_Independent_Natural.zip": {
+    "archive_sha256": "cd6924d6e8fe5ded7dd1716128e36ce7180ca28960eb79f5418062190f0c330c",
+    "entries": 14,
+    "rom_sha256": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48"
+  },
+  "WT_Independent_RESET.zip": {
+    "archive_sha256": "834194dbf36c846e4d1dd9aed3863dbb752b4da56e3f80c068a6600bf013aa3e",
+    "entries": 25,
+    "rom_sha256": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48"
+  },
+  "WT_Independent_Stress.zip": {
+    "archive_sha256": "6e1ae9e51235ba15088700e8a64b0c0b492916c5a863324d823951d08225d628",
+    "entries": 14,
+    "rom_sha256": "781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48"
+  }
+}

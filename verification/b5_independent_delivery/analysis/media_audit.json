@@ -1,0 +1,248 @@
+{
+  "pv-nine": {
+    "frames_with_writes": 15667,
+    "register_writes": 64462,
+    "checks": 64462,
+    "errors": [],
+    "error_count": 0,
+    "effect_frames": {
+      "muted_effect": 13597,
+      "sfx3": 280,
+      "sfx1": 722,
+      "sfx5": 340,
+      "sfx6": 108,
+      "sfx2": 60,
+      "sfx4": 560
+    },
+    "raster_clock_range": {
+      "25": [
+        52564,
+        57886
+      ],
+      "26": [
+        52597,
+        58063
+      ],
+      "21": [
+        52504,
+        57823
+      ],
+      "23": [
+        52528,
+        57847
+      ],
+      "22": [
+        52639,
+        57979
+      ],
+      "24": [
+        52663,
+        58021
+      ]
+    }
+  },
+  "strategic": {
+    "frames_with_writes": 8783,
+    "register_writes": 37378,
+    "checks": 37378,
+    "errors": [],
+    "error_count": 0,
+    "effect_frames": {
+      "muted_effect": 7376,
+      "sfx3": 225,
+      "sfx1": 574,
+      "sfx5": 80,
+      "sfx2": 280,
+      "sfx6": 136,
+      "sfx4": 112
+    },
+    "raster_clock_range": {
+      "25": [
+        52564,
+        57886
+      ],
+      "26": [
+        52597,
+        58063
+      ],
+      "21": [
+        52504,
+        57823
+      ],
+      "23": [
+        52528,
+        57847
+      ],
+      "22": [
+        52639,
+        57979
+      ],
+      "24": [
+        52663,
+        58021
+      ]
+    }
+  },
+  "cautious": {
+    "frames_with_writes": 12587,
+    "register_writes": 52962,
+    "checks": 52962,
+    "errors": [],
+    "error_count": 0,
+    "effect_frames": {
+      "muted_effect": 11193,
+      "sfx3": 210,
+      "sfx1": 420,
+      "sfx2": 660,
+      "sfx6": 104
+    },
+    "raster_clock_range": {
+      "25": [
+        52648,
+        57883
+      ],
+      "26": [
+        52681,
+        58060
+      ],
+      "21": [
+        52588,
+        57820
+      ],
+      "23": [
+        52612,
+        57844
+      ],
+      "22": [
+        52741,
+        57976
+      ],
+      "24": [
+        52783,
+        58018
+      ]
+    }
+  },
+  "random": {
+    "frames_with_writes": 19143,
+    "register_writes": 77950,
+    "checks": 77950,
+    "errors": [],
+    "error_count": 0,
+    "effect_frames": {
+      "muted_effect": 17305,
+      "sfx3": 280,
+      "sfx1": 514,
+      "sfx5": 180,
+      "sfx6": 152,
+      "sfx4": 532,
+      "sfx2": 180
+    },
+    "raster_clock_range": {
+      "25": [
+        52564,
+        57886
+      ],
+      "26": [
+        52597,
+        58063
+      ],
+      "21": [
+        52504,
+        57823
+      ],
+      "23": [
+        52528,
+        57847
+      ],
+      "22": [
+        52639,
+        57979
+      ],
+      "24": [
+        52663,
+        58021
+      ]
+    }
+  },
+  "media": {
+    "frames_expected": 15668,
+    "frames_decoded": 15668,
+    "raw_frame_hashes": 15668,
+    "raw_audio_samples": 8215840,
+    "aligned_samples": 8210032,
+    "alignment_trim_samples": 5808,
+    "sample_rate": 31440,
+    "raw_min": 0,
+    "raw_max": 112,
+    "raw_zero_count": 4069204,
+    "raw_255_count": 0,
+    "aac_pcm_samples": 8355840,
+    "aac_peak": 0.8069295883178711,
+    "aac_peak_dbfs": -1.8632871925259253,
+    "aac_clipped_samples": 0,
+    "video_sha256": "b6c0813632a58c620649c75203f3d9416597fdc064c80467661dfc45bf49f45e",
+    "visual_frames": [
+      [
+        18,
+        "title",
+        31
+      ],
+      [
+        88,
+        "level 1",
+        101
+      ],
+      [
+        204,
+        "full train map 0",
+        217
+      ],
+      [
+        224,
+        "risk delivery",
+        237
+      ],
+      [
+        1012,
+        "full train map 1",
+        1025
+      ],
+      [
+        2752,
+        "safe delivery",
+        2765
+      ],
+      [
+        5176,
+        "level 9",
+        5189
+      ],
+      [
+        5248,
+        "explosion 24",
+        5261
+      ],
+      [
+        5256,
+        "explosion 16",
+        5269
+      ],
+      [
+        5264,
+        "explosion 8",
+        5277
+      ],
+      [
+        5271,
+        "explosion 1",
+        5284
+      ],
+      [
+        5992,
+        "gameover",
+        6005
+      ]
+    ]
+  }
+}
