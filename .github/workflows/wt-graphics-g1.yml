@@ -1,7 +1,7 @@
-name: G1 experimental graphics regression
+name: G1T title and graphics regression
 on:
   push:
-    branches: [experiment/graphics-math-g1-20261207]
+    branches: [experiment/graphics-math-g1t-title-20261207]
     paths: ['.github/workflows/wt-graphics-g1.yml','lab/graphics_math_20261207/**']
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [AP3, G1]
+        version: [G1T]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -45,10 +45,11 @@ jobs:
               cp production/game.asm src/main.asm
               H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a
               ;;
-            G1)
+            G1T)
               cp lab/graphics_math_20261207/G1/production/{game.asm,tables.inc,graphs.json} production/
+              cp lab/graphics_math_20261207/G1T/tables.inc production/tables.inc
               cp production/game.asm src/main.asm
-              H=17b2711f2bade4076cfbcf0c2e038340fe489735268494401d3786c6aa47fdef
+              H=fdd36d204c16b18cf9815b031862eabd28df899c850cb05c931c03fe6e13de9c
               ;;
           esac
           echo 'cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291  tools/dasm' | sha256sum -c
@@ -70,8 +71,8 @@ jobs:
         run: |
           set -euxo pipefail
           export WT_FORECAST=1
-          case "${{ matrix.version }}" in F2) export WT_AP=0;; AP2) export WT_AP=2;; AP3|G1) export WT_AP=3;; esac
-          export WT_G1=0; if [ "${{ matrix.version }}" = G1 ]; then export WT_G1=1; fi
+          case "${{ matrix.version }}" in F2) export WT_AP=0;; AP2) export WT_AP=2;; AP3|G1T) export WT_AP=3;; esac
+          export WT_G1=0; if [ "${{ matrix.version }}" = G1T ]; then export WT_G1=1; fi
           if [ "${{ matrix.version }}" = fixtures ]; then
             set +e
             /tmp/pvfixtures "$PWD/out/rom.bin" "$PWD/out" | tee out/fixtures.log
