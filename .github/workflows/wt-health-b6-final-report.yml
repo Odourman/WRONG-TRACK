@@ -1,0 +1,25 @@
+name: HEALTH I final report readback and archive
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['health/b6/final_closure/FINAL_REPORT_TO_MAIN.md','.github/workflows/wt-health-b6-final-report.yml']
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm frozen B6 and package actual report
+        run: |
+          set -euxo pipefail
+          echo 'a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169  health/b6/WRONG_TRACK_B6_NTSC_F6.bin' | sha256sum -c
+          mkdir -p report
+          cp health/b6/final_closure/FINAL_REPORT_TO_MAIN.md report/
+          git rev-parse HEAD > report/REPORT_COMMIT.txt
+          (cd report; sha256sum FINAL_REPORT_TO_MAIN.md REPORT_COMMIT.txt | tee SHA256SUMS.txt; sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WRONG_TRACK_HEALTH_I_B6_FINAL_CLOSURE
+          path: report/
