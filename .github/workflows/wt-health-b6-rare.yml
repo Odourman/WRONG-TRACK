@@ -1,0 +1,46 @@
+name: HEALTH I natural rare collision replays
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-rare.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48091803813
+          name: HEALTH-recovery-kit
+          path: kit
+      - name: Replay original independently derived input schedules
+        run: |
+          set -euxo pipefail
+          mkdir -p out/B5 out/B6
+          (cd kit && sha256sum -c SHA256SUMS.txt)
+          echo '781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48  kit/B5/rom.bin' | sha256sum -c
+          echo 'a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169  kit/B6/rom.bin' | sha256sum -c
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/rare
+          cp verification/b5_independent/natural.go /tmp/gopher-src/cmd/rare/main.go
+          (cd /tmp/gopher-src; go build -o "$GITHUB_WORKSPACE/out/rare" ./cmd/rare)
+          for v in B5 B6; do out/rare "$PWD/kit/$v/rom.bin" "$PWD/out/$v" | tee out/$v/replay.log; done
+          cmp out/B5/natural-witness-results.csv out/B6/natural-witness-results.csv
+      - name: Manifest
+        if: always()
+        run: (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-B6-rare-natural
+          path: out/
