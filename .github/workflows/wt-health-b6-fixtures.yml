@@ -1,0 +1,129 @@
+name: HEALTH I B6 fixtures comparison
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-fixtures.yml','health/b6/patch_b5.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [B5, B4, B6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Pinned simulator and exact native build
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p out /tmp/gopher-src/cmd/pvprobe /tmp/gopher-src/cmd/pvfixtures
+          L=lab/arcade_presentation
+          case "${{ matrix.version }}" in
+            F2)
+              cp lab/balance_20261206/F2/{game.asm,tables.inc} production/
+              cp production/game.asm src/main.asm
+              H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac
+              ;;
+            AP2)
+              cp "$L/AP2/production/"{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              H=c99d43a4591f8ca76869e17675ab4abd5ef46c17c3688912f354e48ea4e56d59
+              ;;
+            AP3)
+              cp "$L/AP3/production/"{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a
+              ;;
+            G2|G2H)
+              python3 research/global_optimization/generate.py "${{ matrix.version }}" /tmp/diagnostic
+              cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              case "${{ matrix.version }}" in
+                G2) H=93aab0110e8f16f267924f117f2a79b42438f05e83ae0bcb0308412097ea3594;;
+                G2H) H=15adf7bc76eb7d98cddb52f75b6f17ff94dca7ed2c7c18ee9e8a612c80926abf;;
+              esac
+              ;;
+            G2K|G2KL|G2HH|G2KLA)
+              V="${{ matrix.version }}"
+              BASE=G2; if [ "$V" = G2HH ]; then BASE=G2H; fi
+              python3 research/global_optimization/generate.py "$BASE" /tmp/diagnostic
+              python3 research/architectural_closure/patch.py "$V" /tmp/diagnostic
+              cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              case "$V" in
+                G2K) H=b921c89fbf880492f5b4a5583cdb1f35f4aa1b73f81f730c5f12ead21651d53a;;
+                G2KL) H=7990f52e45a299c22b159d894f55f9dcb4aef8b30a87d3db23b968053fbb9949;;
+                G2HH) H=0e8dda0b75a880e16b918d42e5e71fa11ed987d0bf238a6a63671c53454d05bc;;
+                G2KLA) H=f8ef53afcced92e1aa1efd6fd90f209a5ef1f8bd43b0c70ad6e99b1920ef7e61;;
+              esac
+              ;;
+            B5|B4|B6)
+              python3 research/global_optimization/generate.py G2 /tmp/diagnostic
+              python3 research/architectural_closure/patch.py G2KLA /tmp/diagnostic
+              python3 research/final_convergence/integrate.py B1 /tmp/diagnostic
+              V="${{ matrix.version }}"; BASE="$V"; if [ "$V" = B6 ]; then BASE=B5; fi
+              (cd /tmp/diagnostic; patch -p0 < "$GITHUB_WORKSPACE/research/final_convergence/$BASE.patch")
+              cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              H=781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48
+              if [ "${{ matrix.version }}" = B4 ]; then H=dd00404a4385de85387361a57bd1856c7b9fd98a3ff09e017cb0cdcd3ad0950f; fi
+              if [ "$V" = B6 ]; then
+                python3 tools/build_romdev_v.py "$PWD/tools/dasm" > out/B5-rebuild.log
+                echo "$H  production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin" | sha256sum -c
+                python3 health/b6/patch_b5.py production
+                cp production/game.asm src/main.asm
+                H=a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169
+              fi
+              ;;
+            B1|Q4SOFT)
+              V="${{ matrix.version }}"
+              python3 research/global_optimization/generate.py G2 /tmp/diagnostic
+              if [ "$V" = B1 ]; then ART=G2KLA; H=dab6a64e8c43faa0c44bd98f58fcf9eb33e857f056e2d788c12d30fb09dafaa5; else ART=G2K; H=7be36d16ffd4096ca1c78fc8d0e005b03e6ab39303bf6deb34fb9339a5da8e97; fi
+              python3 research/architectural_closure/patch.py "$ART" /tmp/diagnostic
+              python3 research/final_convergence/integrate.py "$V" /tmp/diagnostic
+              cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/
+              cp production/game.asm src/main.asm
+              ;;
+            G1T)
+              cp lab/graphics_math_20261207/G1/production/{game.asm,tables.inc,graphs.json} production/
+              cp lab/graphics_math_20261207/G1T/tables.inc production/tables.inc
+              cp production/game.asm src/main.asm
+              H=fdd36d204c16b18cf9815b031862eabd28df899c850cb05c931c03fe6e13de9c
+              ;;
+          esac
+          echo 'cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291  tools/dasm' | sha256sum -c
+          python3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log
+          cp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin
+          cp production/romdev_v/build/bank*.sym out/
+          echo "$H  out/rom.bin" | sha256sum -c
+          git -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt
+          cp verification/b5_independent/fixtures.go /tmp/gopher-src/cmd/pvfixtures/main.go
+          cp verification/b5_independent/fixtures.go out/fixture-source.go.txt
+          cp production/romdev_v/build/bank*.lst out/
+          cd /tmp/gopher-src; go build -o /tmp/pvfixtures ./cmd/pvfixtures
+      - name: Run targeted fixtures with frozen ROM
+        shell: bash
+        run: |
+          set -o pipefail
+          /tmp/pvfixtures "$PWD/out/rom.bin" "$PWD/out" | tee out/fixtures.log
+      - name: Evidence manifest
+        if: always()
+        run: |
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-fixtures-${{ matrix.version }}
+          path: out/
+          retention-days: 90
