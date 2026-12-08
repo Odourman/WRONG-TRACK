@@ -1,0 +1,62 @@
+name: HEALTH I durable closure CI archive
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-durable-archive.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: health/b6-recovery-evidence-20261208
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48091803813
+          name: HEALTH-recovery-kit
+          path: /tmp/ci/HEALTH-recovery-kit
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48091803813
+          name: HEALTH-recovery-build-log
+          path: /tmp/ci/HEALTH-recovery-build-log
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48091803813
+          name: HEALTH-recovery-negative
+          path: /tmp/ci/HEALTH-recovery-negative
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48093519809
+          name: HEALTH-B6-caller
+          path: /tmp/ci/HEALTH-B6-caller
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48094604625
+          name: HEALTH-B6-rare-natural
+          path: /tmp/ci/HEALTH-B6-rare-natural
+      - name: Verify evidence and commit durable files
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p health/b6/final_closure/ci
+          for d in /tmp/ci/*; do
+            if test -f "$d/SHA256SUMS.txt"; then (cd "$d"; sha256sum -c SHA256SUMS.txt); fi
+            n=$(basename "$d")
+            python -m zipfile -c "health/b6/final_closure/ci/$n.zip" "$d"/*
+          done
+          (cd health/b6/final_closure/ci; sha256sum *.zip > SHA256SUMS.txt)
+          git config user.name "HEALTH I evidence archive"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add health/b6/final_closure/ci
+          git commit -m "Archive qualified CI kit, negative, caller and rare natural evidence"
+          git push origin HEAD:refs/heads/health/b6-recovery-evidence-20261208
