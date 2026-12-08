@@ -1,0 +1,71 @@
+name: B6 independent permanent evidence readback
+on:
+  push:
+    branches: [verification/b6-independent-delta-20261208]
+    paths: ['.github/workflows/wt-b6-independent-publication.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact CI artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p verification/b6_delta/evidence
+          cd verification/b6_delta/evidence
+          gh api /repos/Odourman/WRONG-TRACK/actions/artifacts/16211047397/zip > B6-independent-stress.zip
+          gh api /repos/Odourman/WRONG-TRACK/actions/artifacts/16210654749/zip > B6-independent-controller-reset.zip
+          cat ../transport/WRONG_TRACK_B6_INDEPENDENT_DELTA_EVIDENCE.part* > WRONG_TRACK_B6_INDEPENDENT_DELTA_EVIDENCE.zip
+          cat ../transport/WRONG_TRACK_B6_INDEPENDENT_EXPERT_VIDEO.part* > WRONG_TRACK_B6_INDEPENDENT_EXPERT_VIDEO.zip
+          cat > EXPECTED_SHA256.txt <<'EOF'
+          06b5c2c0bc5b260ba36644e976e87bf7a0b5041e5fe9f6bde3b00d7913275f61  B6-independent-stress.zip
+          54d9c9e988dba75c30719836537b7e1667cd37ed187b6dd3e3d743abd0a0a4ec  B6-independent-controller-reset.zip
+          11f9df95dc631568f923b8d673b1165a346797f79530b500415c5b6c30786252  WRONG_TRACK_B6_INDEPENDENT_DELTA_EVIDENCE.zip
+          e4aa8010bc96a4bcbd3a2a9021aabea49203e19c51c300c57c80d86b98935a80  WRONG_TRACK_B6_INDEPENDENT_EXPERT_VIDEO.zip
+          EOF
+          sha256sum -c EXPECTED_SHA256.txt
+          echo '93c80f5b987d54873e3fdf933bee5c3e8d803bd7ae81e6da18a460d4fd6b98c2  ../FINAL_REPORT_TO_MAIN.md' | sha256sum -c
+          python - <<'PY'
+          import zipfile, hashlib, glob
+          for p in glob.glob('*.zip'):
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  for line in z.read('SHA256SUMS.txt').decode().splitlines():
+                      h,n=line.split(None,1)
+                      n=n.lstrip('*').removeprefix('./')
+                      assert hashlib.sha256(z.read(n)).hexdigest()==h,(p,n)
+                  if p.endswith('EXPERT_VIDEO.zip'):
+                      z.extract('B6_independent_expert_lossless.mkv')
+              print('Verified archive:',p)
+          PY
+          echo '6bb3fcbd23087918042eabbf1540346070273cc7c9bd6211675629741a1e10ce  B6_independent_expert_lossless.mkv' | sha256sum -c
+          sha256sum *.zip *.mkv > SHA256SUMS.txt
+      - name: Publish and read back exact commit
+        run: |
+          set -euxo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verification/b6_delta/evidence
+          git commit -m 'Archive B6 independent raw evidence, exact CI artifacts and lossless movie'
+          git push origin HEAD:refs/heads/verification/b6-independent-delta-evidence-20261208
+          git fetch origin refs/heads/verification/b6-independent-delta-evidence-20261208
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          cd verification/b6_delta/evidence
+          while read -r hash file; do
+            got="$(git show FETCH_HEAD:verification/b6_delta/evidence/"$file" | sha256sum | cut -d' ' -f1)"
+            test "$got" = "$hash"
+            printf '%s  %s\n' "$got" "$file"
+          done < SHA256SUMS.txt | tee /tmp/readback.log
+          git rev-parse FETCH_HEAD | tee -a /tmp/readback.log
+          echo PUBLICATION_READBACK_PASS | tee -a /tmp/readback.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: B6-independent-publication-readback
+          path: |
+            /tmp/readback.log
+            verification/b6_delta/evidence/SHA256SUMS.txt
