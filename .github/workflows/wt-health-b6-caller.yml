@@ -1,0 +1,38 @@
+name: HEALTH I B6 frozen decoder caller qualification
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-caller.yml','health/b6/caller/**']
+permissions:
+  contents: read
+jobs:
+  caller:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Pinned emulator caller fixtures, no package install
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          echo 'a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169  health/b6/WRONG_TRACK_B6_NTSC_F6.bin' | sha256sum -c
+          git clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src
+          test "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f
+          mkdir -p /tmp/gopher-src/cmd/caller
+          cp health/b6/caller/caller.go /tmp/gopher-src/cmd/caller/main.go
+          (cd /tmp/gopher-src; go build -o "$GITHUB_WORKSPACE/out/caller" ./cmd/caller)
+          out/caller "$PWD/health/b6/WRONG_TRACK_B6_NTSC_F6.bin" "$PWD/out" "$PWD/health/b6/source/graphs.json" | tee out/caller.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p out
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-B6-caller
+          path: out/
