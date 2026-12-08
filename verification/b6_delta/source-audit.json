@@ -1,0 +1,123 @@
+{
+  "banks": [
+    {
+      "bank": 0,
+      "changed": 148,
+      "regions": {
+        "decoder-caller": 3,
+        "relocated-color-jump": 1,
+        "hud-setup": 30,
+        "packed-decoder/color/helper/hud-loop": 114
+      },
+      "sha5": "73d6d27bee75200dd8d67bbba7696fa53fd0a0964fdeaf08aa68c10d95b2e506",
+      "sha6": "0856ff07bc06adaf63cfed100a0fe1a0747964eebaf11af179a80cbee6d4ce27",
+      "font_ranges": {
+        "FontHigh": [
+          "0xfc99",
+          "0xfcca",
+          0
+        ],
+        "FontLow": [
+          "0xfccb",
+          "0xfcfc",
+          0
+        ],
+        "FontRevHigh": [
+          "0xfd2f",
+          "0xfd60",
+          0
+        ],
+        "FontRevLow": [
+          "0xfcfd",
+          "0xfd2e",
+          1
+        ]
+      },
+      "relocation_normalized_color_helper_bytes": 28,
+      "graph_table_sha": "391ff52c91e66c1329abf12c4a62733af7f8ff9a80baa7c631583238d16ae743"
+    },
+    {
+      "bank": 1,
+      "changed": 148,
+      "regions": {
+        "decoder-caller": 3,
+        "relocated-color-jump": 1,
+        "hud-setup": 30,
+        "packed-decoder/color/helper/hud-loop": 114
+      },
+      "sha5": "da5a072405e17dfce668329b56f0afa28f39f3ff5d0b458431fb6950c6ac317d",
+      "sha6": "835fc4e9d3f0055cf2b8946ad516095b2ac3a3d2d67c32e58482dc5c5906fecc",
+      "font_ranges": {
+        "FontHigh": [
+          "0xfc99",
+          "0xfcca",
+          0
+        ],
+        "FontLow": [
+          "0xfccb",
+          "0xfcfc",
+          0
+        ],
+        "FontRevHigh": [
+          "0xfd2f",
+          "0xfd60",
+          0
+        ],
+        "FontRevLow": [
+          "0xfcfd",
+          "0xfd2e",
+          1
+        ]
+      },
+      "relocation_normalized_color_helper_bytes": 28,
+      "graph_table_sha": "3136bf630db2c2f6f763c94a7ba230784a5de5a613447039f1fd2d7c49ccc574"
+    },
+    {
+      "bank": 2,
+      "changed": 0,
+      "regions": {
+        "decoder-caller": 0,
+        "relocated-color-jump": 0,
+        "hud-setup": 0,
+        "packed-decoder/color/helper/hud-loop": 0
+      },
+      "sha5": "772cf8a6390b93ecbe133a03ad8311e754e225302c7a76602654234721eed803",
+      "sha6": "772cf8a6390b93ecbe133a03ad8311e754e225302c7a76602654234721eed803"
+    },
+    {
+      "bank": 3,
+      "changed": 0,
+      "regions": {
+        "decoder-caller": 0,
+        "relocated-color-jump": 0,
+        "hud-setup": 0,
+        "packed-decoder/color/helper/hud-loop": 0
+      },
+      "sha5": "ed718d38a7b3b5b7475eb3504d62599d75b45abcae4256c3d8ef4ffbe7337ff7",
+      "sha6": "ed718d38a7b3b5b7475eb3504d62599d75b45abcae4256c3d8ef4ffbe7337ff7"
+    }
+  ],
+  "source_blob_hashes": {
+    "B5/game.asm": "3247f456de505de86ef0a203d74cd516bc29adb9",
+    "B5/tables.inc": "724eac14befada12f08fa23f058a8864c24014c8",
+    "B5/graphs.json": "9e820bc92dca65279136221400858279177f1cb6",
+    "B6/game.asm": "1604215a42812afc61645fb20a033d3dcc3428c2",
+    "B6/tables.inc": "66df88570b405777a90675ac283bd9d4c2223db3",
+    "B6/graphs.json": "9e820bc92dca65279136221400858279177f1cb6"
+  },
+  "scratch_contract": {
+    "HudPtr": "$8E/$8F; each caller assigns low, HudPair explicitly zeroes high",
+    "HudTmp/HudA": "$B9/$BA; both assigned before any indirect read, local only",
+    "HudReverse": "$BC assigned 0 before first 2 calls, 1 before next 2 calls",
+    "HudB": "$BB no longer used in gameplay routine; unchanged screen banks require it",
+    "decimal_mode": "Reset CLD and the only SED region ends in unconditional CLD before HUD; SEI, no asynchronous interrupt or bank dispatch in HudPair",
+    "target_ranges": [
+      "$95\u201399",
+      "$9A\u20139E",
+      "$A4\u2013A8",
+      "$A9\u2013AD"
+    ],
+    "valid_BCD": "00\u201399, each nibble 0..9; no arbitrary-corruption claim",
+    "screen_bank_aliases": "Screen MakeHud/MakeResult use existing scratch independently, byte-identical; bank-dispatch entry discards scratch facts; prior and rerun definite assignment conditional on bank/state invariant."
+  }
+}

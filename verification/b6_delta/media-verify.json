@@ -1,0 +1,13 @@
+{
+  "frames": 14588,
+  "duration_seconds": 243.13333333333333,
+  "raw_rgb_bytes": 1568501760,
+  "raw_audio_samples": 7649920,
+  "trim_samples": 5808,
+  "aligned_samples": 7644112,
+  "decoded_rgb_frame_hash_equal": 14588,
+  "decoded_pcm_equal": true,
+  "video_sha256": "6bb3fcbd23087918042eabbf1540346070273cc7c9bd6211675629741a1e10ce",
+  "audio_sha256": "884cbf4829f012325bbbfb004647835f89a72ccaf8af84ea9cca6a5d8b214917",
+  "sha256_rgb": "4e5c962b645c4ca505c4bf92105fbf8654249ad84c0faee93263af1e4f57bedc"
+}

@@ -1,0 +1,66 @@
+{
+  "stress": {
+    "cases": 15516,
+    "max_total": [
+      2096,
+      1873
+    ],
+    "max_witness_phases": [
+      [
+        608,
+        1365,
+        123,
+        251
+      ],
+      [
+        605,
+        1145,
+        123,
+        251
+      ]
+    ],
+    "slower": 0,
+    "changed_ram_addresses": [
+      "0xb9",
+      "0xba",
+      "0xbb"
+    ],
+    "min_sp": [
+      251,
+      251
+    ],
+    "B5_prior_output_byte_equal": true
+  },
+  "trace": {
+    "cases": 24474,
+    "max_total": [
+      2044,
+      1821
+    ],
+    "max_witness_phases": [
+      [
+        556,
+        1365,
+        123,
+        251
+      ],
+      [
+        553,
+        1145,
+        123,
+        251
+      ]
+    ],
+    "slower": 0,
+    "changed_ram_addresses": [
+      "0xb9",
+      "0xba",
+      "0xbb"
+    ],
+    "min_sp": [
+      251,
+      251
+    ],
+    "B5_prior_output_byte_equal": true
+  }
+}

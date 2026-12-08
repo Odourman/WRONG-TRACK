@@ -1,0 +1,4 @@
+ID,Disposition,Scope
+WT-B5-IV-001,CLOSED_BOUNDED,512 decoder cases and 1024 caller cases B6 pass; not general RAM recovery
+WT-B5-IV-002,CLOSED_BOUNDED,126 RIOT pairs 2->5; fresh natural minima 2/3->6; 39990 bounded CPU cases; not global WCET
+B6-AUDIO-OBS-001,OBSERVED_LIMITATION,Phase-dependent PCM differences and local spectral variations; no event regression; physical listening open
