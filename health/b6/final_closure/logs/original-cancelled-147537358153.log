@@ -1,0 +1,514 @@
+﻿2026-12-08T14:36:38.8172598Z Current runner version: '2.338.2'
+2026-12-08T14:36:38.8189110Z ##[group]Runner Image Provisioner
+2026-12-08T14:36:38.8189736Z Hosted Compute Agent
+2026-12-08T14:36:38.8190222Z Version: 20261111.635
+2026-12-08T14:36:38.8190671Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:36:38.8191207Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:36:38.8191763Z Worker ID: {277d4d79-1d8d-4940-af45-88e97169ff4f}
+2026-12-08T14:36:38.8192264Z Region: us-west-2
+2026-12-08T14:36:38.8192663Z Cloud: AWS
+2026-12-08T14:36:38.8193073Z ##[endgroup]
+2026-12-08T14:36:38.8193935Z ##[group]Operating System
+2026-12-08T14:36:38.8194657Z Ubuntu
+2026-12-08T14:36:38.8195052Z 26.04.1
+2026-12-08T14:36:38.8195657Z LTS
+2026-12-08T14:36:38.8196028Z ##[endgroup]
+2026-12-08T14:36:38.8196429Z ##[group]Runner Image
+2026-12-08T14:36:38.8196851Z Image: ubuntu-26.04
+2026-12-08T14:36:38.8197238Z Version: 20261129.15.1
+2026-12-08T14:36:38.8198151Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T14:36:38.8199274Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T14:36:38.8199934Z ##[endgroup]
+2026-12-08T14:36:38.8200721Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T14:36:38.8202376Z Contents: read
+2026-12-08T14:36:38.8202785Z Metadata: read
+2026-12-08T14:36:38.8203198Z ##[endgroup]
+2026-12-08T14:36:38.8204926Z Secret source: Actions
+2026-12-08T14:36:38.8205552Z Cache mode: write
+2026-12-08T14:36:38.8206186Z Prepare workflow directory
+2026-12-08T14:36:38.8427443Z Prepare all required actions
+2026-12-08T14:36:38.8477157Z Getting action download info
+2026-12-08T14:36:39.1880028Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T14:36:41.0060609Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-08T14:36:41.3577092Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T14:36:41.6941563Z Complete job name: verify (B6)
+2026-12-08T14:36:41.7694924Z ##[group]Run actions/checkout@v4
+2026-12-08T14:36:41.7696136Z with:
+2026-12-08T14:36:41.7696950Z   repository: Odourman/WRONG-TRACK
+2026-12-08T14:36:41.7703709Z   token: ***
+2026-12-08T14:36:41.7704670Z   ssh-strict: true
+2026-12-08T14:36:41.7705416Z   ssh-user: git
+2026-12-08T14:36:41.7706150Z   persist-credentials: true
+2026-12-08T14:36:41.7706971Z   clean: true
+2026-12-08T14:36:41.7707720Z   sparse-checkout-cone-mode: true
+2026-12-08T14:36:41.7708556Z   fetch-depth: 1
+2026-12-08T14:36:41.7709298Z   fetch-tags: false
+2026-12-08T14:36:41.7710043Z   show-progress: true
+2026-12-08T14:36:41.7710781Z   lfs: false
+2026-12-08T14:36:41.7711492Z   submodules: false
+2026-12-08T14:36:41.7712268Z   set-safe-directory: true
+2026-12-08T14:36:41.7713115Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:36:41.7714164Z ##[endgroup]
+2026-12-08T14:36:45.1517237Z Syncing repository: Odourman/WRONG-TRACK
+2026-12-08T14:36:45.1518820Z ##[group]Getting Git version info
+2026-12-08T14:36:45.1519287Z Working directory is '/home/runner/work/WRONG-TRACK/WRONG-TRACK'
+2026-12-08T14:36:45.1519997Z [command]/usr/bin/git version
+2026-12-08T14:36:45.1520442Z git version 2.56.1
+2026-12-08T14:36:45.1533660Z ##[endgroup]
+2026-12-08T14:36:45.1542441Z Temporarily overriding HOME='/home/runner/work/_temp/44c40199-2093-4617-b70d-da4613b47e69' before making global git config changes
+2026-12-08T14:36:45.1543411Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:36:45.1546563Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T14:36:45.1931106Z Deleting the contents of '/home/runner/work/WRONG-TRACK/WRONG-TRACK'
+2026-12-08T14:36:45.1933281Z ##[group]Initializing the repository
+2026-12-08T14:36:45.1937465Z [command]/usr/bin/git init /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T14:36:45.2710320Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:36:45.2711223Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:36:45.2711721Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:36:45.2712181Z hint: call:
+2026-12-08T14:36:45.2712414Z hint:
+2026-12-08T14:36:45.2712739Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:36:45.2713052Z hint:
+2026-12-08T14:36:45.2713360Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:36:45.2713834Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:36:45.2714193Z hint:
+2026-12-08T14:36:45.2714683Z hint: 	git branch -m <name>
+2026-12-08T14:36:45.2714974Z hint:
+2026-12-08T14:36:45.2715384Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:36:45.2738858Z Initialized empty Git repository in /home/runner/work/WRONG-TRACK/WRONG-TRACK/.git/
+2026-12-08T14:36:45.2746718Z [command]/usr/bin/git remote add origin https://github.com/Odourman/WRONG-TRACK
+2026-12-08T14:36:45.2811200Z ##[endgroup]
+2026-12-08T14:36:45.2811855Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:36:45.2812701Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:36:45.2832474Z ##[endgroup]
+2026-12-08T14:36:45.2832979Z ##[group]Setting up auth
+2026-12-08T14:36:45.2837666Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:36:45.2858451Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:36:45.7026569Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:36:45.7047545Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:36:45.7222114Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:36:45.7244179Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:36:45.7418157Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:36:45.7441626Z ##[endgroup]
+2026-12-08T14:36:45.7442116Z ##[group]Fetching the repository
+2026-12-08T14:36:45.7447601Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +efabc7d5bb07e4582af380782d949c17c40368a5:refs/remotes/origin/health/b6-technical-hardening-20261208
+2026-12-08T14:36:46.3323667Z From https://github.com/Odourman/WRONG-TRACK
+2026-12-08T14:36:46.3324583Z  * [new ref]         efabc7d5bb07e4582af380782d949c17c40368a5 -> origin/health/b6-technical-hardening-20261208
+2026-12-08T14:36:46.3327556Z ##[endgroup]
+2026-12-08T14:36:46.3328202Z ##[group]Determining the checkout info
+2026-12-08T14:36:46.3329689Z ##[endgroup]
+2026-12-08T14:36:46.3334707Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T14:36:46.3425585Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T14:36:46.3426645Z ##[group]Checking out the ref
+2026-12-08T14:36:46.3427190Z [command]/usr/bin/git checkout --progress --force -B health/b6-technical-hardening-20261208 refs/remotes/origin/health/b6-technical-hardening-20261208
+2026-12-08T14:36:46.3722403Z Switched to a new branch 'health/b6-technical-hardening-20261208'
+2026-12-08T14:36:46.3730778Z branch 'health/b6-technical-hardening-20261208' set up to track 'origin/health/b6-technical-hardening-20261208'.
+2026-12-08T14:36:46.3736190Z ##[endgroup]
+2026-12-08T14:36:46.3780059Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:36:46.3796621Z efabc7d5bb07e4582af380782d949c17c40368a5
+2026-12-08T14:36:46.3991457Z ##[group]Run actions/setup-go@v5
+2026-12-08T14:36:46.3991844Z with:
+2026-12-08T14:36:46.3992038Z   go-version: 1.25.0
+2026-12-08T14:36:46.3992259Z   cache: false
+2026-12-08T14:36:46.3992458Z   check-latest: false
+2026-12-08T14:36:46.3994987Z   token: ***
+2026-12-08T14:36:46.3995201Z ##[endgroup]
+2026-12-08T14:36:46.4979492Z Setup go version spec 1.25.0
+2026-12-08T14:36:46.4985635Z Attempting to download 1.25.0...
+2026-12-08T14:36:46.5190272Z (node:2363) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T14:36:46.5191107Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T14:36:47.1775818Z matching 1.25.0...
+2026-12-08T14:36:47.1806429Z Acquiring 1.25.0 from https://github.com/actions/go-versions/releases/download/1.25.0-16925932082/go-1.25.0-linux-x64.tar.gz
+2026-12-08T14:36:47.7588911Z Extracting Go...
+2026-12-08T14:36:47.7687143Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/90db8f8f-5fa2-4038-9c0d-cac7598128aa -f /home/runner/work/_temp/140a2fd0-09a3-4c87-89b6-570c23c5d84a
+2026-12-08T14:36:48.4555766Z Successfully extracted go to /home/runner/work/_temp/90db8f8f-5fa2-4038-9c0d-cac7598128aa
+2026-12-08T14:36:48.4556273Z Adding to the cache ...
+2026-12-08T14:36:50.7119966Z Successfully cached go to /opt/hostedtoolcache/go/1.25.0/x64
+2026-12-08T14:36:50.7120593Z Added go to the path
+2026-12-08T14:36:50.7122658Z Successfully set up Go version 1.25.0
+2026-12-08T14:36:50.7276832Z go version go1.25.0 linux/amd64
+2026-12-08T14:36:50.7277036Z 
+2026-12-08T14:36:50.7277380Z ##[group]go env
+2026-12-08T14:36:51.7753759Z AR='ar'
+2026-12-08T14:36:51.7754122Z CC='gcc'
+2026-12-08T14:36:51.7754622Z CGO_CFLAGS='-O2 -g'
+2026-12-08T14:36:51.7754913Z CGO_CPPFLAGS=''
+2026-12-08T14:36:51.7755174Z CGO_CXXFLAGS='-O2 -g'
+2026-12-08T14:36:51.7755512Z CGO_ENABLED='1'
+2026-12-08T14:36:51.7755736Z CGO_FFLAGS='-O2 -g'
+2026-12-08T14:36:51.7755977Z CGO_LDFLAGS='-O2 -g'
+2026-12-08T14:36:51.7756202Z CXX='g++'
+2026-12-08T14:36:51.7756445Z GCCGO='gccgo'
+2026-12-08T14:36:51.7756661Z GO111MODULE=''
+2026-12-08T14:36:51.7756866Z GOAMD64='v1'
+2026-12-08T14:36:51.7757089Z GOARCH='amd64'
+2026-12-08T14:36:51.7757297Z GOAUTH='netrc'
+2026-12-08T14:36:51.7757485Z GOBIN=''
+2026-12-08T14:36:51.7757714Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-08T14:36:51.7757986Z GOCACHEPROG=''
+2026-12-08T14:36:51.7758175Z GODEBUG=''
+2026-12-08T14:36:51.7758411Z GOENV='/home/runner/.config/go/env'
+2026-12-08T14:36:51.7758678Z GOEXE=''
+2026-12-08T14:36:51.7758886Z GOEXPERIMENT=''
+2026-12-08T14:36:51.7759105Z GOFIPS140='off'
+2026-12-08T14:36:51.7759291Z GOFLAGS=''
+2026-12-08T14:36:51.7759864Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1498981937=/tmp/go-build -gno-record-gcc-switches'
+2026-12-08T14:36:51.7760390Z GOHOSTARCH='amd64'
+2026-12-08T14:36:51.7760606Z GOHOSTOS='linux'
+2026-12-08T14:36:51.7760835Z GOINSECURE=''
+2026-12-08T14:36:51.7761047Z GOMOD='/dev/null'
+2026-12-08T14:36:51.7761320Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-08T14:36:51.7761566Z GONOPROXY=''
+2026-12-08T14:36:51.7761771Z GONOSUMDB=''
+2026-12-08T14:36:51.7761995Z GOOS='linux'
+2026-12-08T14:36:51.7762203Z GOPATH='/home/runner/go'
+2026-12-08T14:36:51.7762438Z GOPRIVATE=''
+2026-12-08T14:36:51.7762686Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-08T14:36:51.7762968Z GOROOT='/opt/hostedtoolcache/go/1.25.0/x64'
+2026-12-08T14:36:51.7763276Z GOSUMDB='sum.golang.org'
+2026-12-08T14:36:51.7763502Z GOTELEMETRY='local'
+2026-12-08T14:36:51.7763795Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-08T14:36:51.7764067Z GOTMPDIR=''
+2026-12-08T14:36:51.7764260Z GOTOOLCHAIN='auto'
+2026-12-08T14:36:51.7764794Z GOTOOLDIR='/opt/hostedtoolcache/go/1.25.0/x64/pkg/tool/linux_amd64'
+2026-12-08T14:36:51.7765117Z GOVCS=''
+2026-12-08T14:36:51.7765328Z GOVERSION='go1.25.0'
+2026-12-08T14:36:51.7765557Z GOWORK=''
+2026-12-08T14:36:51.7765772Z PKG_CONFIG='pkg-config'
+2026-12-08T14:36:51.7766159Z 
+2026-12-08T14:36:51.7766511Z ##[endgroup]
+2026-12-08T14:36:51.7900188Z ##[group]Run set -euxo pipefail
+2026-12-08T14:36:51.7900704Z [36;1mset -euxo pipefail[0m
+2026-12-08T14:36:51.7900959Z [36;1msudo apt-get update -qq[0m
+2026-12-08T14:36:51.7901294Z [36;1msudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev[0m
+2026-12-08T14:36:51.7901799Z [36;1mgit clone --depth 1 --branch v0.55.0 https://github.com/JetSetIlly/Gopher2600.git /tmp/gopher-src[0m
+2026-12-08T14:36:51.7902306Z [36;1mtest "$(git -C /tmp/gopher-src rev-parse HEAD)" = 184aea439dee407b67d3889501259b09d1a2731f[0m
+2026-12-08T14:36:51.7902753Z [36;1mmkdir -p out /tmp/gopher-src/cmd/pvprobe /tmp/gopher-src/cmd/pvfixtures[0m
+2026-12-08T14:36:51.7903129Z [36;1mL=lab/arcade_presentation[0m
+2026-12-08T14:36:51.7903351Z [36;1mcase "B6" in[0m
+2026-12-08T14:36:51.7903568Z [36;1m  F2)[0m
+2026-12-08T14:36:51.7903829Z [36;1m    cp lab/balance_20261206/F2/{game.asm,tables.inc} production/[0m
+2026-12-08T14:36:51.7904242Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7904933Z [36;1m    H=910b41c80f3d4b25973104e007ae7b9ef44bd27fd43daa3a6a2b96223ebb05ac[0m
+2026-12-08T14:36:51.7905253Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7905446Z [36;1m  AP2)[0m
+2026-12-08T14:36:51.7905727Z [36;1m    cp "$L/AP2/production/"{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7906073Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7906440Z [36;1m    H=c99d43a4591f8ca76869e17675ab4abd5ef46c17c3688912f354e48ea4e56d59[0m
+2026-12-08T14:36:51.7906768Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7907002Z [36;1m  AP3)[0m
+2026-12-08T14:36:51.7907276Z [36;1m    cp "$L/AP3/production/"{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7907617Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7907975Z [36;1m    H=1e40f7d9575c766f845e4126d6d765be1233bcc7acc0a07514f79a52b2938c1a[0m
+2026-12-08T14:36:51.7908321Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7908513Z [36;1m  G2|G2H)[0m
+2026-12-08T14:36:51.7908806Z [36;1m    python3 research/global_optimization/generate.py "B6" /tmp/diagnostic[0m
+2026-12-08T14:36:51.7909224Z [36;1m    cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7909560Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7909798Z [36;1m    case "B6" in[0m
+2026-12-08T14:36:51.7910118Z [36;1m      G2) H=93aab0110e8f16f267924f117f2a79b42438f05e83ae0bcb0308412097ea3594;;[0m
+2026-12-08T14:36:51.7910563Z [36;1m      G2H) H=15adf7bc76eb7d98cddb52f75b6f17ff94dca7ed2c7c18ee9e8a612c80926abf;;[0m
+2026-12-08T14:36:51.7910921Z [36;1m    esac[0m
+2026-12-08T14:36:51.7911106Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7911301Z [36;1m  G2K|G2KL|G2HH|G2KLA)[0m
+2026-12-08T14:36:51.7911535Z [36;1m    V="B6"[0m
+2026-12-08T14:36:51.7911765Z [36;1m    BASE=G2; if [ "$V" = G2HH ]; then BASE=G2H; fi[0m
+2026-12-08T14:36:51.7912121Z [36;1m    python3 research/global_optimization/generate.py "$BASE" /tmp/diagnostic[0m
+2026-12-08T14:36:51.7912579Z [36;1m    python3 research/architectural_closure/patch.py "$V" /tmp/diagnostic[0m
+2026-12-08T14:36:51.7912959Z [36;1m    cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7913301Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7913545Z [36;1m    case "$V" in[0m
+2026-12-08T14:36:51.7913867Z [36;1m      G2K) H=b921c89fbf880492f5b4a5583cdb1f35f4aa1b73f81f730c5f12ead21651d53a;;[0m
+2026-12-08T14:36:51.7914450Z [36;1m      G2KL) H=7990f52e45a299c22b159d894f55f9dcb4aef8b30a87d3db23b968053fbb9949;;[0m
+2026-12-08T14:36:51.7914883Z [36;1m      G2HH) H=0e8dda0b75a880e16b918d42e5e71fa11ed987d0bf238a6a63671c53454d05bc;;[0m
+2026-12-08T14:36:51.7915359Z [36;1m      G2KLA) H=f8ef53afcced92e1aa1efd6fd90f209a5ef1f8bd43b0c70ad6e99b1920ef7e61;;[0m
+2026-12-08T14:36:51.7915694Z [36;1m    esac[0m
+2026-12-08T14:36:51.7915909Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7916105Z [36;1m  B5|B4|B6)[0m
+2026-12-08T14:36:51.7916535Z [36;1m    python3 research/global_optimization/generate.py G2 /tmp/diagnostic[0m
+2026-12-08T14:36:51.7917000Z [36;1m    python3 research/architectural_closure/patch.py G2KLA /tmp/diagnostic[0m
+2026-12-08T14:36:51.7917393Z [36;1m    python3 research/final_convergence/integrate.py B1 /tmp/diagnostic[0m
+2026-12-08T14:36:51.7917776Z [36;1m    V="B6"; BASE="$V"; if [ "$V" = B6 ]; then BASE=B5; fi[0m
+2026-12-08T14:36:51.7918181Z [36;1m    (cd /tmp/diagnostic; patch -p0 < "$GITHUB_WORKSPACE/research/final_convergence/$BASE.patch")[0m
+2026-12-08T14:36:51.7918618Z [36;1m    cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7918952Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7919293Z [36;1m    H=781de24c3de965c562c24aef6789fe7092062b85e766f327e2194eb7ee577a48[0m
+2026-12-08T14:36:51.7919709Z [36;1m    if [ "B6" = B4 ]; then H=dd00404a4385de85387361a57bd1856c7b9fd98a3ff09e017cb0cdcd3ad0950f; fi[0m
+2026-12-08T14:36:51.7920100Z [36;1m    if [ "$V" = B6 ]; then[0m
+2026-12-08T14:36:51.7920417Z [36;1m      python3 tools/build_romdev_v.py "$PWD/tools/dasm" > out/B5-rebuild.log[0m
+2026-12-08T14:36:51.7920852Z [36;1m      echo "$H  production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin" | sha256sum -c[0m
+2026-12-08T14:36:51.7921244Z [36;1m      python3 health/b6/patch_b5.py production[0m
+2026-12-08T14:36:51.7921521Z [36;1m      cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7921863Z [36;1m      H=a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169[0m
+2026-12-08T14:36:51.7922170Z [36;1m    fi[0m
+2026-12-08T14:36:51.7922355Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7922586Z [36;1m  B1|Q4SOFT)[0m
+2026-12-08T14:36:51.7922776Z [36;1m    V="B6"[0m
+2026-12-08T14:36:51.7923077Z [36;1m    python3 research/global_optimization/generate.py G2 /tmp/diagnostic[0m
+2026-12-08T14:36:51.7923716Z [36;1m    if [ "$V" = B1 ]; then ART=G2KLA; H=dab6a64e8c43faa0c44bd98f58fcf9eb33e857f056e2d788c12d30fb09dafaa5; else ART=G2K; H=7be36d16ffd4096ca1c78fc8d0e005b03e6ab39303bf6deb34fb9339a5da8e97; fi[0m
+2026-12-08T14:36:51.7924520Z [36;1m    python3 research/architectural_closure/patch.py "$ART" /tmp/diagnostic[0m
+2026-12-08T14:36:51.7924950Z [36;1m    python3 research/final_convergence/integrate.py "$V" /tmp/diagnostic[0m
+2026-12-08T14:36:51.7925352Z [36;1m    cp /tmp/diagnostic/{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7925695Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7925933Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7926117Z [36;1m  G1T)[0m
+2026-12-08T14:36:51.7926471Z [36;1m    cp lab/graphics_math_20261207/G1/production/{game.asm,tables.inc,graphs.json} production/[0m
+2026-12-08T14:36:51.7926901Z [36;1m    cp lab/graphics_math_20261207/G1T/tables.inc production/tables.inc[0m
+2026-12-08T14:36:51.7927232Z [36;1m    cp production/game.asm src/main.asm[0m
+2026-12-08T14:36:51.7927574Z [36;1m    H=fdd36d204c16b18cf9815b031862eabd28df899c850cb05c931c03fe6e13de9c[0m
+2026-12-08T14:36:51.7927889Z [36;1m    ;;[0m
+2026-12-08T14:36:51.7928107Z [36;1mesac[0m
+2026-12-08T14:36:51.7928462Z [36;1mecho 'cfb23732297a4fe1c8d4a78d44206037d97733aedb2772503bbf029a4aa91291  tools/dasm' | sha256sum -c[0m
+2026-12-08T14:36:51.7928942Z [36;1mpython3 tools/build_romdev_v.py "$PWD/tools/dasm" | tee out/build.log[0m
+2026-12-08T14:36:51.7929389Z [36;1mcp production/romdev_v/build/WRONG_TRACK_ROMDEV_V_NTSC.bin out/rom.bin[0m
+2026-12-08T14:36:51.7929726Z [36;1mcp production/romdev_v/build/bank*.sym out/[0m
+2026-12-08T14:36:51.7930068Z [36;1mecho "$H  out/rom.bin" | sha256sum -c[0m
+2026-12-08T14:36:51.7930392Z [36;1mgit -C /tmp/gopher-src rev-parse HEAD > out/gopher-source.txt[0m
+2026-12-08T14:36:51.7930713Z [36;1mif [ "B6" = fixtures ]; then[0m
+2026-12-08T14:36:51.7931070Z [36;1m  cp verification/presentation_ap3/fixtures.go /tmp/gopher-src/cmd/pvfixtures/main.go[0m
+2026-12-08T14:36:51.7931484Z [36;1m  cd /tmp/gopher-src; go build -o /tmp/pvfixtures ./cmd/pvfixtures[0m
+2026-12-08T14:36:51.7931816Z [36;1melse[0m
+2026-12-08T14:36:51.7932425Z [36;1m  python3 verification/presentation_ap3/augment_probe.py lab/graphics_math_20261207/probe.go /tmp/gopher-src/cmd/pvprobe/main.go[0m
+2026-12-08T14:36:51.7932955Z [36;1m  if [ "B6" = B5 ] || [ "B6" = B4 ] || [ "B6" = B6 ]; then[0m
+2026-12-08T14:36:51.7933278Z [36;1m    python3 - /tmp/gopher-src/cmd/pvprobe/main.go <<'PY'[0m
+2026-12-08T14:36:51.7933582Z [36;1mimport sys,pathlib[0m
+2026-12-08T14:36:51.7933863Z [36;1mp=pathlib.Path(sys.argv[1]);s=p.read_text()[0m
+2026-12-08T14:36:51.7934164Z [36;1ma=";if os.Getenv(\"WT_AP\")==\"2\"{shape=[]int"[0m
+2026-12-08T14:36:51.7934670Z [36;1mb=";if s.Anim<12{shape=[]int{0x00,0x24,0x18,0x24,0x00}};if s.Anim<5{col=0x06}" + a[0m
+2026-12-08T14:36:51.7935010Z [36;1massert s.count(a)==1[0m
+2026-12-08T14:36:51.7935283Z [36;1mp.write_text(s.replace(a,b))[0m
+2026-12-08T14:36:51.7935547Z [36;1mPY[0m
+2026-12-08T14:36:51.7935739Z [36;1m  fi[0m
+2026-12-08T14:36:51.7936005Z [36;1m  python3 - /tmp/gopher-src/cmd/pvprobe/main.go <<'PY'[0m
+2026-12-08T14:36:51.7936305Z [36;1mimport sys,pathlib[0m
+2026-12-08T14:36:51.7936577Z [36;1mp=pathlib.Path(sys.argv[1]);s=p.read_text()[0m
+2026-12-08T14:36:51.7936938Z [36;1massert s.count("prev.Delivered==2")==1 and s.count("prev.Delivered!=2")==1[0m
+2026-12-08T14:36:51.7937393Z [36;1ms=s.replace("prev.Delivered==2","q4Advance(prev)").replace("prev.Delivered!=2","!q4Advance(prev)")[0m
+2026-12-08T14:36:51.7938231Z [36;1ms+="\nfunc q4Advance(s State) bool { if s.Level < 1 || s.Level > 9 {return false}; if s.Phase != 7 || s.Cargo == 0 || (s.Dest != 0x5d && s.Dest != 0x8e) {return false}; credit:=1; if s.Level>=3 {credit=s.Cargo}; return s.Delivered+credit >= []int{0,3,3,3,4,4,5,5,6,6}[s.Level] }\n"[0m
+2026-12-08T14:36:51.7938928Z [36;1ma="level=font[s.Level][row]<<5"[0m
+2026-12-08T14:36:51.7939302Z [36;1mb="level=(font[s.Level][row]<<5)|(font[[]int{0,3,3,3,4,4,5,5,6,6}[s.Level]-s.Delivered][row]<<1)"[0m
+2026-12-08T14:36:51.7939667Z [36;1massert s.count(a)==1[0m
+2026-12-08T14:36:51.7939943Z [36;1ms=s.replace(a,b)[0m
+2026-12-08T14:36:51.7940264Z [36;1ma="objs=append(objs,Obj{x,y,color,v.P.SpriteM[s.Bank&3],1,name,1})"[0m
+2026-12-08T14:36:51.7940736Z [36;1mb="shape:=v.P.SpriteM[s.Bank&3];if i==3 {shape=[]int{0x3c,0x3c}};objs=append(objs,Obj{x,y,color,shape,1,name,1})"[0m
+2026-12-08T14:36:51.7941147Z [36;1massert s.count(a)==1[0m
+2026-12-08T14:36:51.7941388Z [36;1ms=s.replace(a,b)[0m
+2026-12-08T14:36:51.7941610Z [36;1mp.write_text(s)[0m
+2026-12-08T14:36:51.7941816Z [36;1mPY[0m
+2026-12-08T14:36:51.7942108Z [36;1m  cp /tmp/gopher-src/cmd/pvprobe/main.go out/instrument.go.txt[0m
+2026-12-08T14:36:51.7942494Z [36;1m  cd /tmp/gopher-src; go build -o /tmp/pvprobe ./cmd/pvprobe[0m
+2026-12-08T14:36:51.7942829Z [36;1mfi[0m
+2026-12-08T14:36:51.7966077Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:36:51.7966665Z ##[endgroup]
+2026-12-08T14:36:51.8020559Z + sudo apt-get update -qq
+2026-12-08T14:36:59.6906714Z + sudo apt-get install -y ffmpeg pkg-config libgl1-mesa-dev libsdl2-dev
+2026-12-08T14:36:59.7060935Z Reading package lists...
+2026-12-08T14:36:59.8011443Z Building dependency tree...
+2026-12-08T14:36:59.8016713Z Reading state information...
+2026-12-08T14:36:59.8285148Z pkg-config is already the newest version (2.5.1-4).
+2026-12-08T14:36:59.8717930Z Solving dependencies...
+2026-12-08T14:36:59.9496412Z The following additional packages will be installed:
+2026-12-08T14:36:59.9497132Z   bsdextrautils bsdutils eject fdisk gir1.2-glib-2.0-dev gir1.2-ibus-1.0
+2026-12-08T14:36:59.9497782Z   girepository-tools libaacs0 libasound2-data libasound2-dev libasound2t64
+2026-12-08T14:36:59.9498350Z   libass9 libasyncns0 libavc1394-0 libavcodec62 libavdevice62 libavfilter11
+2026-12-08T14:36:59.9499048Z   libavformat62 libavutil60 libbdplus0 libblkid-dev libblkid1 libbluray3
+2026-12-08T14:36:59.9499768Z   libbs2b0 libcdio-cdda2t64 libcdio-paranoia2t64 libcdio19t64 libchromaprint1
+2026-12-08T14:36:59.9500820Z   libcjson1 libcodec2-1.2 libdav1d7 libdbus-1-dev libdc1394-25 libdecor-0-0
+2026-12-08T14:36:59.9501704Z   libdecor-0-dev libdecor-0-plugin-1-gtk libdrm-amdgpu1 libdrm-common
+2026-12-08T14:36:59.9502283Z   libdrm-dev libdrm-freedreno1 libdrm-intel1 libdrm-nouveau2 libdrm-radeon1
+2026-12-08T14:36:59.9505597Z   libdrm2 libdvdnav4 libdvdread8t64 libegl-dev libegl-mesa0 libegl1 libfdisk1
+2026-12-08T14:36:59.9506230Z   libfftw3-single3 libflac14 libflite1 libgbm-dev libgbm1 libgio-2.0-dev
+2026-12-08T14:36:59.9506916Z   libgio-2.0-dev-bin libgl-dev libgl1-mesa-dri libgles-dev libgles1 libgles2
+2026-12-08T14:36:59.9507421Z   libglib2.0-dev libglib2.0-dev-bin libglvnd-core-dev libglvnd-dev libglx-dev
+2026-12-08T14:36:59.9507937Z   libglx-mesa0 libgme0 libgsm1 libibus-1.0-5 libibus-1.0-dev libice-dev
+2026-12-08T14:36:59.9508377Z   libiec61883-0 libjack-jackd2-0 liblastlog2-2 liblilv-0-0 libmbedcrypto16
+2026-12-08T14:36:59.9508824Z   libmount-dev libmount1 libmp3lame0 libmpg123-0t64 libmysofa1 libopenal-data
+2026-12-08T14:36:59.9509315Z   libopenal1 libopengl-dev libopengl0 libopenmpt0t64 libopus0 libpciaccess-dev
+2026-12-08T14:36:59.9509784Z   libpipewire-0.3-0t64 libpipewire-0.3-common libplacebo360 libpulse-dev
+2026-12-08T14:36:59.9510204Z   libpulse-mainloop-glib0 libpulse0 librav1e0.8 libraw1394-11 librist4
+2026-12-08T14:36:59.9510637Z   librubberband3 libsamplerate0 libsamplerate0-dev libsdl2-2.0-0
+2026-12-08T14:36:59.9511099Z   libsdl2-classic libselinux-dev libsepol-dev libserd-0-0 libshine3 libsm-dev
+2026-12-08T14:36:59.9511551Z   libsmartcols1 libsndfile1 libsndio-dev libsndio7.0 libsord-0-0 libsoxr0
+2026-12-08T14:36:59.9511983Z   libspa-0.2-modules libspeex1 libsratom-0-0 libsrt1.5-gnutls libssh-4
+2026-12-08T14:36:59.9512524Z   libsvtav1enc2 libswresample6 libswscale9 libsysprof-capture-4-dev
+2026-12-08T14:36:59.9513101Z   libsystemd-dev libtheoradec2 libtheoraenc2 libtwolame0 libudev-dev
+2026-12-08T14:36:59.9513660Z   libudfread3 libunibreak6 libuuid1 libva-drm2 libva-x11-2 libva2 libvdpau1
+2026-12-08T14:36:59.9514133Z   libvidstab1.1 libvorbisenc2 libvpl2 libvpx12 libwayland-bin libwayland-dev
+2026-12-08T14:36:59.9514774Z   libwayland-server0 libwebrtc-audio-processing-1-3 libx11-dev libx264-165
+2026-12-08T14:36:59.9515250Z   libx265-215 libxau-dev libxcb-shape0 libxcb1-dev libxcursor-dev libxdmcp-dev
+2026-12-08T14:36:59.9515733Z   libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxkbcommon-dev
+2026-12-08T14:36:59.9516144Z   libxrandr-dev libxrender-dev libxss-dev libxt-dev libxv-dev libxv1
+2026-12-08T14:36:59.9516564Z   libxvidcore4 libxxf86vm-dev libzimg2 libzix-0-0 libzvbi-common libzvbi0t64
+2026-12-08T14:36:59.9517017Z   login mesa-libgallium mount native-architecture ocl-icd-libopencl1
+2026-12-08T14:36:59.9517416Z   util-linux util-linux-extra uuid-dev uuid-runtime x11proto-dev
+2026-12-08T14:36:59.9517751Z   xorg-sgml-doctools xtrans-dev
+2026-12-08T14:36:59.9518074Z Suggested packages:
+2026-12-08T14:36:59.9518383Z   ffmpeg-doc libasound2-doc libcuda1 libnvcuvid1 libnvidia-encode1
+2026-12-08T14:36:59.9518801Z   libbluray-bdj libdvdcss2 libfftw3-bin libfftw3-dev libglib2.0-doc
+2026-12-08T14:36:59.9519219Z   libgdk-pixbuf2.0-bin libxml2-utils libice-doc jackd2 libportaudio2
+2026-12-08T14:36:59.9519663Z   opus-tools pipewire pulseaudio libraw1394-doc serdi libsm-doc sndiod sordi
+2026-12-08T14:36:59.9520098Z   speex libwayland-doc libx11-doc libxcb-doc libxext-doc libxt-doc opencl-icd
+2026-12-08T14:37:00.1748403Z The following NEW packages will be installed:
+2026-12-08T14:37:00.1749041Z   ffmpeg gir1.2-glib-2.0-dev gir1.2-ibus-1.0 girepository-tools libaacs0
+2026-12-08T14:37:00.1749509Z   libasound2-dev libass9 libasyncns0 libavc1394-0 libavcodec62 libavdevice62
+2026-12-08T14:37:00.1749958Z   libavfilter11 libavformat62 libavutil60 libbdplus0 libblkid-dev libbluray3
+2026-12-08T14:37:00.1750446Z   libbs2b0 libcdio-cdda2t64 libcdio-paranoia2t64 libcdio19t64 libchromaprint1
+2026-12-08T14:37:00.1756176Z   libcjson1 libcodec2-1.2 libdav1d7 libdbus-1-dev libdc1394-25 libdecor-0-0
+2026-12-08T14:37:00.1757192Z   libdecor-0-dev libdecor-0-plugin-1-gtk libdrm-dev libdrm-freedreno1
+2026-12-08T14:37:00.1758415Z   libdrm-nouveau2 libdrm-radeon1 libdvdnav4 libdvdread8t64 libegl-dev
+2026-12-08T14:37:00.1759097Z   libegl-mesa0 libegl1 libfftw3-single3 libflac14 libflite1 libgbm-dev
+2026-12-08T14:37:00.1759811Z   libgio-2.0-dev libgio-2.0-dev-bin libgl-dev libgl1-mesa-dev libgles-dev
+2026-12-08T14:37:00.1760433Z   libgles1 libgles2 libglib2.0-dev libglib2.0-dev-bin libglvnd-core-dev
+2026-12-08T14:37:00.1761121Z   libglvnd-dev libglx-dev libgme0 libgsm1 libibus-1.0-5 libibus-1.0-dev
+2026-12-08T14:37:00.1761814Z   libice-dev libiec61883-0 libjack-jackd2-0 liblilv-0-0 libmbedcrypto16
+2026-12-08T14:37:00.1762552Z   libmount-dev libmp3lame0 libmpg123-0t64 libmysofa1 libopenal-data libopenal1
+2026-12-08T14:37:00.1763318Z   libopengl-dev libopengl0 libopenmpt0t64 libopus0 libpciaccess-dev
+2026-12-08T14:37:00.1763962Z   libpipewire-0.3-0t64 libpipewire-0.3-common libplacebo360 libpulse-dev
+2026-12-08T14:37:00.1764932Z   libpulse-mainloop-glib0 libpulse0 librav1e0.8 libraw1394-11 librist4
+2026-12-08T14:37:00.1765598Z   librubberband3 libsamplerate0 libsamplerate0-dev libsdl2-2.0-0
+2026-12-08T14:37:00.1766232Z   libsdl2-classic libsdl2-dev libselinux-dev libsepol-dev libserd-0-0
+2026-12-08T14:37:00.1766885Z   libshine3 libsm-dev libsndfile1 libsndio-dev libsndio7.0 libsord-0-0
+2026-12-08T14:37:00.1767479Z   libsoxr0 libspa-0.2-modules libspeex1 libsratom-0-0 libsrt1.5-gnutls
+2026-12-08T14:37:00.1768175Z   libssh-4 libsvtav1enc2 libswresample6 libswscale9 libsysprof-capture-4-dev
+2026-12-08T14:37:00.1768847Z   libsystemd-dev libtheoradec2 libtheoraenc2 libtwolame0 libudev-dev
+2026-12-08T14:37:00.1769453Z   libudfread3 libunibreak6 libva-drm2 libva-x11-2 libva2 libvdpau1
+2026-12-08T14:37:00.1770163Z   libvidstab1.1 libvorbisenc2 libvpl2 libvpx12 libwayland-bin libwayland-dev
+2026-12-08T14:37:00.1770850Z   libwayland-server0 libwebrtc-audio-processing-1-3 libx11-dev libx264-165
+2026-12-08T14:37:00.1771508Z   libx265-215 libxau-dev libxcb-shape0 libxcb1-dev libxcursor-dev libxdmcp-dev
+2026-12-08T14:37:00.1772231Z   libxext-dev libxfixes-dev libxi-dev libxinerama-dev libxkbcommon-dev
+2026-12-08T14:37:00.1772861Z   libxrandr-dev libxrender-dev libxss-dev libxt-dev libxv-dev libxv1
+2026-12-08T14:37:00.1773704Z   libxvidcore4 libxxf86vm-dev libzimg2 libzix-0-0 libzvbi-common libzvbi0t64
+2026-12-08T14:37:00.1774471Z   native-architecture ocl-icd-libopencl1 uuid-dev x11proto-dev
+2026-12-08T14:37:00.1774940Z   xorg-sgml-doctools xtrans-dev
+2026-12-08T14:37:00.1775422Z The following packages will be upgraded:
+2026-12-08T14:37:00.1775930Z   bsdextrautils bsdutils eject fdisk libasound2-data libasound2t64 libblkid1
+2026-12-08T14:37:00.1776620Z   libdrm-amdgpu1 libdrm-common libdrm-intel1 libdrm2 libfdisk1 libgbm1
+2026-12-08T14:37:00.1777274Z   libgl1-mesa-dri libglx-mesa0 liblastlog2-2 libmount1 libsmartcols1 libuuid1
+2026-12-08T14:37:00.1777869Z   login mesa-libgallium mount util-linux util-linux-extra uuid-runtime
+2026-12-08T14:37:00.1934830Z 25 upgraded, 159 newly installed, 0 to remove and 59 not upgraded.
+2026-12-08T14:37:00.1935366Z Need to get 96.2 MB of archives.
+2026-12-08T14:37:00.1935918Z After this operation, 251 MB of additional disk space will be used.
+2026-12-08T14:37:00.1936457Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-08T14:37:00.9742955Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bsdextrautils amd64 2.41.3-3ubuntu2.4 [86.9 kB]
+2026-12-08T14:37:31.8272594Z Ign:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 util-linux-extra amd64 2.41.3-3ubuntu2.4
+2026-12-08T14:37:58.7147628Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 liblastlog2-2 amd64 2.41.3-3ubuntu2.4 [27.7 kB]
+2026-12-08T14:37:59.5566511Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 eject amd64 2.41.3-3ubuntu2.4 [40.6 kB]
+2026-12-08T14:38:16.8295894Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 fdisk amd64 2.41.3-3ubuntu2.4 [140 kB]
+2026-12-08T14:38:36.0674586Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libblkid1 amd64 2.41.3-3ubuntu2.4 [127 kB]
+2026-12-08T14:38:53.4317802Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmount1 amd64 2.41.3-3ubuntu2.4 [160 kB]
+2026-12-08T14:39:18.9400868Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libsmartcols1 amd64 2.41.3-3ubuntu2.4 [85.4 kB]
+2026-12-08T14:39:21.9366988Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libuuid1 amd64 2.41.3-3ubuntu2.4 [36.9 kB]
+2026-12-08T14:39:45.9127587Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 util-linux amd64 2.41.3-3ubuntu2.4 [1073 kB]
+2026-12-08T14:40:19.3945984Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mount amd64 2.41.3-3ubuntu2.4 [136 kB]
+2026-12-08T14:40:50.9953854Z Ign:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-runtime amd64 2.41.3-3ubuntu2.4
+2026-12-08T14:41:06.6316754Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 util-linux-extra amd64 2.41.3-3ubuntu2.4 [348 kB]
+2026-12-08T14:41:26.5215933Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libfdisk1 amd64 2.41.3-3ubuntu2.4 [164 kB]
+2026-12-08T14:41:32.7816417Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 login amd64 1:4.16.0-2+really2.41.3-3ubuntu2.4 [86.1 kB]
+2026-12-08T14:41:43.0943512Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 bsdutils amd64 1:2.41.3-3ubuntu2.4 [81.3 kB]
+2026-12-08T14:41:59.8320601Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-08T14:42:01.1484520Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-08T14:42:03.0987006Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libva2 amd64 2.23.0-1ubuntu1 [77.0 kB]
+2026-12-08T14:42:33.9345754Z Ign:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libva-drm2 amd64 2.23.0-1ubuntu1
+2026-12-08T14:42:41.7567086Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libva-x11-2 amd64 2.23.0-1ubuntu1 [12.2 kB]
+2026-12-08T14:42:43.5207254Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libvdpau1 amd64 1.5-4 [27.7 kB]
+2026-12-08T14:42:47.8353000Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 uuid-runtime amd64 2.41.3-3ubuntu2.4 [48.9 kB]
+2026-12-08T14:42:49.6622560Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libvpl2 amd64 1:2.16.0-1 [135 kB]
+2026-12-08T14:42:52.1587553Z Get:24 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 ocl-icd-libopencl1 amd64 2.3.4-1 [41.0 kB]
+2026-12-08T14:42:54.4309158Z Get:25 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libavutil60 amd64 7:8.0.1-3ubuntu2 [485 kB]
+2026-12-08T14:43:02.6987895Z Get:26 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libcodec2-1.2 amd64 1.2.0-4 [9016 kB]
+2026-12-08T14:44:39.9359506Z Get:27 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libdav1d7 amd64 1.5.3-1 [561 kB]
+2026-12-08T14:44:48.4766268Z Get:28 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libgsm1 amd64 1.0.23-2 [30.2 kB]
+2026-12-08T14:44:50.6001619Z Get:29 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libmpg123-0t64 amd64 1.33.3-2 [180 kB]
+2026-12-08T14:45:05.1740188Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libva-drm2 amd64 2.23.0-1ubuntu1 [7126 B]
+2026-12-08T14:45:13.1174626Z Get:30 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libmp3lame0 amd64 3.101~svn6525+dfsg-2ubuntu0.1 [123 kB]
+2026-12-08T14:45:15.2767809Z Get:31 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libopus0 amd64 1.6.1-1 [3557 kB]
+2026-12-08T14:46:21.6681196Z Get:32 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 librav1e0.8 amd64 0.8.1-7 [1062 kB]
+2026-12-08T14:46:40.5796640Z Get:33 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libshine3 amd64 3.1.1-3build1 [24.9 kB]
+2026-12-08T14:47:10.9910120Z Ign:34 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libspeex1 amd64 1.2.1-3ubuntu0.26.04.1
+2026-12-08T14:47:37.7345406Z Get:35 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsvtav1enc2 amd64 2.3.0+dfsg-1build1 [2782 kB]
+2026-12-08T14:48:37.7712132Z Ign:36 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsoxr0 amd64 0.1.3-4.1
+2026-12-08T14:48:39.6118320Z Get:37 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libswresample6 amd64 7:8.0.1-3ubuntu2 [80.9 kB]
+2026-12-08T14:48:41.6830779Z Get:38 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtheoradec2 amd64 1.2.0+dfsg-6 [56.5 kB]
+2026-12-08T14:48:44.8735726Z Get:39 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtheoraenc2 amd64 1.2.0+dfsg-6 [108 kB]
+2026-12-08T14:48:48.7883877Z Get:40 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libtwolame0 amd64 0.4.0-2build4 [53.3 kB]
+2026-12-08T14:49:19.6009867Z Ign:41 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libvorbisenc2 amd64 1.3.7-3build2
+2026-12-08T14:49:20.8103069Z Get:42 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libvpx12 amd64 1.16.0-3 [1257 kB]
+2026-12-08T14:50:06.7861270Z Ign:43 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libx264-165 amd64 2:0.165.3222+gitb35605ac-3build1
+2026-12-08T14:50:26.2840648Z Get:44 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libx265-215 amd64 4.1-4 [1321 kB]
+2026-12-08T14:51:17.2987992Z Ign:34 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libspeex1 amd64 1.2.1-3ubuntu0.26.04.1
+2026-12-08T14:51:17.9080843Z Get:34 https://archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libspeex1 amd64 1.2.1-3ubuntu0.26.04.1 [64.1 kB]
+2026-12-08T14:51:19.3053934Z Get:45 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libxvidcore4 amd64 2:1.3.7-3 [221 kB]
+2026-12-08T14:51:52.6258844Z Ign:36 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsoxr0 amd64 0.1.3-4.1
+2026-12-08T14:51:53.2657663Z Get:36 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsoxr0 amd64 0.1.3-4.1 [82.0 kB]
+2026-12-08T14:52:17.7181750Z Get:46 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libzvbi-common all 0.2.44-1ubuntu2 [43.0 kB]
+2026-12-08T14:52:41.0383190Z Get:47 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libzvbi0t64 amd64 0.2.44-1ubuntu2 [266 kB]
+2026-12-08T14:52:46.7177660Z Get:48 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libavcodec62 amd64 7:8.0.1-3ubuntu2 [10.2 MB]
+2026-12-08T14:54:49.4148309Z Get:49 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-08T14:54:57.9367465Z Get:41 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libvorbisenc2 amd64 1.3.7-3build2 [79.9 kB]
+2026-12-08T14:55:18.1446102Z Get:50 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-08T14:55:37.7175229Z Get:43 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libx264-165 amd64 2:0.165.3222+gitb35605ac-3build1 [610 kB]
+2026-12-08T14:56:15.5065325Z Ign:51 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libraw1394-11 amd64 2.1.2-2build4
+2026-12-08T14:56:35.3295577Z Get:52 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libavc1394-0 amd64 0.5.4-5build4 [15.9 kB]
+2026-12-08T14:57:05.5242958Z Ign:53 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libunibreak6 amd64 6.1-3build1
+2026-12-08T14:57:35.5585432Z Ign:54 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libass9 amd64 1:0.17.4-2
+2026-12-08T14:58:05.5920843Z Ign:55 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libudfread3 amd64 1.2.0-2
+2026-12-08T14:58:35.6264545Z Ign:56 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libbluray3 amd64 1:1.4.1-1
+2026-12-08T14:59:01.0637189Z Get:57 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libchromaprint1 amd64 1.6.0-2build1 [34.0 kB]
+2026-12-08T14:59:31.6819683Z Ign:58 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libdvdread8t64 amd64 7.0.1-1
+2026-12-08T15:00:01.7157784Z Ign:59 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libdvdnav4 amd64 7.0.0-2
+2026-12-08T15:00:18.1477147Z Get:60 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libgme0 amd64 0.6.4-1 [145 kB]
+2026-12-08T15:00:49.3272319Z Ign:61 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libopenmpt0t64 amd64 0.8.4-1
+2026-12-08T15:01:19.3598314Z Ign:51 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 libraw1394-11 amd64 2.1.2-2build4
+2026-12-08T15:01:19.9444812Z Get:51 https://archive.ubuntu.com/ubuntu resolute/main amd64v3 libraw1394-11 amd64 2.1.2-2build4 [26.3 kB]
+2026-12-08T15:01:49.3822286Z Ign:62 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libcjson1 amd64 1.7.19-2
+2026-12-08T15:02:19.4162572Z Ign:53 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libunibreak6 amd64 6.1-3build1
+2026-12-08T15:02:19.6944908Z Get:53 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libunibreak6 amd64 6.1-3build1 [25.0 kB]
+2026-12-08T15:02:49.4502099Z Ign:54 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libass9 amd64 1:0.17.4-2
+2026-12-08T15:02:49.7479008Z Get:54 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libass9 amd64 1:0.17.4-2 [117 kB]
+2026-12-08T15:03:19.4743385Z Ign:55 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libudfread3 amd64 1.2.0-2
+2026-12-08T15:03:20.1304708Z Get:55 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libudfread3 amd64 1.2.0-2 [17.2 kB]
+2026-12-08T15:03:49.5080401Z Ign:56 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libbluray3 amd64 1:1.4.1-1
+2026-12-08T15:03:50.1713631Z Get:56 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libbluray3 amd64 1:1.4.1-1 [133 kB]
+2026-12-08T15:04:19.5418179Z Ign:63 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libmbedcrypto16 amd64 3.6.5-0.1ubuntu2
+2026-12-08T15:04:36.0091630Z Get:58 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libdvdread8t64 amd64 7.0.1-1 [63.8 kB]
+2026-12-08T15:04:38.3387512Z Get:59 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libdvdnav4 amd64 7.0.0-2 [40.0 kB]
+2026-12-08T15:05:08.7921906Z Ign:64 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 librist4 amd64 0.2.11+dfsg-1build1
+2026-12-08T15:05:38.8134798Z Ign:61 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libopenmpt0t64 amd64 0.8.4-1
+2026-12-08T15:05:39.3784876Z Get:61 https://archive.ubuntu.com/ubuntu resolute/universe amd64v3 libopenmpt0t64 amd64 0.8.4-1 [749 kB]
+2026-12-08T15:06:08.8327728Z Ign:65 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libsrt1.5-gnutls amd64 1.5.4-3
+2026-12-08T15:06:38.5258704Z Get:62 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 libcjson1 amd64 1.7.19-2 [22.9 kB]
+2026-12-08T15:06:50.6298686Z ##[error]The operation was canceled.
+2026-12-08T15:06:50.6340317Z ##[group]Run (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+2026-12-08T15:06:50.6341048Z [36;1m(cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)[0m
+2026-12-08T15:06:50.6359381Z shell: /usr/bin/bash -e {0}
+2026-12-08T15:06:50.6359647Z ##[endgroup]
+2026-12-08T15:06:50.6399564Z /home/runner/work/_temp/10166419-15ac-4d68-bfdd-7fdbb28ca399.sh: line 1: cd: out: No such file or directory
+2026-12-08T15:06:50.6403112Z ##[error]Process completed with exit code 1.
+2026-12-08T15:06:50.6451439Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T15:06:50.6451699Z with:
+2026-12-08T15:06:50.6451894Z   name: Independent-B6
+2026-12-08T15:06:50.6452133Z   path: out/
+2026-12-08T15:06:50.6452349Z   retention-days: 90
+2026-12-08T15:06:50.6452602Z   if-no-files-found: warn
+2026-12-08T15:06:50.6452829Z   compression-level: 6
+2026-12-08T15:06:50.6453031Z   overwrite: false
+2026-12-08T15:06:50.6453268Z   include-hidden-files: false
+2026-12-08T15:06:50.6453511Z ##[endgroup]
+2026-12-08T15:06:50.7671865Z (node:2853) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T15:06:50.7672594Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T15:06:50.7692063Z ##[warning]No files were found with the provided path: out/. No artifacts will be uploaded.
+2026-12-08T15:06:50.7843196Z Post job cleanup.
+2026-12-08T15:06:50.8544083Z [command]/usr/bin/git version
+2026-12-08T15:06:50.8546446Z git version 2.56.1
+2026-12-08T15:06:50.8570487Z Temporarily overriding HOME='/home/runner/work/_temp/a37c0754-eba4-4112-bc00-2ea74929388e' before making global git config changes
+2026-12-08T15:06:50.8571631Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T15:06:50.8574139Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T15:06:50.8601523Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T15:06:50.8624664Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T15:06:50.8819580Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T15:06:50.8844108Z http.https://github.com/.extraheader
+2026-12-08T15:06:50.8847119Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T15:06:50.8868143Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T15:06:50.9046111Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T15:06:50.9068073Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T15:06:50.9338955Z Cleaning up orphan processes
+2026-12-08T15:06:50.9558656Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

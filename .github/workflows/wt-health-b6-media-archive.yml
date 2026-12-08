@@ -1,0 +1,38 @@
+name: HEALTH I reassemble and independently hash transported evidence
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-media-archive.yml']
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble byte-exact local outputs
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/assembled
+          src=health/b6/final_closure/transport
+          for n in WRONG_TRACK_B6_RECOVERY_LOCAL_EVIDENCE.zip WRONG_TRACK_B6_LONGPLAY.mp4 WRONG_TRACK_B6_LOSSLESS.mkv; do
+            cat "$src/$n".part* > "/tmp/assembled/$n"
+          done
+          cp "$src/SHA256SUMS.txt" /tmp/assembled/
+          (cd /tmp/assembled; sha256sum -c SHA256SUMS.txt)
+          mkdir -p /tmp/audit
+          python -m zipfile -e /tmp/assembled/WRONG_TRACK_B6_RECOVERY_LOCAL_EVIDENCE.zip /tmp/audit
+          (cd /tmp/audit; sha256sum -c SHA256SUMS.txt)
+      - name: Durable evidence branch
+        run: |
+          set -euxo pipefail
+          git fetch origin health/b6-recovery-evidence-20261208
+          git switch -c durable-media FETCH_HEAD
+          mkdir -p health/b6/final_closure/local
+          cp /tmp/assembled/* health/b6/final_closure/local/
+          git config user.name "HEALTH I evidence archive"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add health/b6/final_closure/local
+          git commit -m "Archive SHA-verified full longplay, lossless TIA and local evidence"
+          git push origin HEAD:refs/heads/health/b6-recovery-evidence-20261208

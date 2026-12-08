@@ -1,0 +1,178 @@
+﻿2026-12-08T15:18:45.5821501Z Current runner version: '2.338.2'
+2026-12-08T15:18:45.5847104Z ##[group]Runner Image Provisioner
+2026-12-08T15:18:45.5848072Z Hosted Compute Agent
+2026-12-08T15:18:45.5848661Z Version: 20261111.635
+2026-12-08T15:18:45.5849554Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T15:18:45.5850268Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T15:18:45.5850920Z Worker ID: {388a245d-d42d-4ea5-b9dd-40d2e2b5b459}
+2026-12-08T15:18:45.5851658Z Region: us-east-1
+2026-12-08T15:18:45.5852202Z Cloud: AWS
+2026-12-08T15:18:45.5852670Z ##[endgroup]
+2026-12-08T15:18:45.5854281Z ##[group]Operating System
+2026-12-08T15:18:45.5854875Z Ubuntu
+2026-12-08T15:18:45.5855434Z 24.04.5
+2026-12-08T15:18:45.5855942Z LTS
+2026-12-08T15:18:45.5856458Z ##[endgroup]
+2026-12-08T15:18:45.5856990Z ##[group]Runner Image
+2026-12-08T15:18:45.5857552Z Image: ubuntu-24.04
+2026-12-08T15:18:45.5858128Z Version: 20261129.29.1
+2026-12-08T15:18:45.5860078Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-08T15:18:45.5861755Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-08T15:18:45.5862713Z ##[endgroup]
+2026-12-08T15:18:45.5863828Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T15:18:45.5866211Z Contents: read
+2026-12-08T15:18:45.5866781Z Metadata: read
+2026-12-08T15:18:45.5867287Z ##[endgroup]
+2026-12-08T15:18:45.5869846Z Secret source: Actions
+2026-12-08T15:18:45.5870732Z Cache mode: write
+2026-12-08T15:18:45.5871636Z Prepare workflow directory
+2026-12-08T15:18:45.6216265Z Prepare all required actions
+2026-12-08T15:18:45.6291567Z Getting action download info
+2026-12-08T15:18:45.7944222Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T15:18:47.6807242Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-08T15:18:47.8336177Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T15:18:48.2512464Z Complete job name: paired (pv-nine-reset)
+2026-12-08T15:18:48.3350478Z ##[group]Run actions/checkout@v4
+2026-12-08T15:18:48.3351718Z with:
+2026-12-08T15:18:48.3352485Z   repository: Odourman/WRONG-TRACK
+2026-12-08T15:18:48.3360032Z   token: ***
+2026-12-08T15:18:48.3360793Z   ssh-strict: true
+2026-12-08T15:18:48.3361543Z   ssh-user: git
+2026-12-08T15:18:48.3362348Z   persist-credentials: true
+2026-12-08T15:18:48.3363196Z   clean: true
+2026-12-08T15:18:48.3363968Z   sparse-checkout-cone-mode: true
+2026-12-08T15:18:48.3364912Z   fetch-depth: 1
+2026-12-08T15:18:48.3365673Z   fetch-tags: false
+2026-12-08T15:18:48.3366495Z   show-progress: true
+2026-12-08T15:18:48.3367291Z   lfs: false
+2026-12-08T15:18:48.3368118Z   submodules: false
+2026-12-08T15:18:48.3368903Z   set-safe-directory: true
+2026-12-08T15:18:48.3369939Z   allow-unsafe-pr-checkout: false
+2026-12-08T15:18:48.3371039Z ##[endgroup]
+2026-12-08T15:18:52.2189471Z Syncing repository: Odourman/WRONG-TRACK
+2026-12-08T15:18:52.2190944Z ##[group]Getting Git version info
+2026-12-08T15:18:52.2191475Z Working directory is '/home/runner/work/WRONG-TRACK/WRONG-TRACK'
+2026-12-08T15:18:52.2192061Z [command]/usr/bin/git version
+2026-12-08T15:18:52.5408282Z git version 2.56.1
+2026-12-08T15:18:52.5429017Z ##[endgroup]
+2026-12-08T15:18:52.5441620Z Temporarily overriding HOME='/home/runner/work/_temp/3add8864-f0c8-4a57-9a6f-ef649f3cdeee' before making global git config changes
+2026-12-08T15:18:52.5442482Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T15:18:52.5445494Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T15:18:52.5780818Z Deleting the contents of '/home/runner/work/WRONG-TRACK/WRONG-TRACK'
+2026-12-08T15:18:52.5783500Z ##[group]Initializing the repository
+2026-12-08T15:18:52.5787350Z [command]/usr/bin/git init /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T15:18:52.7000464Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T15:18:52.7001441Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T15:18:52.7001933Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T15:18:52.7002461Z hint: call:
+2026-12-08T15:18:52.7002709Z hint:
+2026-12-08T15:18:52.7003062Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T15:18:52.7003343Z hint:
+2026-12-08T15:18:52.7003641Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T15:18:52.7004080Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T15:18:52.7004472Z hint:
+2026-12-08T15:18:52.7004777Z hint: 	git branch -m <name>
+2026-12-08T15:18:52.7005075Z hint:
+2026-12-08T15:18:52.7005465Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T15:18:52.7006956Z Initialized empty Git repository in /home/runner/work/WRONG-TRACK/WRONG-TRACK/.git/
+2026-12-08T15:18:52.7017079Z [command]/usr/bin/git remote add origin https://github.com/Odourman/WRONG-TRACK
+2026-12-08T15:18:52.7064093Z ##[endgroup]
+2026-12-08T15:18:52.7064771Z ##[group]Disabling automatic garbage collection
+2026-12-08T15:18:52.7065574Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T15:18:52.7088645Z ##[endgroup]
+2026-12-08T15:18:52.7089062Z ##[group]Setting up auth
+2026-12-08T15:18:52.7094686Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T15:18:52.7120214Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T15:18:53.1962993Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T15:18:53.1989763Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T15:18:53.2147880Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T15:18:53.2165059Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T15:18:53.2317163Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T15:18:53.2342623Z ##[endgroup]
+2026-12-08T15:18:53.2343436Z ##[group]Fetching the repository
+2026-12-08T15:18:53.2357094Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +84953e17984fdbb62db2b22ea1b47891e60be74f:refs/remotes/origin/health/b6-technical-hardening-20261208
+2026-12-08T15:18:53.8431668Z From https://github.com/Odourman/WRONG-TRACK
+2026-12-08T15:18:53.8432446Z  * [new ref]         84953e17984fdbb62db2b22ea1b47891e60be74f -> origin/health/b6-technical-hardening-20261208
+2026-12-08T15:18:53.8434902Z ##[endgroup]
+2026-12-08T15:18:53.8435399Z ##[group]Determining the checkout info
+2026-12-08T15:18:53.8436942Z ##[endgroup]
+2026-12-08T15:18:53.8444565Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T15:18:53.8510641Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T15:18:53.8535648Z ##[group]Checking out the ref
+2026-12-08T15:18:53.8538930Z [command]/usr/bin/git checkout --progress --force -B health/b6-technical-hardening-20261208 refs/remotes/origin/health/b6-technical-hardening-20261208
+2026-12-08T15:18:53.8980525Z Switched to a new branch 'health/b6-technical-hardening-20261208'
+2026-12-08T15:18:53.8987387Z branch 'health/b6-technical-hardening-20261208' set up to track 'origin/health/b6-technical-hardening-20261208'.
+2026-12-08T15:18:53.9030137Z ##[endgroup]
+2026-12-08T15:18:53.9033466Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T15:18:53.9056335Z 84953e17984fdbb62db2b22ea1b47891e60be74f
+2026-12-08T15:18:53.9238044Z ##[group]Run actions/download-artifact@v4
+2026-12-08T15:18:53.9238354Z with:
+2026-12-08T15:18:53.9238599Z   name: HEALTH-recovery-kit
+2026-12-08T15:18:53.9238841Z   path: kit
+2026-12-08T15:18:53.9239056Z   merge-multiple: false
+2026-12-08T15:18:53.9239645Z   repository: Odourman/WRONG-TRACK
+2026-12-08T15:18:53.9239907Z   run-id: 48091803813
+2026-12-08T15:18:53.9240206Z ##[endgroup]
+2026-12-08T15:18:54.0409667Z Downloading single artifact
+2026-12-08T15:18:54.0935723Z (node:2134) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T15:18:54.0936424Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T15:18:54.2508282Z Preparing to download the following artifacts:
+2026-12-08T15:18:54.2509268Z - HEALTH-recovery-kit (ID: 16182805979, Size: 13871497, Expected Digest: sha256:c658c4856deb3ee8602846d0514570b3c005f4ff6e8612d9697d3ee93a3b60e4)
+2026-12-08T15:18:54.5655828Z Redirecting to blob download url: https://productionresultssa4.blob.core.windows.net/actions-results/499120d4-965c-8df3-95f6-0d8d5e88d633/workflow-job-run-5b161e96-2c91-5102-a794-3946cb625754/artifacts/6b4483335e663b246774ccb72a5a5cee8d001257a2865e6d5a1d7fffd279bccc.zip
+2026-12-08T15:18:54.5657411Z Starting download of artifact to: /home/runner/work/WRONG-TRACK/WRONG-TRACK/kit
+2026-12-08T15:18:54.6653091Z (node:2134) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-08T15:18:54.8629821Z SHA256 digest of downloaded artifact is c658c4856deb3ee8602846d0514570b3c005f4ff6e8612d9697d3ee93a3b60e4
+2026-12-08T15:18:54.8630680Z Artifact download completed successfully.
+2026-12-08T15:18:54.8631086Z Total of 1 artifact(s) downloaded
+2026-12-08T15:18:54.8634319Z Download artifact has finished successfully
+2026-12-08T15:18:54.8769448Z ##[group]Run mkdir -p results
+2026-12-08T15:18:54.8769910Z [36;1mmkdir -p results[0m
+2026-12-08T15:18:54.8770214Z [36;1mcommand -v ffmpeg[0m
+2026-12-08T15:18:54.8770552Z [36;1mbash health/b6/recovery/run_pair.sh "pv-nine-reset"[0m
+2026-12-08T15:18:55.6397228Z shell: /usr/bin/bash -e {0}
+2026-12-08T15:18:55.6397569Z ##[endgroup]
+2026-12-08T15:18:55.6492482Z ##[error]Process completed with exit code 1.
+2026-12-08T15:18:55.6532600Z ##[group]Run mkdir -p results
+2026-12-08T15:18:55.6532924Z [36;1mmkdir -p results[0m
+2026-12-08T15:18:55.6533352Z [36;1m(cd results; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)[0m
+2026-12-08T15:18:55.6558120Z shell: /usr/bin/bash -e {0}
+2026-12-08T15:18:55.6558410Z ##[endgroup]
+2026-12-08T15:18:55.6691815Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T15:18:55.6692080Z with:
+2026-12-08T15:18:55.6692339Z   name: HEALTH-recovery-pv-nine-reset
+2026-12-08T15:18:55.6692622Z   path: results/
+2026-12-08T15:18:55.6692923Z   compression-level: 3
+2026-12-08T15:18:55.6693165Z   if-no-files-found: warn
+2026-12-08T15:18:55.6693409Z   overwrite: false
+2026-12-08T15:18:55.6693665Z   include-hidden-files: false
+2026-12-08T15:18:55.6693955Z ##[endgroup]
+2026-12-08T15:18:55.7943407Z (node:2155) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T15:18:55.7944109Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T15:18:55.7993028Z With the provided path, there will be 1 file uploaded
+2026-12-08T15:18:55.7996585Z Artifact name is valid!
+2026-12-08T15:18:55.7997059Z Root directory input is valid!
+2026-12-08T15:18:55.9731815Z Beginning upload of artifact content to blob storage
+2026-12-08T15:18:56.0781000Z (node:2155) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T15:18:56.1070425Z Uploaded bytes 201
+2026-12-08T15:18:56.1298012Z Finished uploading artifact content to blob storage!
+2026-12-08T15:18:56.1299521Z SHA256 digest of uploaded artifact zip is 11f468afe310f7b6446de3f6fef7440065db0f24b946d52bee5e579784e01fbb
+2026-12-08T15:18:56.1300105Z Finalizing artifact upload
+2026-12-08T15:18:56.4518059Z Artifact HEALTH-recovery-pv-nine-reset.zip successfully finalized. Artifact ID 16179859929
+2026-12-08T15:18:56.4518903Z Artifact HEALTH-recovery-pv-nine-reset has been successfully uploaded! Final size is 201 bytes. Artifact ID is 16179859929
+2026-12-08T15:18:56.4524710Z Artifact download URL: https://github.com/Odourman/WRONG-TRACK/actions/runs/48091803813/artifacts/16179859929
+2026-12-08T15:18:56.4670817Z Post job cleanup.
+2026-12-08T15:18:56.5312565Z [command]/usr/bin/git version
+2026-12-08T15:18:56.5346849Z git version 2.56.1
+2026-12-08T15:18:56.5378016Z Temporarily overriding HOME='/home/runner/work/_temp/366c489f-5af3-408c-bb9d-9c18e66978d5' before making global git config changes
+2026-12-08T15:18:56.5378880Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T15:18:56.5382972Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WRONG-TRACK/WRONG-TRACK
+2026-12-08T15:18:56.5415954Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T15:18:56.5470638Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T15:18:56.5638166Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T15:18:56.5667821Z http.https://github.com/.extraheader
+2026-12-08T15:18:56.5681110Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T15:18:56.5707563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T15:18:56.5894882Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T15:18:56.5924442Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T15:18:56.6216291Z Cleaning up orphan processes
+2026-12-08T15:18:56.6494322Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
