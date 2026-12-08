@@ -1,0 +1,47 @@
+{
+  "title": {
+    "size": [
+      1024,
+      768
+    ],
+    "equal": true,
+    "distinct_colors_B5": 106,
+    "distinct_colors_B6": 106
+  },
+  "play1": {
+    "size": [
+      1024,
+      768
+    ],
+    "equal": true,
+    "distinct_colors_B5": 90,
+    "distinct_colors_B6": 90
+  },
+  "play3": {
+    "size": [
+      1024,
+      768
+    ],
+    "equal": false,
+    "distinct_colors_B5": 87,
+    "distinct_colors_B6": 87
+  },
+  "play5": {
+    "size": [
+      1024,
+      768
+    ],
+    "equal": false,
+    "distinct_colors_B5": 91,
+    "distinct_colors_B6": 91
+  },
+  "reset": {
+    "size": [
+      1024,
+      768
+    ],
+    "equal": false,
+    "distinct_colors_B5": 106,
+    "distinct_colors_B6": 89
+  }
+}

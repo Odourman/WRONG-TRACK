@@ -1,0 +1,47 @@
+{
+  "B5_stress_cycles": {
+    "cases": 15516,
+    "max_cycles": [
+      2096,
+      1873
+    ],
+    "min_sp": [
+      251,
+      251
+    ],
+    "RAM_diffs": {
+      "0xb9": 15516,
+      "0xba": 15516,
+      "0xbb": 15516
+    },
+    "delta_cycle_hist": {
+      "-223": 11232,
+      "-220": 4284
+    },
+    "slower_cases": 0,
+    "slower_examples": []
+  },
+  "B5_trace_cycles": {
+    "cases": 24474,
+    "max_cycles": [
+      2044,
+      1821
+    ],
+    "min_sp": [
+      251,
+      251
+    ],
+    "RAM_diffs": {
+      "0xb9": 3449,
+      "0xba": 3449,
+      "0xbb": 3449
+    },
+    "delta_cycle_hist": {
+      "0": 21025,
+      "-223": 2873,
+      "-220": 576
+    },
+    "slower_cases": 0,
+    "slower_examples": []
+  }
+}

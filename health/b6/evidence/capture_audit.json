@@ -1,0 +1,17 @@
+{
+  "video_sha256": "9d368a9fa9044fc35d44c48b780569fb140cdfb09c423c041015de206f0e27e2",
+  "wav_sha256": "2bb46d950bfad1dfab5b39b785619411b98c29e225cb648f1a971567dcd3fc7d",
+  "decoded_frames": 685,
+  "unique_decoded_frames": 685,
+  "video_duration": 11.416667,
+  "audio_duration": 11.43,
+  "duration_delta": 0.013332999999999373,
+  "pcm_decoded_samples": 366383,
+  "pcm_decoded_nonzero": 365351,
+  "pcm_decoded_peak": 14580,
+  "raw_wav_samples": 366320,
+  "raw_wav_nonzero": 193447,
+  "raw_wav_peak": 10425,
+  "raw_rate": 31360,
+  "warning": "stock Gopher video recorder dropped frames, audio stretch 0.98; short GUI capture, not full frame-exact or independent replay"
+}
