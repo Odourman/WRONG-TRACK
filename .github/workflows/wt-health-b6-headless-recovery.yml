@@ -1,0 +1,89 @@
+name: HEALTH I B6 paired headless recovery without media packages
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-headless-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [pv-nine, strategic, cautious, random]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: HEALTH-recovery-kit
+          path: kit
+          run-id: 48091803813
+          github-token: ${{ github.token }}
+      - name: Replay identical inputs, no installation
+        run: |
+          mkdir -p results
+          bash health/b6/recovery/run_pair.sh "${{ matrix.profile }}"
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p results
+          (cd results; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-paired-${{ matrix.profile }}
+          path: results/
+          compression-level: 3
+  archive:
+    needs: paired
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: HEALTH-paired-*
+          path: /tmp/health-evidence
+      - name: Preserve all completed and negative evidence in separate branch
+        run: |
+          set -euxo pipefail
+          mkdir -p health/b6/recovery/ci-evidence
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          src=Path('/tmp/health-evidence'); dst=Path('health/b6/recovery/ci-evidence')
+          names=[]
+          for d in sorted(src.iterdir()):
+              if not d.is_dir(): continue
+              manifest=d/'SHA256SUMS.txt'
+              assert manifest.is_file(), d
+              expected={}
+              for line in manifest.read_text().splitlines():
+                  h,n=line.split('  ',1); expected[n.removeprefix('./')]=h
+              assert set(expected)=={str(p.relative_to(d)) for p in d.rglob('*') if p.is_file() and p!=manifest}
+              for n,h in expected.items():assert hashlib.sha256((d/n).read_bytes()).hexdigest()==h,n
+              out=dst/(d.name+'.zip')
+              with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+                  for p in sorted(d.rglob('*')):
+                      if p.is_file():z.write(p,str(p.relative_to(d)))
+              assert out.stat().st_size<95_000_000
+              names.append(hashlib.sha256(out.read_bytes()).hexdigest()+'  '+out.name)
+          (dst/'SHA256SUMS.txt').write_text('\n'.join(names)+'\n')
+          PY
+          git config user.name "HEALTH I evidence"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add health/b6/recovery/ci-evidence
+          git commit -m "Archive paired B5/B6 regression raw results (including any failures)"
+          git push origin HEAD:refs/heads/health/b6-recovery-evidence-20261208
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-paired-publication
+          path: health/b6/recovery/ci-evidence/
