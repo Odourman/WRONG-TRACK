@@ -1,0 +1,97 @@
+name: HEALTH I B6 recovered paired natural campaign
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-recovery.yml','health/b6/recovery/**']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Pinned observer and immutable native ROMs
+        run: |
+          mkdir -p out
+          set -o pipefail
+          bash health/b6/recovery/build.sh 2>&1 | tee build-recovery.log
+      - name: Retain build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HEALTH-recovery-build-log
+          path: build-recovery.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HEALTH-recovery-kit
+          path: out/
+          compression-level: 1
+  paired:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [pv-nine, pv-nine-reset, strategic, cautious, random]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: HEALTH-recovery-kit
+          path: kit
+      - name: Replay identical inputs and preserve raw timing/audio
+        run: |
+          mkdir -p results
+          command -v ffmpeg
+          bash health/b6/recovery/run_pair.sh "${{ matrix.profile }}"
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p results
+          (cd results; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-recovery-${{ matrix.profile }}
+          path: results/
+          compression-level: 3
+  negative:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: HEALTH-recovery-kit
+          path: kit
+      - name: Unchanged B4 negative and B5/B6 positive fixtures
+        run: |
+          set -euxo pipefail
+          (cd kit; sha256sum -c SHA256SUMS.txt)
+          chmod +x kit/pvfixtures
+          mkdir -p results
+          for v in B4 B5 B6; do
+            mkdir -p "results/$v"
+            set +e
+            kit/pvfixtures "$PWD/kit/$v/rom.bin" "$PWD/results/$v" >"results/$v/fixtures.log" 2>&1
+            r=$?
+            set -e
+            echo "$r" > "results/$v/exit-code.txt"
+            if [ "$v" = B4 ]; then test "$r" = 2; else test "$r" = 0; fi
+          done
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p results
+          (cd results; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HEALTH-recovery-negative
+          path: results/
