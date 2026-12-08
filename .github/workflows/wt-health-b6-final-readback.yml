@@ -1,0 +1,45 @@
+name: HEALTH I final durable readback
+on:
+  push:
+    branches: [health/b6-technical-hardening-20261208]
+    paths: ['.github/workflows/wt-health-b6-final-readback.yml']
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: implementation
+      - uses: actions/checkout@v4
+        with:
+          ref: 4209984a399871531cfe416a463d5a8bee025bf8
+          path: published
+      - name: Read back permanent evidence and verify all internal manifests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p out
+          {
+          cd published
+          git rev-parse HEAD
+          for p in health/b6/final_closure/local health/b6/final_closure/ci health/b6/recovery/ci-evidence; do
+            (cd "$p"; sha256sum -c SHA256SUMS.txt)
+            for z in "$p"/*.zip; do
+              d=$(mktemp -d)
+              python -m zipfile -e "$z" "$d"
+              if test -f "$d/SHA256SUMS.txt"; then (cd "$d"; sha256sum -c SHA256SUMS.txt); fi
+              rm -rf "$d"
+            done
+          done
+          cd ..
+          echo 'a548239d687cd189f0b08a384832d975e1a845a432297e4b81ac5470f28fd169  implementation/health/b6/WRONG_TRACK_B6_NTSC_F6.bin' | sha256sum -c
+          } 2>&1 | tee out/readback.log
+          cp -a implementation/health/b6/final_closure/logs out/
+          (cd out; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HEALTH-B6-final-readback-and-interruption-logs
+          path: out/
