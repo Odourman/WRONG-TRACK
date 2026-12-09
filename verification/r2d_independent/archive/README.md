@@ -1,0 +1,2 @@
+# Independent R2D evidence archive
+Concatenate `R2D_FINAL.zip.part00` through `part16` in order, e.g. `cat R2D_FINAL.zip.part* > R2D_FINAL.zip`. Expected 14579210 bytes; SHA256 efb372623c96770ca6303d811253e3a4358bb63fc1d6c96a25eaa2a85acf8946. Verify individual parts using parts.json, then internal SHA256SUMS.txt (201 entries). Complete unchunked Drive archive: https://drive.google.com/file/d/1td2zaCwPMpnbDZCTLIl6lwdDQBkMW7QZ/view . Checkpoint preserved separately. No ROM changes; no promotion.

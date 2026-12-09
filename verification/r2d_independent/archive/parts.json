@@ -1,0 +1,92 @@
+{
+  "archive_sha256": "efb372623c96770ca6303d811253e3a4358bb63fc1d6c96a25eaa2a85acf8946",
+  "archive_bytes": 14579210,
+  "manifest_entries": 201,
+  "parts": [
+    {
+      "name": "R2D_FINAL.zip.part00",
+      "size": 900000,
+      "sha256": "85c507bdc044d038ba3979c69ad668712e9bcf0acda528e68bdd6bd029494dd0"
+    },
+    {
+      "name": "R2D_FINAL.zip.part01",
+      "size": 900000,
+      "sha256": "d40abc1a6cfdbb26bb4f10deaae1b4cf87a88dde65ebe4e5e0b5974b1f97519a"
+    },
+    {
+      "name": "R2D_FINAL.zip.part02",
+      "size": 900000,
+      "sha256": "d539411535aed0c4ac85432f245550283c8d04e5612908abbac4f823646a244c"
+    },
+    {
+      "name": "R2D_FINAL.zip.part03",
+      "size": 900000,
+      "sha256": "afdd27e0af95a7d203028cdd115d2ff48cb5562de663298cd01db1f08038b3d6"
+    },
+    {
+      "name": "R2D_FINAL.zip.part04",
+      "size": 900000,
+      "sha256": "4971095dbd208b9ae3c72369e7c1b7fd00f57053da2827e5cda3cbd53cbd7473"
+    },
+    {
+      "name": "R2D_FINAL.zip.part05",
+      "size": 900000,
+      "sha256": "85cc465e20d42c7d6733b1e034c064e5db3897a844d7b6efca4c317e251a6ef9"
+    },
+    {
+      "name": "R2D_FINAL.zip.part06",
+      "size": 900000,
+      "sha256": "56279ea0a3f0782ec89ceda3385b0ea49c9495bfe8b55a677940b96b05c53a9d"
+    },
+    {
+      "name": "R2D_FINAL.zip.part07",
+      "size": 900000,
+      "sha256": "ca97612fa533dc1e902b2d53ec7336370e7096179e1ecbbea82238a50dbb10f8"
+    },
+    {
+      "name": "R2D_FINAL.zip.part08",
+      "size": 900000,
+      "sha256": "1314feb9b126e0762d8e040c13dccf178a374bc9194bb2f3387f019a727e1fd4"
+    },
+    {
+      "name": "R2D_FINAL.zip.part09",
+      "size": 900000,
+      "sha256": "bbf4730414c189d7d5a06a9148a6926e7cbc0090d5c55f735cc2eb7ed7efa53a"
+    },
+    {
+      "name": "R2D_FINAL.zip.part10",
+      "size": 900000,
+      "sha256": "bf8e191056a1439d21238c73a3a9fca526de59ab0ab82a4f967e908a3db0f41d"
+    },
+    {
+      "name": "R2D_FINAL.zip.part11",
+      "size": 900000,
+      "sha256": "18c8b9f08f8b33743493aeb32b3e8bae82c5db9438c4274c0064825f026daacf"
+    },
+    {
+      "name": "R2D_FINAL.zip.part12",
+      "size": 900000,
+      "sha256": "70b92570e0e34af34e4e8f172683f7e95a156dc45fd2367d21895a22037f582c"
+    },
+    {
+      "name": "R2D_FINAL.zip.part13",
+      "size": 900000,
+      "sha256": "e6428ca88a18f0c4177bfaf4baec356326fd739a4ea009a132d96467f662fd8e"
+    },
+    {
+      "name": "R2D_FINAL.zip.part14",
+      "size": 900000,
+      "sha256": "7c696cb49c129e195b5c80f567a2e539fbe9208cd321295b85d060e3012b8419"
+    },
+    {
+      "name": "R2D_FINAL.zip.part15",
+      "size": 900000,
+      "sha256": "187ed470f49b7bc546bd4eefe0620c11bbf7b22fb37ceb1d2ea75c62a7802d47"
+    },
+    {
+      "name": "R2D_FINAL.zip.part16",
+      "size": 179210,
+      "sha256": "d887ef4fbe174ab72688f9ac5f10882077b4270ea2573af29940160733070d48"
+    }
+  ]
+}
