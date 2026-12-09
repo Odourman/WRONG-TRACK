@@ -1,0 +1,2 @@
+# Full evidence archive, exact transport
+Ten parts; each Git blob identity matched local git hash-object. Run `sha256sum -c SHA256SUMS.txt`, then `cat R1_LAB_I_DELIVERY.zip.part* > WRONG_TRACK_GAMEPLAY_R1_LAB_I_DELIVERY.zip`. Full file: 13886036 bytes, SHA256 f934733fd14136099134e9fba7c7b3bf7d60489142dbee9799c00f3275c98c97. ZIP CRC and 192 internal SHA256 manifest entries checked locally. Unsplit copy: https://drive.google.com/file/d/1wAkU1uu0Kxp9Y29ruoP7Z9YcrIvP3e8S/view. No promotion.
