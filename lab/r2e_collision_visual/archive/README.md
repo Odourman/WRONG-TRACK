@@ -1,0 +1,2 @@
+# R2E research checkpoint, not a release
+Concatenate `R2E_PARTIAL.zip.part00` to `part16` in order. Expected bytes 15288326; SHA256 56ecd7b13e536bb1f427e831ed3ae59dfd238d9fa5fb7e46eaf2fc544f772934. 207 manifest entries. Complete unchunked Drive archive https://drive.google.com/file/d/1elnz2FToKo77_aRmxodKWDOaSLwnPeea/view. WT-R2D-VIS-001 remains open. No promotion.
