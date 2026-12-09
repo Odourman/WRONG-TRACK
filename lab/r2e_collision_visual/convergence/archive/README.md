@@ -1,0 +1,2 @@
+Reassemble: cat R2E_CONVERGENCE.zip.part* > R2E_CONVERGENCE.zip
+15260222 bytes; SHA256 18ef0c9b4464fcf18ae4f89a7df6b6540cad1db7b979f3e2eb8df02e9c36dd02. Verify parts.json and internal SHA256SUMS.txt (475 entries). Drive https://drive.google.com/file/d/1SZKkCXB0sDd8205JAIxeV36usqxiDfbm/view . Experimental only; NO_PROMOTION.

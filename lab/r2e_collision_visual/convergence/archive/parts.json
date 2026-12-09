@@ -1,0 +1,110 @@
+{
+  "archive": "WRONG_TRACK_R2E_GEOMETRIC_CONVERGENCE.zip",
+  "size": 15260222,
+  "sha256": "18ef0c9b4464fcf18ae4f89a7df6b6540cad1db7b979f3e2eb8df02e9c36dd02",
+  "manifest_entries": 475,
+  "parts": [
+    {
+      "name": "R2E_CONVERGENCE.zip.part00",
+      "size": 900000,
+      "sha256": "503a18df129eda5c665a35047e4f22025e56c7463e6a9b80daf120c604679c41",
+      "git_blob": "65f1e76fd9487536fa6446c1b61befcb2a2431a0"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part01",
+      "size": 900000,
+      "sha256": "4eef0bc7282ad3929540360ca4bde3373366f7bab35d8ce82815c41feed5ad6e",
+      "git_blob": "993cbdec3cee61b4a7b6be92ef64efa955d5b154"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part02",
+      "size": 900000,
+      "sha256": "fad7c231f7001bc2b4056f1e4d566b8b38d1415a740ed4743f04563dbf968f3b",
+      "git_blob": "58e5936f39430b1ce70152f87e1fc3790c2f5747"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part03",
+      "size": 900000,
+      "sha256": "5c6860abdd08bce6df27ce52d2f2a58b210fd66201cbed4c832043a02704e6c4",
+      "git_blob": "ef1787a9afe4ff47ca3433633822001de1999378"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part04",
+      "size": 900000,
+      "sha256": "dc426a6a8e3217de358a321aac3e2ed13618508721d413b3ad5542d6bfa28b83",
+      "git_blob": "1ba69ba72a489c6ca31c34ffa5a7dc5481c211be"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part05",
+      "size": 900000,
+      "sha256": "03c4cb6f6cace68f1a213fda1898018c85bb68cec2fe1e938fad2ad667cad5c1",
+      "git_blob": "d335f750ea944b608c4b32bc51a212c599862276"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part06",
+      "size": 900000,
+      "sha256": "888967214ba3a5c2b89ec0381c19a5cad7227c2b6b05f40c83faeb609f97acad",
+      "git_blob": "aa4e671ab4da8ec2c0cb54575098f50b6ebebe1e"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part07",
+      "size": 900000,
+      "sha256": "25888be0ac11c495ac5ee69da6c2ec8fe5e78d8d90092fb67f35b3fafeb71827",
+      "git_blob": "51a4e7ec474abc1f59704f68c62f692f577ee25b"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part08",
+      "size": 900000,
+      "sha256": "9c591c67b66d62c3aec903c45156b1d1ede00a3b3d79bce31a6908f338686d44",
+      "git_blob": "3cb7b07cea26397f3abe27984e017776c010dbb0"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part09",
+      "size": 900000,
+      "sha256": "6d9e9580e57a6534eaa980e7c978a71188183b14e8489d0ac7d21d75be84da69",
+      "git_blob": "aaa4cb1f161d77a9c7e61697222a4d59c8891c68"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part10",
+      "size": 900000,
+      "sha256": "2f4b3d79e17e4af1241defa4db7736cef531d78bb3fa34c10aa6ac265a91bbe5",
+      "git_blob": "5609330f571f143b9b794708ab241aa71c6419e1"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part11",
+      "size": 900000,
+      "sha256": "1ed7bfd9d1f1f76bc52fd013868aad3024b70441675c655fc99996a1edc3e23c",
+      "git_blob": "230bcfebc7a976803e2758452db4a2364b4f08b6"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part12",
+      "size": 900000,
+      "sha256": "18eb4fe67439442c7817e25df44a3b1930fe17398bbfec8de3d80c7207954b50",
+      "git_blob": "07924213f1a13325d459f5c10fe444bfab1ba86d"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part13",
+      "size": 900000,
+      "sha256": "f1e9fd3edafa3e9098752a1fe7b8116441013f9d06bdee1a466d5fada45e9702",
+      "git_blob": "413b7466dfbe44b87e2a3531f6e988cd8f29f461"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part14",
+      "size": 900000,
+      "sha256": "4e8f18ef9c4de6d1303e2a9e909386c7a202a581ce3a9863d7860c2bbb272975",
+      "git_blob": "84e74b352c3aa4a698dbc9d109d65eebd19e7f51"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part15",
+      "size": 900000,
+      "sha256": "ea9586b83d197b0a1ea395c86a7d73c576e3dc4e5373198f30b386e98a0f21cd",
+      "git_blob": "9cc852ecb67f208f580d0b4baa14111cff3a8f63"
+    },
+    {
+      "name": "R2E_CONVERGENCE.zip.part16",
+      "size": 860222,
+      "sha256": "5eab406ce844a2dec6e57462a6b0852017a5a6a514ebfa99c6d39777587c1927",
+      "git_blob": "d7becea06fcdbc64b0d6b5e5359f33dd2412ba78"
+    }
+  ]
+}
