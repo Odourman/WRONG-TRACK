@@ -1,0 +1,2 @@
+# R2E E6–E8 complete research evidence
+Concatenate E8_EVIDENCE.zip.part00 through part16 in order (cat E8_EVIDENCE.zip.part* > E8_EVIDENCE.zip). Exact size 28940249 bytes, SHA256 f1a7b1ed228159d48f56862959ce1a132be623d12e45a39414c3bed4a4f6c1aa. Each part's SHA256 and Git blob identity in parts.json. Full original ZIP on Drive https://drive.google.com/file/d/1LNCF5H8CeC5AQhhodxsMRGpfdNEy0rvh/view . Actual Drive ZIP readback verified all 1104 internal manifest entries and ZIP test. E8 native DASM rebuilt byte-identical after recovery. No main integration or promotion.
