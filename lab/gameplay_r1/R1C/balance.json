@@ -1,0 +1,1752 @@
+{
+  "summary": [
+    {
+      "lane": 0,
+      "dead": 64,
+      "survived_40": 0,
+      "max_laps": 0
+    },
+    {
+      "lane": 1,
+      "dead": 10,
+      "survived_40": 54,
+      "max_laps": 40
+    },
+    {
+      "lane": 2,
+      "dead": 64,
+      "survived_40": 0,
+      "max_laps": 0
+    }
+  ],
+  "rows": [
+    {
+      "lane": 0,
+      "phase": 0,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 1,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 2,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 3,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 4,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 5,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 6,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 7,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 8,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 9,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 10,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 11,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 12,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 13,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 14,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 15,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 16,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 17,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 18,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 19,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 20,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 21,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 22,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 23,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 24,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 25,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 26,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 27,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 28,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 29,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 30,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 31,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 32,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 33,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 34,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 35,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 36,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 37,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 38,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 39,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 40,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 41,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 42,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 43,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 44,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 45,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 46,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 47,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 48,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 49,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 50,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 51,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 52,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 53,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 54,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 55,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 56,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 57,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 58,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 59,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 60,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 61,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 62,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 0,
+      "phase": 63,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 67,
+      "first_hit": 9
+    },
+    {
+      "lane": 1,
+      "phase": 0,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 64,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 1,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 64,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 2,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 3,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 4,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 2
+    },
+    {
+      "lane": 1,
+      "phase": 5,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 2
+    },
+    {
+      "lane": 1,
+      "phase": 6,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 3
+    },
+    {
+      "lane": 1,
+      "phase": 7,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 3
+    },
+    {
+      "lane": 1,
+      "phase": 8,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 4
+    },
+    {
+      "lane": 1,
+      "phase": 9,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 4
+    },
+    {
+      "lane": 1,
+      "phase": 10,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 5
+    },
+    {
+      "lane": 1,
+      "phase": 11,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 5
+    },
+    {
+      "lane": 1,
+      "phase": 12,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 6
+    },
+    {
+      "lane": 1,
+      "phase": 13,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 6
+    },
+    {
+      "lane": 1,
+      "phase": 14,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 7
+    },
+    {
+      "lane": 1,
+      "phase": 15,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 7
+    },
+    {
+      "lane": 1,
+      "phase": 16,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 8
+    },
+    {
+      "lane": 1,
+      "phase": 17,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 8
+    },
+    {
+      "lane": 1,
+      "phase": 18,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 9
+    },
+    {
+      "lane": 1,
+      "phase": 19,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 9
+    },
+    {
+      "lane": 1,
+      "phase": 20,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 10
+    },
+    {
+      "lane": 1,
+      "phase": 21,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 10
+    },
+    {
+      "lane": 1,
+      "phase": 22,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 11
+    },
+    {
+      "lane": 1,
+      "phase": 23,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 12
+    },
+    {
+      "lane": 1,
+      "phase": 24,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 12
+    },
+    {
+      "lane": 1,
+      "phase": 25,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 13
+    },
+    {
+      "lane": 1,
+      "phase": 26,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 13
+    },
+    {
+      "lane": 1,
+      "phase": 27,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 14
+    },
+    {
+      "lane": 1,
+      "phase": 28,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 14
+    },
+    {
+      "lane": 1,
+      "phase": 29,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 15
+    },
+    {
+      "lane": 1,
+      "phase": 30,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 15
+    },
+    {
+      "lane": 1,
+      "phase": 31,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 16
+    },
+    {
+      "lane": 1,
+      "phase": 32,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 16
+    },
+    {
+      "lane": 1,
+      "phase": 33,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 17
+    },
+    {
+      "lane": 1,
+      "phase": 34,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 17
+    },
+    {
+      "lane": 1,
+      "phase": 35,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 18
+    },
+    {
+      "lane": 1,
+      "phase": 36,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 18
+    },
+    {
+      "lane": 1,
+      "phase": 37,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 19
+    },
+    {
+      "lane": 1,
+      "phase": 38,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 19
+    },
+    {
+      "lane": 1,
+      "phase": 39,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 20
+    },
+    {
+      "lane": 1,
+      "phase": 40,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 20
+    },
+    {
+      "lane": 1,
+      "phase": 41,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 21
+    },
+    {
+      "lane": 1,
+      "phase": 42,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 21
+    },
+    {
+      "lane": 1,
+      "phase": 43,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 22
+    },
+    {
+      "lane": 1,
+      "phase": 44,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 22
+    },
+    {
+      "lane": 1,
+      "phase": 45,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 22
+    },
+    {
+      "lane": 1,
+      "phase": 46,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 23
+    },
+    {
+      "lane": 1,
+      "phase": 47,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 23
+    },
+    {
+      "lane": 1,
+      "phase": 48,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 24
+    },
+    {
+      "lane": 1,
+      "phase": 49,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 24
+    },
+    {
+      "lane": 1,
+      "phase": 50,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 25
+    },
+    {
+      "lane": 1,
+      "phase": 51,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 25
+    },
+    {
+      "lane": 1,
+      "phase": 52,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 26
+    },
+    {
+      "lane": 1,
+      "phase": 53,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 26
+    },
+    {
+      "lane": 1,
+      "phase": 54,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 27
+    },
+    {
+      "lane": 1,
+      "phase": 55,
+      "laps": 40,
+      "score": 4000,
+      "dead": false,
+      "steps": 2560,
+      "first_hit": 27
+    },
+    {
+      "lane": 1,
+      "phase": 56,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 60,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 57,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 60,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 58,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 61,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 59,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 61,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 60,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 62,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 61,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 62,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 62,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 63,
+      "first_hit": 1
+    },
+    {
+      "lane": 1,
+      "phase": 63,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 63,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 0,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 1,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 2,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 3,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 4,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 5,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 6,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 7,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 8,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 9,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 10,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 11,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 12,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 13,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 14,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 15,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 16,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 17,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 18,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 19,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 20,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 21,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 22,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 23,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 24,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 25,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 26,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 27,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 28,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 29,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 30,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 31,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 32,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 33,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 34,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 35,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 36,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 37,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 38,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 39,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 40,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 41,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 42,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 43,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 44,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 45,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 46,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 47,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 48,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 49,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 50,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 51,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 52,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 53,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 54,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 55,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 56,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 57,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 58,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 59,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 60,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 61,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 62,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    },
+    {
+      "lane": 2,
+      "phase": 63,
+      "laps": 0,
+      "score": 0,
+      "dead": true,
+      "steps": 27,
+      "first_hit": 1
+    }
+  ]
+}
