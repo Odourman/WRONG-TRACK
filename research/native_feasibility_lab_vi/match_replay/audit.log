@@ -1,0 +1,6 @@
+solo matched control and restart passed
+duo matched control and restart passed
+2P left FIRE switches to solo. Neutral limit 299 -> 300, 2:1.
+solo 262 and guard through 2159 end state [262, 39, 127, 249, 16, 7, 23, 70] rejected input commands 2
+duo_fire/duo 262 and guard through 187 end state [262, 123, 10, 0, 16, 131, 128, 240] rejected input commands 2
+duo 262 and guard through 5100 end state [262, 228, 44, 18, 16, 23, 15, 105] rejected input commands 2
