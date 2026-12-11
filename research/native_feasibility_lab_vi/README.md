@@ -1,0 +1,3 @@
+# LAB VI — PARTIAL_NATIVE_FEASIBILITY / PLAYABLE_RESEARCH_ROM / NO_PROMOTION
+
+Read WRONG_TRACK_LAB_VI_REPORT.md. Reassemble full archive with `cat LAB_VI_FULL.zip.part* > LAB_VI_FULL.zip`. SHA256 2939ad8e023330cec9a6f469b6154bd02a125ac83939e882fba6277e3ba57ece; 16,791,079 bytes, 506 payloads. Core ZIP SHA256 3ea5bbd748bf39239a577be148ed52f1796f5af3db2226c4a36e44abfdb95d4a. Candidate ROM SHA256 f5cc4a576f39e8fe5740b285bb0a4bb53b87b13def1e4d49f2a9484e8b3a3f68. Drive full archive https://drive.google.com/file/d/1rww6ZYOWY-jazGZpQtbgFsI5K_hA_Clh/view. No main merge, E10, PAL, E9 change, or release. No automatic next lab.
