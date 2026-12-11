@@ -1,0 +1,6 @@
+initial unique unordered pairs 66 Counter({6: 47, 80: 45, 134: 45, 49: 44, 9: 43, 138: 43, 58: 42, 0: 41, 89: 41, 129: 41, 132: 39, 4: 39})
+full 5130 errors 0 new goods 10 [(0, 1), (9, 1), (54, 1), (58, 2), (84, 2), (129, 1), (132, 1), (138, 1)] overlap [] score changes [(911, '0x10', 132, 85), (1371, '0x20', 74, 85), (2273, '0x30', 96, 85)] delays 15 gates [] losses [2089, 2627, 2653] end 5116
+duo_turn 1500 errors 0 new goods 2 [(54, 1), (87, 1)] overlap [] score changes [] delays 0 gates [] losses [] end None
+pixel 3540 errors 0 new goods 11 [(0, 1), (49, 1), (58, 2), (84, 1), (87, 2), (129, 1), (132, 1), (134, 1), (138, 1)] overlap [] score changes [(451, '0x10', 32, 85), (911, '0x20', 132, 85), (1371, '0x40', 74, 85), (1822, '0x50', 4, 85)] delays 10 gates [] losses [233, 771] end None
+clip 3540 errors 0 new goods 13 [(0, 2), (9, 2), (54, 1), (84, 2), (89, 2), (129, 2), (138, 2)] overlap [] score changes [(451, '0x10', 32, 85), (1380, '0x20', 74, 85), (1831, '0x30', 4, 85), (2282, '0x40', 96, 85)] delays 11 gates [] losses [771, 1562, 2098, 2636] end None
+gate 340 errors 0 new goods 1 [(134, 1)] overlap [] score changes [(204, '0x1', 85, 2), (268, '0x0', 82, 5)] delays 0 gates [267] losses [] end None
