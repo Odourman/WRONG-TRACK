@@ -1,0 +1,412 @@
+{
+  "short": {
+    "baseline": {
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 9,
+          "f0f3": 9,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "517451b935a7d51fc8659e675c40fe6e25b558c6633d63c6d128823d05a91f07",
+        "byte_identical_baseline": true
+      },
+      "route6": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 14,
+          "f0f3": 22,
+          "f003": 21,
+          "f2af": 11,
+          "f2c7": 6
+        },
+        "sha256": "78fe519254843ce05a9b03a984fac5386dfd64344a0cb9987b90e7a0c71163ee",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 16,
+          "f0f3": 22,
+          "f003": 23,
+          "f2af": 13,
+          "f2c7": 8
+        },
+        "sha256": "13553493f027b7341132300b20d9d449016f35ed20460d9d4aee36fc5d239adf",
+        "byte_identical_baseline": true
+      }
+    },
+    "single": {
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 9,
+          "f0f3": 9,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "517451b935a7d51fc8659e675c40fe6e25b558c6633d63c6d128823d05a91f07",
+        "byte_identical_baseline": true
+      },
+      "route6": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 14,
+          "f0f3": 22,
+          "f003": 21,
+          "f2af": 11,
+          "f2c7": 6
+        },
+        "sha256": "78fe519254843ce05a9b03a984fac5386dfd64344a0cb9987b90e7a0c71163ee",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 16,
+          "f0f3": 22,
+          "f003": 23,
+          "f2af": 13,
+          "f2c7": 8
+        },
+        "sha256": "13553493f027b7341132300b20d9d449016f35ed20460d9d4aee36fc5d239adf",
+        "byte_identical_baseline": true
+      }
+    },
+    "phase": {
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 9,
+          "f0f3": 9,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "517451b935a7d51fc8659e675c40fe6e25b558c6633d63c6d128823d05a91f07",
+        "byte_identical_baseline": true
+      },
+      "route6": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 14,
+          "f0f3": 22,
+          "f003": 21,
+          "f2af": 11,
+          "f2c7": 6
+        },
+        "sha256": "78fe519254843ce05a9b03a984fac5386dfd64344a0cb9987b90e7a0c71163ee",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 96
+        },
+        "checkpoints": 576,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 16,
+          "f15e": 16,
+          "f0f3": 22,
+          "f003": 23,
+          "f2af": 13,
+          "f2c7": 8
+        },
+        "sha256": "13553493f027b7341132300b20d9d449016f35ed20460d9d4aee36fc5d239adf",
+        "byte_identical_baseline": true
+      }
+    }
+  },
+  "extended": {
+    "baseline": {
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 594,
+          "316": 1,
+          "278": 1,
+          "271": 1,
+          "267": 1,
+          "265": 1,
+          "263": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 1,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 1,
+          "f15e": 8,
+          "f0f3": 7,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "096bbdf08633c917ca164534345893e1113821c02536d2b711c14f82a6b303aa",
+        "byte_identical_baseline": true
+      },
+      "route6": {
+        "raster_histogram": {
+          "262": 599,
+          "335": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 13,
+          "f0f3": 9,
+          "f003": 21,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "04221794edd34d4c4095a190c5ae2b8e2de25abf43a65f69a235813a3f60e604",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 600
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 6,
+          "f15e": 11,
+          "f0f3": 11,
+          "f003": 23,
+          "f2af": 3,
+          "f2c7": 2
+        },
+        "sha256": "dc21593b2c4619dddfb4c89ac0eb666aa445d0c146a07ab900478900a627e4b6",
+        "byte_identical_baseline": true
+      }
+    },
+    "single": {
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 594,
+          "316": 1,
+          "278": 1,
+          "271": 1,
+          "267": 1,
+          "265": 1,
+          "263": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 1,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 1,
+          "f15e": 8,
+          "f0f3": 7,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "096bbdf08633c917ca164534345893e1113821c02536d2b711c14f82a6b303aa",
+        "byte_identical_baseline": true
+      },
+      "route6": {
+        "raster_histogram": {
+          "262": 599,
+          "335": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 13,
+          "f0f3": 9,
+          "f003": 21,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "04221794edd34d4c4095a190c5ae2b8e2de25abf43a65f69a235813a3f60e604",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 600
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 6,
+          "f15e": 11,
+          "f0f3": 11,
+          "f003": 23,
+          "f2af": 3,
+          "f2c7": 2
+        },
+        "sha256": "dc21593b2c4619dddfb4c89ac0eb666aa445d0c146a07ab900478900a627e4b6",
+        "byte_identical_baseline": true
+      }
+    },
+    "phase": {
+      "route6": {
+        "raster_histogram": {
+          "262": 599,
+          "335": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 4,
+          "f15e": 13,
+          "f0f3": 9,
+          "f003": 21,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "04221794edd34d4c4095a190c5ae2b8e2de25abf43a65f69a235813a3f60e604",
+        "byte_identical_baseline": true
+      },
+      "solo": {
+        "raster_histogram": {
+          "262": 600
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 0,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 6,
+          "f15e": 11,
+          "f0f3": 11,
+          "f003": 23,
+          "f2af": 3,
+          "f2c7": 2
+        },
+        "sha256": "dc21593b2c4619dddfb4c89ac0eb666aa445d0c146a07ab900478900a627e4b6",
+        "byte_identical_baseline": true
+      },
+      "worst_duo": {
+        "raster_histogram": {
+          "262": 594,
+          "316": 1,
+          "278": 1,
+          "271": 1,
+          "267": 1,
+          "265": 1,
+          "263": 1
+        },
+        "checkpoints": 3600,
+        "timer_underflow_flag": 1,
+        "min_sampled_SP": 253,
+        "min_INTIM_by_PC": {
+          "f15c": 1,
+          "f15e": 8,
+          "f0f3": 7,
+          "f003": 17,
+          "f2af": 1,
+          "f2c7": 1
+        },
+        "sha256": "096bbdf08633c917ca164534345893e1113821c02536d2b711c14f82a6b303aa",
+        "byte_identical_baseline": true
+      }
+    }
+  },
+  "extended_guard_checks_baseline_identical_all_three": {
+    "route6": {
+      "checkpoints": 3600,
+      "EF_F3_canary_failures": 0,
+      "F6_F9_stack_canary_failures": 0,
+      "sampled_min_sp": 253
+    },
+    "solo": {
+      "checkpoints": 3600,
+      "EF_F3_canary_failures": 0,
+      "F6_F9_stack_canary_failures": 0,
+      "sampled_min_sp": 253
+    },
+    "worst_duo": {
+      "checkpoints": 3600,
+      "EF_F3_canary_failures": 0,
+      "F6_F9_stack_canary_failures": 0,
+      "sampled_min_sp": 253
+    }
+  },
+  "extended_sampled_state_events_baseline_identical_all_three": {
+    "route6": {
+      "sampled_overscan_states": 600,
+      "gate_bit_changes": 8,
+      "lives_bits_changes": 0,
+      "score_bytes_changes": 2,
+      "goods_bytes_changes": 10,
+      "heading_changes": 10,
+      "history_changes": 70
+    },
+    "solo": {
+      "sampled_overscan_states": 600,
+      "gate_bit_changes": 8,
+      "lives_bits_changes": 2,
+      "score_bytes_changes": 6,
+      "goods_bytes_changes": 11,
+      "heading_changes": 25,
+      "history_changes": 70
+    },
+    "worst_duo": {
+      "sampled_overscan_states": 600,
+      "gate_bit_changes": 8,
+      "lives_bits_changes": 0,
+      "score_bytes_changes": 1,
+      "goods_bytes_changes": 4,
+      "heading_changes": 8,
+      "history_changes": 70
+    }
+  }
+}

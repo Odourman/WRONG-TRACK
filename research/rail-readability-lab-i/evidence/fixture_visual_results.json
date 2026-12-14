@@ -1,0 +1,105 @@
+{
+  "single": {
+    "fixture_frames_examined": 479,
+    "all_diffs_allowed_count": 479,
+    "full_predicted_transform_exact_count": 479,
+    "unexpected_frames": [],
+    "changed_pixel_range": [
+      602,
+      624
+    ],
+    "allowed_remove": 624,
+    "allowed_add": 0
+  },
+  "phase": {
+    "fixture_frames_examined": 479,
+    "all_diffs_allowed_count": 479,
+    "full_predicted_transform_exact_count": 479,
+    "unexpected_frames": [],
+    "changed_pixel_range": [
+      860,
+      896
+    ],
+    "allowed_remove": 768,
+    "allowed_add": 128
+  },
+  "selected_fixture_frames": {
+    "open": 100,
+    "closed": 50,
+    "common_valid_frames": 479,
+    "gate_open_unoccluded_frames": 394,
+    "gate_closed_unoccluded_frames": 85
+  },
+  "regions": [
+    {
+      "label": "Horizontal track (top)",
+      "rect": [
+        26,
+        38,
+        134,
+        52
+      ],
+      "frame": 100
+    },
+    {
+      "label": "Vertical sleepers (left)",
+      "rect": [
+        12,
+        55,
+        28,
+        85
+      ],
+      "frame": 100
+    },
+    {
+      "label": "Right-angle corner (upper left)",
+      "rect": [
+        12,
+        38,
+        50,
+        68
+      ],
+      "frame": 100
+    },
+    {
+      "label": "Junction / inner turnout",
+      "rect": [
+        28,
+        86,
+        62,
+        107
+      ],
+      "frame": 100
+    },
+    {
+      "label": "Gate OPEN",
+      "rect": [
+        26,
+        101,
+        49,
+        116
+      ],
+      "frame": 100
+    },
+    {
+      "label": "Gate CLOSED",
+      "rect": [
+        26,
+        101,
+        49,
+        116
+      ],
+      "frame": 50
+    },
+    {
+      "label": "Central station",
+      "rect": [
+        62,
+        98,
+        98,
+        122
+      ],
+      "frame": 100
+    }
+  ]
+}

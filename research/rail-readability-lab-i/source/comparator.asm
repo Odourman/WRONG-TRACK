@@ -1,0 +1,1147 @@
+        processor 6502
+Ends=$80
+Left=$93
+Right=$a6
+Hist0=$b9
+Hist1=$be
+Joy0=$c3
+Joy1=$c4
+Phase=$c5
+Flags=$c6
+Clock=$c7
+Seed=$c8
+Goods01=$c9
+Goods2=$ca
+Lives=$cb
+Delay=$cc
+Score0=$cd
+Score1=$cf
+HeadX0=$d1
+HeadY0=$d2
+HeadDir0=$d3
+HeadX1=$d4
+HeadY1=$d5
+HeadDir1=$d6
+TouchCount=$d7
+EnvCount=$d8
+XCoords=$d9
+YCoords=$e2
+Tmp0=$eb
+Tmp1=$ec
+Tmp2=$ed
+Tmp3=$ee
+Row=$d9
+Index=$da
+Ptr0=$db
+Ptr1=$dd
+Counter0=$df
+Counter1=$e0
+From=$e1
+Obj=$eb
+Mask=$ec
+Span=$ed
+PosX=$ed
+PosY=$ee
+Count=$ee
+OTimer=$f4
+VTimer=$f5
+OFlag=$d7
+VFlag=$d8
+        org $f000
+Reset: sei
+        cld
+        ldx #$ff
+        txs
+        lda #0
+        ldx #$7f
+Clear: sta $80,x
+        dex
+        bpl Clear
+        ldx #$2c
+CT:     sta $00,x
+        dex
+        bpl CT
+        lda #1
+        sta $0a
+        lda #$2a
+        sta $08
+        lda #$1e
+        sta $06
+        lda #$9c
+        sta $07
+        lda #$a5
+        ldx #4
+Guard:  sta $ef,x
+        dex
+        bpl Guard
+        ldx #9
+Stack:  sta $f6,x
+        dex
+        bpl Stack
+        lda #18
+        sta Seed
+        jsr ReadyStart
+InitMatch:
+        lda #53
+        sta Hist0+0
+        lda #52
+        sta Hist0+1
+        lda #51
+        sta Hist0+2
+        lda #50
+        sta Hist0+3
+        lda #54
+        sta Hist0+4
+        lda #85
+        sta Hist1+0
+        lda #86
+        sta Hist1+1
+        lda #87
+        sta Hist1+2
+        lda #88
+        sta Hist1+3
+        lda #84
+        sta Hist1+4
+        lda Joy0
+        and #$80
+        sta Joy0
+        lda #2
+        sta Joy1
+        lda Lives
+        and #$80
+        ora #$0f
+        sta Lives
+        lda #0
+        sta Phase
+        sta Clock
+        sta Delay
+        sta Score0+1
+        sta Score1+1
+        sta Goods01
+        lda #3
+        sta Score0
+        sta Score1
+        lda #$70
+        sta Goods2
+        lda #$9f
+        sta $f4
+        lda #$f9
+        sta $f5
+        jsr InitialFillBank
+        lda #0
+        sta $f5
+        jsr CoordBank
+        lda #2
+        sta Flags
+        jsr MarkBank
+        bit Joy0
+        bpl Frame
+        jmp WarmWait
+Frame:  lda #2
+        sta $01
+        sta $00
+        sta $02
+        sta $02
+        sta $02
+        lda #0
+        sta $00
+        lda $282
+        and #2
+        bne SelectReleased
+        bit Joy0
+        bmi SelectDone
+        jmp WarmReset
+SelectReleased:
+        lda Joy0
+        and #$7f
+        sta Joy0
+SelectDone:
+        lda #44
+        sta $296
+        lda Flags
+        bne BuildDirty
+        lda Phase
+        cmp #16
+        beq MaskReady
+        lda $f5
+        cmp #$40
+        bcs MaskReady
+        jsr PrepareBank
+        jmp MaskReady
+BuildDirty:jsr EndsBank
+        jsr PaintBank
+MaskReady:
+        lda HeadX0
+        sec
+        sbc #3
+        ldx #0
+        jsr Position
+        lda HeadX1
+        sec
+        sbc #3
+        ldx #1
+        jsr Position
+        sta $02
+        sta $2a
+        lda #0
+        sta From
+        ldx #0
+        ldy HeadDir0
+        lda HeadY0
+        jsr ArtPtr
+        sta $0b
+        ldx #2
+        ldy HeadDir1
+        lda HeadY1
+        jsr ArtPtr
+        sta $0c
+        lda Lives
+        and #$40
+        beq Open
+        lda #>Closed
+        bne SetRail
+Open:   lda #>Rail1
+SetRail:sta From+1
+        bne Wait
+ArtPtr: cpy #$80
+        bcc ArtActive
+        beq ArtHidden
+        clc
+        adc #96
+        ldy #4
+        bne ArtActive
+ArtHidden: lda #14
+        ldy #5
+ArtActive: asl
+        sta Counter0
+        lda ArtLo,y
+        sec
+        sbc Counter0
+        sta Ptr0,x
+        lda ArtHi,y
+        sbc #0
+        sta Ptr0+1,x
+        lda ArtReflect,y
+        rts
+        org $f15c
+Wait:   lda $284
+        bne Wait
+        lda #0
+        sta $01
+        jmp HUDTop
+HUDTop:
+        sta $02
+        lda Score0
+        sec
+        sbc #3
+        sta $e9
+        lda Score0+1
+        sbc #0
+        sta $ea
+        bcs HPos0
+        lda #0
+        sec
+        sbc $e9
+        sta $e9
+        lda #0
+        sta $ea
+HPos0: lda #0
+        sta $e3
+        sta $e4
+        sta $e5
+        sta $02
+        lda Score1
+        sec
+        sbc #3
+        sta $eb
+        lda Score1+1
+        sbc #0
+        sta $ec
+        bcs HPos1
+        lda #0
+        sec
+        sbc $eb
+        sta $eb
+        lda #0
+        sta $ec
+HPos1: lda #0
+        sta $e6
+        sta $e7
+        sta $e8
+        ldx #16
+        sed
+HConvert:
+        sta $02
+        asl $e9
+        rol $ea
+        lda $e3
+        adc $e3
+        sta $e3
+        lda $e4
+        adc $e4
+        sta $e4
+        rol $e5
+        asl $eb
+        rol $ec
+        lda $e6
+        adc $e6
+        sta $e6
+        lda $e7
+        adc $e7
+        sta $e7
+        rol $e8
+        dex
+        bne HConvert
+        sta $02
+        cld
+        jmp HUnpack
+ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
+ArtHi: .byte >ArtE,>ArtS,>ArtE,>ArtN,>ArtBlast,>ArtBlank
+ArtReflect: .byte 0,0,8,0,0,0
+        org $f200
+EvenPre: ldy Row
+        lda (Ptr0),y
+Even:   sta $02
+        sta $1b
+        lda (Ptr1),y
+        sta $1c
+        lda (From),y
+        sta $0e
+        lda Rail2,y
+        sta $0f
+        iny
+        sty Row
+        ldx Index
+        tya
+        cmp Ends,x
+        bne OddPre
+        inx
+        stx Index
+OddPre: lda (Ptr0),y
+        sta Counter0
+        lda (Ptr1),y
+        tay
+        lda Counter0
+Odd:    sta $02
+        sta $1b
+        sty $1c
+        ldy Left,x
+        lda P,y
+        sta $0e
+        lda Q,y
+        sta $0f
+        nop
+        nop
+        nop
+        ldy Right,x
+        lda P,y
+        sta $0e
+        lda Q,y
+        sta $0f
+        ldy Row
+        iny
+        sty Row
+        cpy #164
+        bne EvenPre
+Finish: sta $02
+        jmp HUDBottom
+FinishAfter: sta $02
+        lda #2
+        sta $01
+        lda #0
+        sta $1b
+        sta $1c
+        sta $0e
+        sta $0f
+        lda #37
+        sta $296
+        lda Lives
+        and #3
+        beq FreezeJump
+        lda Lives
+        and #12
+        bne LiveContinue
+FreezeJump:
+        jmp Frozen
+LiveContinue:
+        inc Phase
+        lda Phase
+        cmp #17
+        bcc PhaseOK
+        lda #0
+        sta Phase
+PhaseOK:lda Phase
+        bne NoCommit
+        jsr CommitBank
+        lda Lives
+        and #$30
+        beq GateTick
+        jsr ReleaseBank
+GateTick:jsr GateAdvance
+NoCommit:jsr CoordBank
+        jsr ContactBank
+        jsr UpdateEvents
+        lda Phase
+        cmp #16
+        bne NoSettle
+        jsr GoodsBank
+NoSettle:lda Flags
+        beq NoEarly
+        lda $284
+        cmp #6
+        bcc NoEarly
+        bmi NoEarly
+        inc Flags
+        cmp #9
+        bcc PartialMark
+        inc Flags
+PartialMark:jsr MarkBank
+NoEarly:        lda $284
+WaitOver: lda $284
+        bne WaitOver
+        jmp Frame
+Position:
+        sta $02
+        sec
+PosLoop: sbc #15
+        bcs PosLoop
+        eor #7
+        asl
+        asl
+        asl
+        asl
+        sta $20,x
+        sta $10,x
+        rts
+        align 256
+P:
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
+        .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$02,$c2,$32,$b2,$0a,$ca,$2a,$aa
+        align 256
+Q:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03
+        .byte $0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c,$0c
+        .byte $0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d,$0d
+        .byte $30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30,$30
+        .byte $33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33,$33
+        .byte $34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34,$34
+        .byte $35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35,$35
+        .byte $40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40
+        .byte $43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43,$43
+        .byte $4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c,$4c
+        .byte $4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d,$4d
+        .byte $50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50
+        .byte $53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53,$53
+        .byte $54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54,$54
+        .byte $55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55,$55
+        align 256
+Rail1:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$c0,$c0,$c0,$c0
+        .byte $d5,$d5,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c3,$c3,$c3,$c3
+        .byte $d7,$d7,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$cb,$c3,$c3,$c3
+        .byte $c3,$c3,$cb,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3
+        .byte $d7,$d7,$c3,$c3,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $d5,$d5,$c0,$c0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        org $f5c0
+GlyphHigh:
+        .byte $e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$e0,$20,$e0,$80,$e0,$e0,$20,$e0,$20,$e0,$a0,$a0,$e0,$20,$20,$e0,$80,$e0,$20,$e0,$e0,$80,$e0,$a0,$e0,$e0,$20,$20,$20,$20,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0,$20,$e0,$00,$00,$e0,$00,$00,$00,$00,$00,$00,$00
+        align 256
+Rail2:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $aa,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $aa,$aa,$00,$00,$00,$00,$e0,$e0,$e0,$e0,$f0,$f0,$f0,$f0,$e0,$e0
+        .byte $e0,$e0,$e0,$e0,$c0,$c0,$c0,$c0,$c0,$c0,$00,$00,$00,$00,$00,$00
+        .byte $aa,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $aa,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        org $f6c0
+GlyphLow:
+        .byte $0e,$0a,$0a,$0a,$0e,$04,$0c,$04,$04,$0e,$0e,$02,$0e,$08,$0e,$0e,$02,$0e,$02,$0e,$0a,$0a,$0e,$02,$02,$0e,$08,$0e,$02,$0e,$0e,$08,$0e,$0a,$0e,$0e,$02,$02,$02,$02,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e,$02,$0e,$00,$00,$0e,$00,$00,$00,$00,$00,$00,$00
+        align 256
+Closed:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$c0,$c0,$c0,$c0
+        .byte $d5,$d5,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c3,$c3,$c3,$c3
+        .byte $d7,$d7,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$cb,$c3,$cf,$c3
+        .byte $cf,$c3,$cb,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3,$c3
+        .byte $d7,$d7,$c3,$c3,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0,$c0
+        .byte $d5,$d5,$c0,$c0,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        org $f7c0
+RevHigh:
+        .byte $70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$70,$40,$70,$10,$70,$70,$40,$70,$40,$70,$50,$50,$70,$40,$40,$70,$10,$70,$40,$70,$70,$10,$70,$50,$70,$70,$40,$40,$40,$40,$70,$50,$70,$50,$70,$70,$50,$70,$40,$70,$00,$00,$70,$00,$00,$00,$00,$00,$00,$00
+        align 256
+        ds 128,0
+ArtE: .byte $e0,$a0,$a4,$a6,$fe,$ff,$ab,$54
+        ds 128,0
+ArtS: .byte $7f,$b1,$7f,$b0,$70,$bc,$78,$60
+        ds 128,0
+ArtN: .byte $06,$1e,$3d,$0e,$0d,$fe,$8d,$fe
+        ds 128,0
+ArtBlast: .byte $24,$24,$5a,$5a,$ff,$ff,$7e,$7e
+ArtBlank:
+        ds 136,0
+HUDBottom:
+        lda #2
+        sta $01
+        sta $0a
+        lda #0
+        sta $1b
+        sta $1c
+        sta $0e
+        sta $0f
+        sta $0d
+        lda #5
+        sta $df
+        jsr AudioBank
+HNext:  sta $02
+        lda #2
+        sta $01
+        ldy $e9
+        lda RevHigh,y
+        sta $d9
+        ldy $ea
+        inc $ea
+        lda GlyphHigh,y
+        ldy $eb
+        inc $eb
+        ora GlyphLow,y
+        sta $da
+        ldy $ec
+        inc $ec
+        lda RevLow,y
+        ldy $ed
+        inc $ed
+        ora RevHigh,y
+        sta $db
+        sta $02
+        ldy $e3
+        lda RevHigh,y
+        sta $dc
+        ldy $e4
+        inc $e4
+        lda GlyphHigh,y
+        ldy $e5
+        inc $e5
+        ora GlyphLow,y
+        sta $dd
+        ldy $e6
+        inc $e6
+        lda RevLow,y
+        ldy $e7
+        inc $e7
+        ora RevHigh,y
+        sta $de
+        ldx #2
+        jmp HDraw
+HDraw:  sta $02
+        lda #0
+        sta $01
+        lda $d9
+        sta $0d
+        lda $da
+        sta $0e
+        lda $db
+        sta $0f
+        REPEAT 6
+        nop
+        REPEND
+        lda $dc
+        sta $0d
+        lda $dd
+        sta $0e
+        lda $de
+        sta $0f
+        cpx #2
+        bne HDrawSkip
+        inc $e9
+        inc $e3
+HDrawSkip: dex
+        bne HDraw
+        dec $df
+        beq HEnd
+        jmp HNext
+HEnd:   sta $02
+        lda #0
+        sta $0d
+        sta $0e
+        sta $0f
+        lda #1
+        sta $0a
+        jmp TickBlasts
+DigitBase: .byte 0,5,10,15,20,25,30,35,40,45,50,55
+LifeBars: .byte $00,$80,$a0,$a8
+ReadyR0 = ReadyL0
+ReadyR1: .byte $3b,$0a,$3b,$22,$3a,$00,$bb,$12,$93,$12,$3a
+ReadyR2 = ReadyL2
+ReadyArt:
+        lda #0
+        sta $09
+        lda #2
+        sta $0a
+        ldx #64
+ReadyTop:
+        sta $02
+        dex
+        bne ReadyTop
+        ldy #0
+ReadyRow:
+        ldx #5
+ReadyArtLine:
+        sta $02
+        lda ReadyL0,y
+        sta $0d
+        lda ReadyL1,y
+        sta $0e
+        lda ReadyL2,y
+        sta $0f
+        REPEAT 7
+        nop
+        REPEND
+        lda ReadyR0,y
+        sta $0d
+        lda ReadyR1,y
+        sta $0e
+        lda ReadyR2,y
+        sta $0f
+        dex
+        bne ReadyArtLine
+        iny
+        cpy #11
+        bne ReadyRow
+        sta $02
+        lda #0
+        sta $0d
+        sta $0e
+        sta $0f
+        ldx #72
+ReadyTail:
+        sta $02
+        dex
+        bne ReadyTail
+        lda #1
+        sta $0a
+        jmp ReadyAfterVisible
+ReadyL0: .byte $00,$00,$00,$00,$00,$00,$c0,$40,$c0,$40,$40
+ReadyL1: .byte $13,$32,$13,$12,$3a,$00,$bb,$12,$93,$12,$3a
+ReadyL2: .byte $01,$01,$01,$00,$00,$00,$1d,$05,$1c,$05,$1d
+        org $fc00
+UpdateEvents:
+        lda EnvCount
+        bne UEEnv
+        lda Delay
+        and #$fe
+        sta Delay
+UEEnv:
+        lda #0
+        sta Tmp0
+        sta Tmp1
+        lda Phase
+        cmp #16
+        bne UEGateTest
+        lda Hist0+4
+        cmp #53
+        beq UEArrival0
+        cmp #85
+        bne UECheck1
+UEArrival0: inc Tmp1
+UECheck1:
+        lda Hist1+4
+        cmp #53
+        beq UEArrival1
+        cmp #85
+        bne UEFresh
+UEArrival1: lda Tmp1
+        ora #2
+        sta Tmp1
+        jmp UEFresh
+UEGateTest:
+        lda Phase
+        cmp #12
+        bne UEFresh
+        lda Lives
+        and #$40
+        beq UEFresh
+        lda Hist0+4
+        cmp #66
+        beq UEGate0
+        cmp #72
+        bne UEGateCheck1
+UEGate0:inc Tmp0
+UEGateCheck1:lda Hist1+4
+        cmp #66
+        beq UEGate1
+        cmp #72
+        bne UEGateDone
+UEGate1:lda Tmp0
+        ora #2
+        sta Tmp0
+UEGateDone: jmp UEFresh
+UEFresh:
+        lda Tmp0
+        ora Tmp1
+        bne UEApply
+        lda TouchCount
+        beq UENoEvent
+        lda Delay
+        and #1
+        bne UENoEvent
+UEApply:
+        jsr RuleBank
+        ; Drop absent tails immediately, including full station unload.
+        lda Joy0
+        and #$18
+        lsr
+        lsr
+        lsr
+        tax
+        lda #193
+UEHide0: cpx #3
+        bcs UEHide1Start
+        sta YCoords,x
+        inx
+        bne UEHide0
+UEHide1Start:
+        lda Joy1
+        and #$18
+        lsr
+        lsr
+        lsr
+        clc
+        adc #3
+        tax
+        lda #193
+UEHide1: cpx #6
+        bcs UEHeads
+        sta YCoords,x
+        inx
+        bne UEHide1
+UEHeads:
+UEChanged:
+        lda #1
+        sta Flags
+        rts
+UENoEvent:
+UEReturn:
+        rts
+        org $fcc0
+RevLow:
+        .byte $07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$07,$04,$07,$01,$07,$07,$04,$07,$04,$07,$05,$05,$07,$04,$04,$07,$01,$07,$04,$07,$07,$01,$07,$05,$07,$07,$04,$04,$04,$04,$07,$05,$07,$05,$07,$07,$05,$07,$04,$07,$00,$00,$07,$00,$00,$00,$00,$00,$00,$00
+        org $fd00
+GateAdvance:
+        lda Delay
+        bmi GateBad
+        clc
+        adc #8
+        and #$7f
+        sta Delay
+        and #$78
+        beq GateOpen
+        cmp #104
+        beq GateGuard
+        rts
+GateBad:rts
+GateOpen:lda Lives
+        and #$bf
+        sta Lives
+        rts
+GateGuard:
+        lda Lives
+        and #$bf
+        sta Lives
+GateSeat0:lda Lives
+        and #16
+        bne GateSeat1
+        lda Hist0+4
+        cmp #66
+        beq GateBlocked
+        cmp #72
+        beq GateBlocked
+        lda Joy0
+        and #$18
+        lsr
+        lsr
+        lsr
+        sta Tmp0
+        lda Joy0
+        and #$60
+        lsr
+        lsr
+        lsr
+        lsr
+        lsr
+        clc
+        adc Tmp0
+        tax
+GateScan0:lda Hist0,x
+        cmp #66
+        beq GateBlocked
+        cmp #72
+        beq GateBlocked
+        dex
+        bpl GateScan0
+GateSeat1:lda Lives
+        and #32
+        bne GateClose
+        lda Hist1+4
+        cmp #66
+        beq GateBlocked
+        cmp #72
+        beq GateBlocked
+        lda Joy1
+        and #$18
+        lsr
+        lsr
+        lsr
+        sta Tmp0
+        lda Joy1
+        and #$60
+        lsr
+        lsr
+        lsr
+        lsr
+        lsr
+        clc
+        adc Tmp0
+        tax
+GateScan1:lda Hist1,x
+        cmp #66
+        beq GateBlocked
+        cmp #72
+        beq GateBlocked
+        dex
+        bpl GateScan1
+GateClose:lda Lives
+        ora #$40
+        sta Lives
+GateBlocked:rts
+; Cold ready screen: 3 VSYNC + 37 blank + 192 visible + 30 overscan.
+; All waits are WSYNC based; sample fire after the complete ready frame.
+ReadyStart:
+        lda #2
+        sta $01
+ReadyFrame:
+        lda #2
+        sta $00
+        sta $02
+        sta $02
+        sta $02
+        lda #0
+        sta $00
+        ldx #37
+ReadyBlank:
+        sta $02
+        dex
+        bne ReadyBlank
+        lda #$42
+        sta $09
+        lda #0
+        sta $01
+        ldx #192
+ReadyVisible:
+        jmp ReadyArt
+        nop
+        nop
+ReadyAfterVisible:
+        lda #2
+        sta $01
+        ldx #30
+ReadyOver:
+        sta $02
+        dex
+        bne ReadyOver
+        lda Seed
+        lsr
+        bcc ReadySeed
+        eor #$b8
+ReadySeed:
+        sta Seed
+        bit $0d
+        bpl ReadyDuo
+        bit $0c
+        bmi ReadyFrame
+        lda #$0f
+        bne ReadyMode
+ReadyDuo:
+        lda #$8f
+ReadyMode:
+        sta Lives
+        lda #0
+        sta $09
+        rts
+; Warm reset uses one blank frame; no stack or permanent RAM allocation.
+WarmReset:
+        lda #250
+        sta $296
+        lda #$80
+        sta Joy0
+        lda #0
+        sta $19
+        sta $1a
+        lda Seed
+        lsr
+        bcc WarmSeed
+        eor #$b8
+WarmSeed:
+        sta Seed
+        jmp InitMatch
+WarmWait:
+        lda $284
+        bne WarmWait
+        ldx #49
+WarmLines:
+        sta $02
+        dex
+        bne WarmLines
+        jmp Frame
+Frozen:
+        lda #0
+        sta Flags
+        sta $19
+        lda #$40
+        sta $f5
+        jmp NoEarly
+HUnpack:
+        ldy $e5
+        lda Score0+1
+        bne HSign0
+        lda Score0
+        cmp #3
+        bcs HSign0
+        ldy #10
+HSign0: lda DigitBase,y
+        sta $e9
+        lda $e4
+        and #15
+        tay
+        lda DigitBase,y
+        sta $eb
+        lda $e4
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        lda DigitBase,y
+        sta $ea
+        sta $02
+        lda $e3
+        tax
+        and #15
+        tay
+        lda DigitBase,y
+        sta $ed
+        txa
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        lda DigitBase,y
+        sta $ec
+        sta $02
+        ldy $e8
+        lda Score1+1
+        bne HSign1
+        lda Score1
+        cmp #3
+        bcs HSign1
+        ldy #10
+HSign1: lda DigitBase,y
+        sta $e3
+        lda $e7
+        and #15
+        tay
+        lda DigitBase,y
+        sta $e5
+        lda $e7
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        lda DigitBase,y
+        sta $e4
+        sta $02
+        lda $e6
+        tax
+        and #15
+        tay
+        lda DigitBase,y
+        sta $e7
+        txa
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        lda DigitBase,y
+        sta $e6
+        sta $02
+        lda #0
+        sta $e8
+        lda Lives
+        and #3
+        beq HTerm
+        lda Lives
+        and #12
+        bne HLive
+HTerm:  lda Clock
+        and #16
+        beq HLive
+        lda Score0+1
+        cmp Score1+1
+        bne HCmp
+        lda Score0
+        cmp Score1
+        bne HCmp
+        lda #3
+        bne HWin
+HCmp:   lda #1
+        bcs HWin
+        lda #2
+HWin:   sta $e8
+HLive:  sta $02
+        lda $e8
+        and #1
+        beq HShow0
+        lda #55
+        sta $e9
+        sta $ea
+        sta $eb
+        sta $ec
+        sta $ed
+HShow0: lda $e8
+        and #2
+        beq HShow1
+        lda #55
+        sta $e3
+        sta $e4
+        sta $e5
+        sta $e6
+        sta $e7
+HShow1: sta $02
+        lda #2
+        sta $0a
+        lda Lives
+        and #3
+        tax
+        lda LifeBars,x
+        sta $e8
+        lda Lives
+        lsr
+        lsr
+        and #3
+        tax
+        lda LifeBars,x
+        sta $ee
+        ldx #2
+HLife:  sta $02
+        lda $e8
+        sta $0e
+        REPEAT 17
+        nop
+        REPEND
+        lda $ee
+        sta $0e
+        dex
+        bne HLife
+        sta $02
+        lda #0
+        sta $0e
+        sta $0f
+        sta $0d
+        sta Index
+        lda #1
+        sta $0a
+        lda #28
+        sta Row
+        jmp EvenPre
+TickBlasts:
+        lda HeadDir0
+        cmp #$81
+        bcc TickBlast1
+        bne TickDec0
+        lda #128
+        sta HeadY0
+TickDec0: dec HeadDir0
+TickBlast1:
+        lda HeadDir1
+        cmp #$81
+        bcc TickDone
+        bne TickDec1
+        lda #128
+        sta HeadY1
+TickDec1: dec HeadDir1
+TickDone: jmp FinishAfter
+        org $ff80
+RuleBank: lda $fff7
+        jmp $fc00
+        org $ff86
+ReleaseBank: lda $fff7
+        jmp $fd20
+        org $ff8c
+GoodsBank: lda $fff9
+        jmp $fc00
+PoolBank: lda $fff8
+        jmp $f009
+        org $ff98
+InitialFillBank: lda $fff8
+        jmp $ff9e
+        org $ff9e
+        jsr $f798
+        jmp ReturnBank
+        org $ffa4
+AudioBank: lda $fff7
+        jmp $fe62
+        org $ffc0
+ResetStub: lda $fff6
+        jmp $f000
+CoordBank: lda $fff7
+        jmp $f000
+EndsBank: lda $fff9
+        jmp $f000
+MarkBank: lda $fff9
+        jmp $f006
+PaintBank: lda $fff9
+        jmp $f003
+ContactBank: lda $fff8
+        jmp $f000
+CommitBank: lda $fff8
+        jmp $f003
+PrepareBank: lda $fff8
+        jmp $f006
+ReturnBank: lda $fff6
+        rts
+        org $fffa
+        .word ResetStub,ResetStub,ResetStub
