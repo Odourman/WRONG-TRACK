@@ -1,0 +1,318 @@
+{
+  "route6": {
+    "checkpoints": 3600,
+    "raster_histogram": {
+      "262": 599,
+      "335": 1
+    },
+    "timer_flags": [],
+    "min_INTIM_by_PC": {
+      "f003": 21,
+      "f15e": 13,
+      "f2af": 1,
+      "f2c7": 1,
+      "f0f3": 9,
+      "f15c": 4
+    },
+    "min_sampled_SP": 253,
+    "guard_failures": 0,
+    "stack_guard_failures": 0,
+    "log_sha256": "04221794edd34d4c4095a190c5ae2b8e2de25abf43a65f69a235813a3f60e604",
+    "identical_to_archive_and_candidates": true,
+    "gate_bit_changes": 8,
+    "lives_bits_changes": 0,
+    "score_changes": 2,
+    "goods_changes": 10,
+    "station_delivery_candidates": [
+      {
+        "frames": [
+          478,
+          480
+        ],
+        "seat": 0,
+        "score": [
+          3,
+          5
+        ],
+        "load": [
+          2,
+          0
+        ],
+        "target_before_after": [
+          85,
+          86
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          478,
+          480
+        ],
+        "seat": 1,
+        "score": [
+          3,
+          5
+        ],
+        "load": [
+          2,
+          0
+        ],
+        "target_before_after": [
+          53,
+          52
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          920,
+          922
+        ],
+        "seat": 0,
+        "score": [
+          5,
+          8
+        ],
+        "load": [
+          3,
+          0
+        ],
+        "target_before_after": [
+          85,
+          86
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          920,
+          922
+        ],
+        "seat": 1,
+        "score": [
+          5,
+          8
+        ],
+        "load": [
+          3,
+          0
+        ],
+        "target_before_after": [
+          53,
+          52
+        ],
+        "station_target_seen": true
+      }
+    ],
+    "closed_gate_damage_candidates": []
+  },
+  "solo": {
+    "checkpoints": 3600,
+    "raster_histogram": {
+      "262": 600
+    },
+    "timer_flags": [],
+    "min_INTIM_by_PC": {
+      "f003": 23,
+      "f15e": 11,
+      "f2af": 3,
+      "f2c7": 2,
+      "f0f3": 11,
+      "f15c": 6
+    },
+    "min_sampled_SP": 253,
+    "guard_failures": 0,
+    "stack_guard_failures": 0,
+    "log_sha256": "dc21593b2c4619dddfb4c89ac0eb666aa445d0c146a07ab900478900a627e4b6",
+    "identical_to_archive_and_candidates": true,
+    "gate_bit_changes": 8,
+    "lives_bits_changes": 2,
+    "score_changes": 6,
+    "goods_changes": 11,
+    "station_delivery_candidates": [
+      {
+        "frames": [
+          206,
+          208
+        ],
+        "seat": 1,
+        "score": [
+          3,
+          4
+        ],
+        "load": [
+          1,
+          0
+        ],
+        "target_before_after": [
+          53,
+          54
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          410,
+          412
+        ],
+        "seat": 1,
+        "score": [
+          3,
+          4
+        ],
+        "load": [
+          1,
+          0
+        ],
+        "target_before_after": [
+          53,
+          54
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          648,
+          650
+        ],
+        "seat": 1,
+        "score": [
+          4,
+          5
+        ],
+        "load": [
+          1,
+          0
+        ],
+        "target_before_after": [
+          53,
+          52
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          852,
+          854
+        ],
+        "seat": 1,
+        "score": [
+          5,
+          7
+        ],
+        "load": [
+          2,
+          0
+        ],
+        "target_before_after": [
+          85,
+          86
+        ],
+        "station_target_seen": true
+      },
+      {
+        "frames": [
+          988,
+          990
+        ],
+        "seat": 1,
+        "score": [
+          7,
+          9
+        ],
+        "load": [
+          2,
+          0
+        ],
+        "target_before_after": [
+          53,
+          52
+        ],
+        "station_target_seen": true
+      }
+    ],
+    "closed_gate_damage_candidates": [
+      {
+        "frames": [
+          270,
+          272
+        ],
+        "seat": 1,
+        "score": [
+          4,
+          3
+        ],
+        "load": [
+          0,
+          0
+        ],
+        "target_before_after": [
+          72,
+          72
+        ]
+      }
+    ]
+  },
+  "worst_duo": {
+    "checkpoints": 3600,
+    "raster_histogram": {
+      "262": 594,
+      "316": 1,
+      "278": 1,
+      "271": 1,
+      "267": 1,
+      "265": 1,
+      "263": 1
+    },
+    "timer_flags": [
+      {
+        "frame": 462,
+        "pc": "f2af",
+        "scanline": 259,
+        "clock": 142,
+        "INTIM": 222
+      }
+    ],
+    "min_INTIM_by_PC": {
+      "f003": 17,
+      "f15e": 8,
+      "f2af": 1,
+      "f2c7": 1,
+      "f0f3": 7,
+      "f15c": 1
+    },
+    "min_sampled_SP": 253,
+    "guard_failures": 0,
+    "stack_guard_failures": 0,
+    "log_sha256": "096bbdf08633c917ca164534345893e1113821c02536d2b711c14f82a6b303aa",
+    "identical_to_archive_and_candidates": true,
+    "gate_bit_changes": 8,
+    "lives_bits_changes": 0,
+    "score_changes": 1,
+    "goods_changes": 4,
+    "station_delivery_candidates": [
+      {
+        "frames": [
+          70,
+          72
+        ],
+        "seat": 1,
+        "score": [
+          0,
+          3
+        ],
+        "load": [
+          3,
+          0
+        ],
+        "target_before_after": [
+          85,
+          84
+        ],
+        "station_target_seen": true
+      }
+    ],
+    "closed_gate_damage_candidates": []
+  }
+}

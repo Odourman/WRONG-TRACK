@@ -1,0 +1,135 @@
+{
+  "baseline": {
+    "sha256": "fd43767b58054356a18b9c770f413d2ad54d516ecda52c0a9295b4944db3809c",
+    "size": 16384,
+    "delta": 0,
+    "per_bank": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "changes": []
+  },
+  "A": {
+    "sha256": "d0b446bac539e7fe9cbfe037051a36b1d081978912b95f4156aea9dac8382d18",
+    "size": 16384,
+    "delta": 9,
+    "per_bank": [
+      9,
+      0,
+      0,
+      0
+    ],
+    "changes": [
+      {
+        "offset": "0x656",
+        "old": "0xe0",
+        "new": "0x80"
+      },
+      {
+        "offset": "0x658",
+        "old": "0xe0",
+        "new": "0xc0"
+      },
+      {
+        "offset": "0x65a",
+        "old": "0xf0",
+        "new": "0xe0"
+      },
+      {
+        "offset": "0x660",
+        "old": "0xe0",
+        "new": "0xa0"
+      },
+      {
+        "offset": "0x664",
+        "old": "0xc0",
+        "new": "0x40"
+      },
+      {
+        "offset": "0x666",
+        "old": "0xc0",
+        "new": "0x40"
+      },
+      {
+        "offset": "0x668",
+        "old": "0xc0",
+        "new": "0x40"
+      },
+      {
+        "offset": "0x75c",
+        "old": "0xcb",
+        "new": "0xcf"
+      },
+      {
+        "offset": "0x762",
+        "old": "0xcb",
+        "new": "0xcf"
+      }
+    ]
+  },
+  "B": {
+    "sha256": "8e7f3065c7b945713560260298641046dd4c01e97e9b91dfd58f6227d5578b12",
+    "size": 16384,
+    "delta": 10,
+    "per_bank": [
+      10,
+      0,
+      0,
+      0
+    ],
+    "changes": [
+      {
+        "offset": "0x656",
+        "old": "0xe0",
+        "new": "0x80"
+      },
+      {
+        "offset": "0x658",
+        "old": "0xe0",
+        "new": "0xc0"
+      },
+      {
+        "offset": "0x65a",
+        "old": "0xf0",
+        "new": "0xe0"
+      },
+      {
+        "offset": "0x660",
+        "old": "0xe0",
+        "new": "0xa0"
+      },
+      {
+        "offset": "0x662",
+        "old": "0xe0",
+        "new": "0xa0"
+      },
+      {
+        "offset": "0x664",
+        "old": "0xc0",
+        "new": "0xe0"
+      },
+      {
+        "offset": "0x666",
+        "old": "0xc0",
+        "new": "0x60"
+      },
+      {
+        "offset": "0x668",
+        "old": "0xc0",
+        "new": "0x60"
+      },
+      {
+        "offset": "0x75c",
+        "old": "0xcb",
+        "new": "0xcf"
+      },
+      {
+        "offset": "0x762",
+        "old": "0xcb",
+        "new": "0xcf"
+      }
+    ]
+  }
+}
