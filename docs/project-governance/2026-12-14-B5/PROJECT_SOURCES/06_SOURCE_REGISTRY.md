@@ -1,0 +1,72 @@
+# 06 | Source ID Registry
+Version 2026-12-14 / B5. Permanenta referenser. Kontrollera live innan användning. SHA-256 avser ROM om inget annat anges. En rapportreferens är inte bevis att dess samtliga tester återkörts i denna session.
+
+## Auktoritet
+| ID | Beslut/källa | Referens |
+|---|---|---|
+| AUTH-REPO | Historiskt fryst main, 20e431862a82857b10c23519c4190853e09e6c1a | https://github.com/Odourman/WRONG-TRACK |
+| AUTH-ISSUE | Arbetsorder/handoffs | https://github.com/Odourman/WRONG-TRACK/issues/2 |
+| AUTH-DRIVE | Huvudmapp | https://drive.google.com/drive/folders/1yNrAcliPWbv-T8ypi95yMi07tK8Cp-N4 |
+| AUTH-IX | Användarens design IX | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7653001654 |
+| AUTH-VIII | Forskningsregler LAB VIII | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7653623220 |
+| AUTH-TIMING | Tidigare oberoende scoped timing-verifiering | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7673096335 |
+| AUTH-RIM8 | Lokreferens/freight scope | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7676322320 |
+| AUTH-H9 | H9/BALANCED art | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7704196996 |
+| AUTH-EXACT-STOP | Exakt renderingslinje stängd | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7699976240 |
+| AUTH-ADAPTIVE-STOP | LAB IV och adaptiv linje stängd | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7708442036 |
+| AUTH-RAIL | Prioritet räls, originalpunkter | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7709511749 |
+| AUTH-CORNER | Raka hörn acceptabla | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7709783604 |
+| AUTH-SINGLE | SINGLE ROW val, WT-TIMING-001 | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7710821534 |
+| AUTH-STATION | B1 station/perrong accepterad | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7712371459 |
+| AUTH-B2-REJECT | Randig bom underkänd | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7712985547 |
+| AUTH-B3C-REVIEW | B3C review, teknisk omfattning | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7714237956 |
+| AUTH-B3C-ART | B3C bomform accepterad | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7715326694 |
+| AUTH-B4 | B4D handoff | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7715842106 |
+| AUTH-B4-REVIEW | Färgspill, 7560 checkpoints saknas | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7715949835 |
+| AUTH-B5 | Aktiv enda utvecklingsorder | https://github.com/Odourman/WRONG-TRACK/issues/2#issuecomment-7716098263 |
+
+## Frysta ROM-identiteter och evidens
+Alla nedanstående ROM-kandidater är forskningsreferenser, inte nya produktgodkännanden. Exakt hash före arbete. Historiska identiteter kommer från tidigare MAIN-beslut.
+
+| ID | SHA-256 | Exakt källa/artefakt |
+|---|---|---|
+| TIMING-CLOSURE | 8b1a3211a8942be5136190fa13d2eae4c2c16189433114ab81c4f83237aeabcb | commit 22959e951916ddb3125d7adf2d702229922a62b0; https://drive.google.com/file/d/15opz4HCGbd1UyaPruwnaIeXzuesHbUGT/view |
+| RIM8 | 8f5c572dfa4f7276d9591566adea69d213b0dcaa6e9e80dd8af7c2dca24828ee | AUTH-RIM8; bevarad forskningsreferens |
+| DOTTED-COMBINED | 4490c9cad98caa62bee56c9f355e537dc5bbf184e9b7e5580b04ed33a27cb636 | https://drive.google.com/file/d/1Laf8JDAK7c1ZDw0uMAf4o6XqiwS_ZVvJ/view |
+| SINGLE-ROW | fd43767b58054356a18b9c770f413d2ad54d516ecda52c0a9295b4944db3809c | commit fd707d703d37256c2c474b5b59238fe899a3fbb1; https://drive.google.com/file/d/1jp-Sq8aIE3p6SqMj1PlZcyhfj-acnnap/view |
+| PHASE | a6b147315c96d2dc05a484f181d8f413fb2f0bbe95ac05f72628056422317f3f | AUTH-SINGLE, rail archive |
+| STATION-A | d0b446bac539e7fe9cbfe037051a36b1d081978912b95f4156aea9dac8382d18 | https://drive.google.com/file/d/1Tb2meuiL9Yc5kmaGvUo0Rrsl4BvMBCzG/view |
+| STATION-B | 8e7f3065c7b945713560260298641046dd4c01e97e9b91dfd58f6227d5578b12 | commit ce05d1343ae7ea4e4fe119a5e11fffea0b86abba; https://drive.google.com/file/d/14ai7AL9QRqLv2YQ4lkSkb4xxmKGJxvgG/view |
+| B1 | 9514010a28cc61c08fa62c14da1240e8aa8b86fbfaef1fd41cac7a573842baa8 | commit 7e3533db82c80d332d86bd3a2a1f79e3250ca74d; https://drive.google.com/file/d/135Ye1NFyq0us5ddoPGSItj1ONeptqmXh/view |
+| B2 | f72254ec7cbb5555a77ecbc4ea644b45ee432569c777362304b25af1102afb70 | commit c54c251a62c32f7b35f1baad2abaee51fa1c30b4; https://drive.google.com/file/d/1MDn-6t_v7zET8mmUVJvaSkLrUlxXuxuH/view |
+| B3C | 280327cc79705c320cfc98e474462084548fcb1f9a0a21571d7889bf321a8aab | commit fdddc38bc0d68931c385b37cdf1a5b249919e096; https://drive.google.com/file/d/18lGy0tP7fMjwjM_jr1KeRh-IThNMjDgs/view |
+| B4D | 1d09a51cb9dc8e08b20118e799f10a7b3cb24aa0c59ba6cda04f21ac3c219c18 | commit 2d02387211ea6bcde4fab2e57bd61ac6afaaf1f9; https://drive.google.com/file/d/186PfYDQn2nP9naOgnX1kFDQ61NeojbLw/view |
+| B5 | Ej levererad vid snapshot | AUTH-B5, ingen gissad identitet |
+
+## Kompletta arkiv och råmaterial
+| ID | Drive | SHA-256 (arkiv, tidigare registrerad) |
+|---|---|---|
+| TIMING-CORE | https://drive.google.com/file/d/15opz4HCGbd1UyaPruwnaIeXzuesHbUGT/view | se exakt handoff 7672025866 |
+| TIMING-RAW | https://drive.google.com/file/d/1IwzWWGt6K6jqZCJlo90jjTkCJg8dH6Pm/view | se exakt handoff |
+| TIMING-VERIFY-CORE | https://drive.google.com/file/d/10GV1uQSlahn-RTRwChvnw4XZ1Qn-jpGI/view | a6948dbda15f085761e379dea30ec2ccb4ba19efa484c51de13386f09805ebc7 |
+| UNIFIED | https://drive.google.com/file/d/1Gv-32j_5DAMmand2e_85hMPYtJRYjsKS/view | 7fb323c24b2ab7fa292f094a957bf1d4df7c57e7be1ce2180e6d72aaef3c64da |
+| DIRECT-BOUNDARY | https://drive.google.com/file/d/1QtLpiIZdDf93OzNKncfzKkOOSdZwsiJ0/view | 07b52d510640130f0937c5b6a0f5cc79ea5b648ec628b697f6c38d341fdae987 |
+| TRAIN-CENTRIC | https://drive.google.com/file/d/1XH1jFEL5hYNiseNxhnaMWVKXVqe_jvix/view | 34f4767cec7f9474b68422ed424c9563aadf7a9c71212f90c7553141ac55b0b5 |
+| EXACT-DENSE | https://drive.google.com/file/d/1d28oQ7Tn-ziXIb22tghpg6Glc0yj-IzY/view | 2d21c07be18594d0c6ad37676e662b0ea85180930dbb64a76ad1d6cdcfa2b0ee |
+| MULTI-LINE | https://drive.google.com/file/d/1Ty28L3UNc4Iby95zCLg5BT0H0DqL8Kpd/view | 3ca715f5afb3186dc3210e4bf032bbd4debaf0e8d2f1cd9c804e5dac97a3adc3 |
+| ADAPTIVE-I | https://drive.google.com/file/d/1PYdUlpowvUmgfYCKCjwVUIetYGnS9-W4/view | ad7f92306d53ad230fc3893bbd4f797f0deee0b52959142d3d182d6d73e60fb0 |
+| ADAPTIVE-II | https://drive.google.com/file/d/1aDZIGtJCJOULBY2t32BZaSVxbQZWtx_j/view | 15d989859f9220f87bcac53cc01c453ca5ea0a3c36308b268ed0f87b3e5c5abe |
+| ADAPTIVE-III | https://drive.google.com/file/d/1rD2G96zR2PZf6oLfY5AdXIm2eWQ4RYDH/view | 8991544606e3dfd406bf4b24ba1375a7e8a7b0f82acd7e22cf8ea94f431213d2 |
+| ADAPTIVE-IV | https://drive.google.com/file/d/1ORy2iNn3bRDmIbjD59u4qIj0wGhFHw0U/view | 68b0b56aeab877d1c2be06d49d98dfc71719d5290735485bc2c860dcca2f47bc |
+| RAIL-I | https://drive.google.com/file/d/1zESLyw3QFl7Hg2dAkVQHLr_QRseDkkH-/view | 6b28c88aa1da10f9f7468dab60cdf189f4d3da122e24ae80213672163412cbb6 |
+| STATION-GATE | https://drive.google.com/file/d/12Mi_IUWjJDbiVVDo404BzatCMaB9aWwm/view | 0e3e551b6eacd945a18658d37968a1207677b59127f923ea49856af50ba7280c |
+| B1 | https://drive.google.com/file/d/1d6wO6UfXR4tyS39xx8KZLpkKJyTWhPer/view | dc73d36541f7241f2093be6840ff8bf0302a67ba2cd40f1b76900744850dcff6 |
+| B2 | https://drive.google.com/file/d/1jdCoL56t5Rizw0DtYO2qJcSgWqZChWH5/view | 84dde886b6dbea124b538481b553f0684653cbb7ebd22067a6185ec31d863c3a |
+| B3 | https://drive.google.com/file/d/1M2TFiHcdSPnMzOROt8hBuJy9hacYst6o/view | 651740755778ad7cf2f590f6960048f2dc755b7310a260067d7ce6975c92ce6b |
+| B4 | https://drive.google.com/file/d/187wT0TShaDMLhreQ620xt2ZUi-e2Fg9x/view | fd14725f931073a5330d42b85f69844d62875029996512b08fc7b250fd19da53 |
+
+## Visuella referenser
+B3C gameplay 180s: https://drive.google.com/file/d/1HdB8Y1Mh1IOVKohmmk0ArY4RqqUR4cow/view . Öppen: https://drive.google.com/file/d/1cBNNglP53e4D-WMr4Xl5B-fI_-bVdQld/view . Stängd: https://drive.google.com/file/d/1zIMQuyYjdO7wk6q4EjaaFHNr_5ySvuxS/view . B4D gameplay 30s: https://drive.google.com/file/d/1_B3SGyn30HfIW6cdrNoEnMnOKkxBkAy6/view . B4D öppet https://drive.google.com/file/d/1RLNrc2fz1aoyZx7hfb3NWvqpjIZ1ngt8/view och stängt https://drive.google.com/file/d/1ITguwhMAGeeqBXBL0qTzkohfwWYNVaDL/view .
+
+## Verktyg och rådgivande research
+TOOLCHAIN: https://drive.google.com/drive/folders/1Kk5e-WePyS9Abz8On0nRBGpcWVuBvh4F . X11: https://drive.google.com/file/d/1gRmPef2MdPmMY-9YrJYJRSOFPG-vaeNC/view . Exakta 30-trick och externa länkar i 04. Använd inte övriga projekt som WRONG TRACK!-canon.
