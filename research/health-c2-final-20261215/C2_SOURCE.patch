@@ -1,0 +1,112 @@
+--- bank0.asm
++++ bank0.asm
+@@ -80,7 +80,7 @@
+         bpl Stack
+         lda #18
+         sta Seed
+-        jsr ReadyStart
++        jmp ReadyStart
+ InitMatch:
+         lda #53
+         sta Hist0+0
+@@ -135,7 +135,7 @@
+         sta Flags
+         jsr MarkBank
+         bit Joy0
+-        bpl Frame
++        bpl ColdInitBridge
+         jmp WarmWait
+ Frame:  lda #2
+         sta $01
+@@ -168,7 +168,7 @@
+         bcs MaskReady
+         jsr PrepareBank
+         jmp MaskReady
+-        ds 3,0
++ColdInitBridge: jmp ColdInitDone
+ BuildDirty:jsr EndsBank
+ MaskReady:
+         lda HeadX0
+@@ -761,6 +761,18 @@
+ UENoEvent:
+ UEReturn:
+         rts
++ColdPrepare:
++        lda #32
++        sta $296
++        lda Seed
++        sta TouchCount
++        lsr
++        bcc ColdSeed
++        eor #$b8
++ColdSeed:sta Seed
++        lda #$0f
++        sta Lives
++        jmp InitMatch
+         org $fcc0
+ RevLow:
+         .byte $07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$07,$04,$07,$01,$07,$07,$04,$07,$04,$07,$05,$05,$07,$04,$04,$07,$01,$07,$04,$07,$07,$01,$07,$05,$07,$07,$04,$04,$04,$04,$07,$05,$07,$05,$07,$07,$05,$07,$04,$07,$00,$00,$07,$00,$00,$00,$00,$00,$00
+@@ -868,11 +880,11 @@
+ ReadyAfterVisible:
+         lda #2
+         sta $01
+-        ldx #30
+-ReadyOver:
+-        sta $02
+-        dex
+-        bne ReadyOver
++        jmp ColdPrepare
++        org $fdbe
++ColdFinalLine:sta $02
++        nop
++        nop
+         lda Seed
+         lsr
+         bcc ReadySeed
+@@ -888,10 +900,8 @@
+ ReadyDuo:
+         lda #$8f
+ ReadyMode:
+-        sta Lives
+-        lda #0
+-        sta $09
+-        rts
++        jmp ColdAccept
++        org $fde0
+ ; Warm reset uses one blank frame; no stack or permanent RAM allocation.
+ WarmReset:
+         lda #250
+@@ -1097,6 +1107,20 @@
+         sta HeadY1
+ TickDec1: dec HeadDir1
+ TickDone: jmp FinishAfter
++ColdInitDone:
++        ldx Seed
++        lda TouchCount
++        sta Seed
++        lda #0
++        sta TouchCount
++        sta Lives
++ColdWait:
++        lda $284
++        bne ColdWait
++        sta $02
++        sta $02
++        sta $02
++        jmp ColdFinalLine
+         org $ff80
+ RuleBank: lda $fff7
+         jmp $fc00
+@@ -1117,6 +1141,12 @@
+         org $ffa4
+ AudioBank: lda $fff7
+         jmp $fe62
++ColdAccept:
++        sta Lives
++        stx Seed
++        lda #0
++        sta $09
++        jmp Frame
+         org $ffc0
+ ResetStub: lda $fff6
+         jmp $f000
