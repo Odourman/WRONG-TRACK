@@ -1,0 +1,579 @@
+--- C2/bank2.asm
++++ OPT1D/bank2.asm
+@@ -68,24 +68,20 @@
+         lda HeadY1
+         sec
+         sbc HeadY0
+-        cmp #4
+-        bcc YOK0
+-        cmp #253
+-        bcc Skip0
+-YOK0: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip0
+         tay
+         lda Bits,y
+         sta DYBit
+         lda HeadX1
+         sec
+         sbc HeadX0
+-        cmp #8
+-        bcc XOK0
+-        cmp #249
+-        bcc Skip0
+-XOK0: clc
++        clc
+         adc #7
++        cmp #15
++        bcs Skip0
+         sta DXIdx
+         lda #1
+         sta EnvCount
+@@ -102,9 +98,7 @@
+         lda (Cptr),y
+         and DYBit
+         beq Skip0
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip0:
+         lda YCoords+3
+         cmp #193
+@@ -113,12 +107,10 @@
+         lsr
+         sec
+         sbc HeadY0
+-        cmp #4
+-        bcc YOK1
+-        cmp #253
+-        bcc Skip1
+-YOK1: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip1
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -127,15 +119,11 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #23
+         sec
+         sbc HeadX0
+-        cmp #8
+-        bcc XOK1
+-        cmp #249
+-        bcc Skip1
+-XOK1: clc
+-        adc #7
++        cmp #15
++        bcs Skip1
+         sta DXIdx
+         lda #1
+         sta EnvCount
+@@ -145,16 +133,14 @@
+         lda PtrHi,y
+         sta Cptr+1
+         ldx #4
+-        lda Offset15,x
++        lda #$3c
+         clc
+         adc DXIdx
+         tay
+         lda (Cptr),y
+         and DYBit
+         beq Skip1
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip1:
+         lda YCoords+4
+         cmp #193
+@@ -163,12 +149,10 @@
+         lsr
+         sec
+         sbc HeadY0
+-        cmp #4
+-        bcc YOK2
+-        cmp #253
+-        bcc Skip2
+-YOK2: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip2
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -177,15 +161,11 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #23
+         sec
+         sbc HeadX0
+-        cmp #8
+-        bcc XOK2
+-        cmp #249
+-        bcc Skip2
+-XOK2: clc
+-        adc #7
++        cmp #15
++        bcs Skip2
+         sta DXIdx
+         lda #1
+         sta EnvCount
+@@ -195,16 +175,14 @@
+         lda PtrHi,y
+         sta Cptr+1
+         ldx #4
+-        lda Offset15,x
++        lda #$3c
+         clc
+         adc DXIdx
+         tay
+         lda (Cptr),y
+         and DYBit
+         beq Skip2
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip2:
+         lda YCoords+5
+         cmp #193
+@@ -212,12 +190,10 @@
+         lsr
+         sec
+         sbc HeadY0
+-        cmp #4
+-        bcc YOK3
+-        cmp #253
+-        bcc Skip3
+-YOK3: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip3
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -226,15 +202,11 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #23
+         sec
+         sbc HeadX0
+-        cmp #8
+-        bcc XOK3
+-        cmp #249
+-        bcc Skip3
+-XOK3: clc
+-        adc #7
++        cmp #15
++        bcs Skip3
+         sta DXIdx
+         lda #1
+         sta EnvCount
+@@ -244,16 +216,14 @@
+         lda PtrHi,y
+         sta Cptr+1
+         ldx #4
+-        lda Offset15,x
++        lda #$3c
+         clc
+         adc DXIdx
+         tay
+         lda (Cptr),y
+         and DYBit
+         beq Skip3
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip3:
+         lda YCoords+0
+         cmp #193
+@@ -264,12 +234,10 @@
+         lda HeadY1
+         sec
+         sbc DXIdx
+-        cmp #4
+-        bcc YOK4
+-        cmp #253
+-        bcc Skip4
+-YOK4: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip4
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -278,36 +246,29 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #9
+         sta DXIdx
+         lda HeadX1
+         sec
+         sbc DXIdx
+-        cmp #8
+-        bcc XOK4
+-        cmp #249
+-        bcc Skip4
+-XOK4: clc
+-        adc #7
++        cmp #15
++        bcs Skip4
+         sta DXIdx
+         lda #1
+         sta EnvCount
+-        ldy #4
+-        lda PtrLo,y
++        lda #<Contact4
+         sta Cptr
+-        lda PtrHi,y
++        lda #>Contact4
+         sta Cptr+1
+         ldx HeadDir1
+         lda Offset15,x
+         clc
+         adc DXIdx
+         tay
+-        lda (Cptr),y
++        lda Contact4,y
+         and DYBit
+         beq Skip4
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip4:
+         lda XCoords+3
+         cmp XCoords+0
+@@ -315,16 +276,12 @@
+         lda YCoords+3
+         cmp #193
+         bcs Skip7
++        adc #7
+         sec
+         sbc YCoords+0
+-        cmp #8
+-        bcc Env5
+-        cmp #249
+-        bcc Skip5
+-Env5: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip5
++Env5: jmp Env15
+ Skip5:
+         lda XCoords+4
+         cmp XCoords+0
+@@ -332,16 +289,12 @@
+         lda YCoords+4
+         cmp #193
+         bcs Skip7
++        adc #7
+         sec
+         sbc YCoords+0
+-        cmp #8
+-        bcc Env6
+-        cmp #249
+-        bcc Skip6
+-Env6: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip6
++Env6: jmp Env15
+ Skip6:
+         lda XCoords+5
+         cmp XCoords+0
+@@ -349,16 +302,12 @@
+         lda YCoords+5
+         cmp #193
+         bcs Skip7
++        adc #7
+         sec
+         sbc YCoords+0
+-        cmp #8
+-        bcc Env7
+-        cmp #249
+-        bcc Skip7
+-Env7: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip7
++Env7: jmp Env15
+ Skip7:
+         lda YCoords+1
+         cmp #193
+@@ -369,12 +318,10 @@
+         lda HeadY1
+         sec
+         sbc DXIdx
+-        cmp #4
+-        bcc YOK8
+-        cmp #253
+-        bcc Skip8
+-YOK8: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip8
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -383,36 +330,29 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #9
+         sta DXIdx
+         lda HeadX1
+         sec
+         sbc DXIdx
+-        cmp #8
+-        bcc XOK8
+-        cmp #249
+-        bcc Skip8
+-XOK8: clc
+-        adc #7
++        cmp #15
++        bcs Skip8
+         sta DXIdx
+         lda #1
+         sta EnvCount
+-        ldy #4
+-        lda PtrLo,y
++        lda #<Contact4
+         sta Cptr
+-        lda PtrHi,y
++        lda #>Contact4
+         sta Cptr+1
+         ldx HeadDir1
+         lda Offset15,x
+         clc
+         adc DXIdx
+         tay
+-        lda (Cptr),y
++        lda Contact4,y
+         and DYBit
+         beq Skip8
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip8:
+         lda XCoords+3
+         cmp XCoords+1
+@@ -420,16 +360,12 @@
+         lda YCoords+3
+         cmp #193
+         bcs Skip11
++        adc #7
+         sec
+         sbc YCoords+1
+-        cmp #8
+-        bcc Env9
+-        cmp #249
+-        bcc Skip9
+-Env9: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip9
++Env9: jmp Env15
+ Skip9:
+         lda XCoords+4
+         cmp XCoords+1
+@@ -437,16 +373,12 @@
+         lda YCoords+4
+         cmp #193
+         bcs Skip11
++        adc #7
+         sec
+         sbc YCoords+1
+-        cmp #8
+-        bcc Env10
+-        cmp #249
+-        bcc Skip10
+-Env10: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip10
++Env10: jmp Env15
+ Skip10:
+         lda XCoords+5
+         cmp XCoords+1
+@@ -454,16 +386,12 @@
+         lda YCoords+5
+         cmp #193
+         bcs Skip11
++        adc #7
+         sec
+         sbc YCoords+1
+-        cmp #8
+-        bcc Env11
+-        cmp #249
+-        bcc Skip11
+-Env11: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip11
++Env11: jmp Env15
+ Skip11:
+         lda YCoords+2
+         cmp #193
+@@ -474,12 +402,10 @@
+         lda HeadY1
+         sec
+         sbc DXIdx
+-        cmp #4
+-        bcc YOK12
+-        cmp #253
+-        bcc Skip12
+-YOK12: clc
++        clc
+         adc #3
++        cmp #7
++        bcs Skip12
+         tay
+         lda Bits,y
+         sta DYBit
+@@ -488,36 +414,29 @@
+         asl
+         asl
+         clc
+-        adc #16
++        adc #9
+         sta DXIdx
+         lda HeadX1
+         sec
+         sbc DXIdx
+-        cmp #8
+-        bcc XOK12
+-        cmp #249
+-        bcc Skip12
+-XOK12: clc
+-        adc #7
++        cmp #15
++        bcs Skip12
+         sta DXIdx
+         lda #1
+         sta EnvCount
+-        ldy #4
+-        lda PtrLo,y
++        lda #<Contact4
+         sta Cptr
+-        lda PtrHi,y
++        lda #>Contact4
+         sta Cptr+1
+         ldx HeadDir1
+         lda Offset15,x
+         clc
+         adc DXIdx
+         tay
+-        lda (Cptr),y
++        lda Contact4,y
+         and DYBit
+         beq Skip12
+-        lda #1
+-        sta TouchCount
+-        jmp ContactDone
++        jmp ContactTouch
+ Skip12:
+         lda XCoords+3
+         cmp XCoords+2
+@@ -525,16 +444,12 @@
+         lda YCoords+3
+         cmp #193
+         bcs Skip15
++        adc #7
+         sec
+         sbc YCoords+2
+-        cmp #8
+-        bcc Env13
+-        cmp #249
+-        bcc Skip13
+-Env13: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip13
++Env13: jmp Env15
+ Skip13:
+         lda XCoords+4
+         cmp XCoords+2
+@@ -542,16 +457,12 @@
+         lda YCoords+4
+         cmp #193
+         bcs Skip15
++        adc #7
+         sec
+         sbc YCoords+2
+-        cmp #8
+-        bcc Env14
+-        cmp #249
+-        bcc Skip14
+-Env14: lda #1
+-        sta EnvCount
+-        sta TouchCount
+-        jmp ContactDone
++        cmp #15
++        bcs Skip14
++Env14: jmp Env15
+ Skip14:
+         lda XCoords+5
+         cmp XCoords+2
+@@ -559,17 +470,20 @@
+         lda YCoords+5
+         cmp #193
+         bcs Skip15
++        adc #7
+         sec
+         sbc YCoords+2
+-        cmp #8
+-        bcc Env15
+-        cmp #249
+-        bcc Skip15
++        cmp #15
++        bcs Skip15
+ Env15: lda #1
+         sta EnvCount
+         sta TouchCount
+ Skip15:
+ ContactDone: jmp ReturnBank
++ContactTouch:
++        lda #1
++        sta TouchCount
++        jmp ReturnBank
+ Bits:
+         .byte $01,$02,$04,$08,$10,$20,$40
+ Offset15:
