@@ -1,0 +1,239 @@
+--- FR1-W/bank0.asm
++++ AG1-M-ABS/bank0.asm
+@@ -195,14 +195,8 @@
+         lda HeadY1
+         jsr ArtPtr
+         sta $0c
+-        lda Lives
+-        and #$40
+-        beq Open
+-        lda #>Closed
+-        bne SetRail
+-Open:   lda #>Rail1
+-SetRail:sta From+1
+-        bne Wait
++        jmp AGSelectRail
++        org $f135
+ ArtPtr: cpy #$80
+         bcc ArtActive
+         beq ArtHidden
+@@ -466,21 +460,64 @@
+         sta $1c
+         lda #$2a
+         sta $08
+-        lda (From),y
+-        sta $0e
++        lda Closed,y
++        sta.w $0e
+         lda Rail2,y
+         sta $0f
+         jmp WEvenTail
+         org $f51c
+-        .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c3,$00,$c3,$00,$d7,$00,$c3,$00,$c3,$00,$c3,$00,$c3,$00,$cb,$08
+-        .byte $cb,$08,$cb,$08,$cb,$08,$cb,$08,$cb,$00,$c3,$00,$c3,$00,$c3,$00
+-        .byte $c3,$00,$c3,$00,$d7,$00,$c3,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
+-        .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00
++AGSelectRail:
++        lda #>Closed
++        bit Lives
++        bvc AGOpen
++        bit Joy1
++        bpl AGSetRail
++        lda #6
++        sta From
++AGOpen: lda #>Rail1
++AGSetRail:sta From+1
++        jmp Wait
++; Side is toggled once, and only on a real closed -> open transition.
++        org $f537
++AGOpenGate:
++        bit Lives
++        bvc AGOpenDone
++        lda Joy1
++        eor #$80
++        sta Joy1
++        lda Lives
++        and #$bf
++        sta Lives
++AGOpenDone:rts
++        org $f55a
++        .byte $cb,$08,$cb,$08,$cb,$08,$cb,$08,$cb,$08
++        org $f564
++AGOuterMask: .byte $fb,$78,$fb,$08,$cb,$08
++        org $f56a
++; All phase12 gate-hit consumers normalize B via XOR2, no changes to history.
++AGGateEvents:
++        lda Hist0+4
++        bit Joy1
++        bpl AGEA0
++        eor #2
++AGEA0:  cmp #66
++        beq AGEHit0
++        cmp #72
++        bne AGECheck1
++AGEHit0:inc Tmp0
++AGECheck1:lda Hist1+4
++        bit Joy1
++        bpl AGEA1
++        eor #2
++AGEA1:  cmp #66
++        beq AGEHit1
++        cmp #72
++        bne AGEDone
++AGEHit1:lda Tmp0
++        ora #2
++        sta Tmp0
++AGEDone:jmp UEFresh
++        org $f5a4
+ WEvenTail: iny
+         sty Row
+         tya
+@@ -561,7 +598,8 @@
+ WRestore: lda #$2a
+         sta $08
+         jmp HDraw
+-        org $f7c0
++        org $f7b0
++LengthSum: .byte 0,1,2,3,1,2,3,4,2,3,4,5,3,4,5,6
+         org $f7c0
+ RevHigh:
+         .byte $70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$70,$40,$70,$10,$70,$70,$40,$70,$40,$70,$50,$50,$70,$40,$40,$70,$10,$70,$40,$70,$70,$10,$70,$50,$70,$70,$40,$40,$40,$40,$70,$50,$70,$50,$70,$70,$50,$70,$40,$70,$00,$00,$70,$00,$00,$00,$00,$00,$00,$00
+@@ -758,21 +796,8 @@
+         lda Lives
+         and #$40
+         beq UEFresh
+-        lda Hist0+4
+-        cmp #66
+-        beq UEGate0
+-        cmp #72
+-        bne UEGateCheck1
+-UEGate0:inc Tmp0
+-UEGateCheck1:lda Hist1+4
+-        cmp #66
+-        beq UEGate1
+-        cmp #72
+-        bne UEGateDone
+-UEGate1:lda Tmp0
+-        ora #2
+-        sta Tmp0
+-UEGateDone: jmp UEFresh
++        jmp AGGateEvents
++        org $fc5e
+ UEFresh:
+         lda Tmp0
+         ora Tmp1
+@@ -849,18 +874,19 @@
+         beq GateGuard
+         rts
+ GateBad:rts
+-GateOpen:lda Lives
+-        and #$bf
+-        sta Lives
+-        rts
++GateOpen:jmp AGOpenGate
+ GateGuard:
+-        lda Lives
+-        and #$bf
+-        sta Lives
++        ; count=13 is only reached from open count=12. No need to clear closed.
++        lda #0
++        bit Joy1
++        bpl AGGuardMask
++        lda #2
++AGGuardMask:sta Tmp3
+ GateSeat0:lda Lives
+         and #16
+         bne GateSeat1
+         lda Hist0+4
++        eor Tmp3
+         cmp #66
+         beq GateBlocked
+         cmp #72
+@@ -874,6 +900,7 @@
+         lda LengthSum,x
+         tax
+ GateScan0:lda Hist0,x
++        eor Tmp3
+         cmp #66
+         beq GateBlocked
+         cmp #72
+@@ -884,6 +911,7 @@
+         and #32
+         bne GateClose
+         lda Hist1+4
++        eor Tmp3
+         cmp #66
+         beq GateBlocked
+         cmp #72
+@@ -897,6 +925,7 @@
+         lda LengthSum,x
+         tax
+ GateScan1:lda Hist1,x
++        eor Tmp3
+         cmp #66
+         beq GateBlocked
+         cmp #72
+@@ -906,10 +935,16 @@
+ GateClose:lda Lives
+         ora #$40
+         sta Lives
+-GateBlocked:rts
++        rts
++GateBlocked:
++        ; Restore count12, preserve low event bits. Retry on next legal commit.
++        lda Delay
++        sec
++        sbc #8
++        sta Delay
++        rts
+ ; Cold ready screen: 3 VSYNC + 37 blank + 192 visible + 30 overscan.
+ ; All waits are WSYNC based; sample fire after the complete ready frame.
+-LengthSum: .byte 0,1,2,3,1,2,3,4,2,3,4,5,3,4,5,6
+         org $fd8f
+ ReadyStart:
+         lda #2
+--- FR1-W/bank3.asm
++++ AG1-M-ABS/bank3.asm
+@@ -421,6 +421,9 @@
+         .byte $08,$08,$08,$08,$08,$08,$04,$04,$04
+ SlotMask:
+         .byte $01,$02,$04,$08,$10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01
++        org $f2ea
++CGCountLUT:
++        .byte $00,$00,$01,$02,$00,$01,$02,$03,$01,$02,$03,$04,$02,$03,$04,$05
+         align 256
+ Inclusive:
+         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
+@@ -729,11 +732,12 @@
+         sta Delay
+         jmp ReturnBank
+ CanAttach:sta CGNode
+-        lda Lives
+-        and #$40
+-        beq CGCheck0
+-        lda CGNode
+-        cmp #66
++        bit Lives
++        bvc CGCheck0
++        bit Joy1
++        bpl CGGateA
++        eor #2
++CGGateA:cmp #66
+         beq CGBlocked
+         cmp #72
+         beq CGBlocked
+@@ -869,8 +873,7 @@
+ CGPoolFreeNext:dex
+         bpl CGPoolFreeLoop
+         jmp CGFinish
+-CGCountLUT:
+-        .byte $00,$00,$01,$02,$00,$01,$02,$03,$01,$02,$03,$04,$02,$03,$04,$05
++        org $fe55
+ CGClearLo:
+         .byte $fe,$fd,$fb,$f7,$ef,$df,$bf,$7f,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+ CGClearHi:

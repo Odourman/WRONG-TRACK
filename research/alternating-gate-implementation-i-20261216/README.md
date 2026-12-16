@@ -1,0 +1,3 @@
+# AG1 negative checkpoint
+
+G1_TIMING_FAIL / G2_NOT_QUALIFIED / G3_NOT_STARTED / NO_PROMOTION. Both binaries are rejected diagnostic attempts. See REPORT_TO_MAIN.md. Reassemble exact evidence ZIP by running `cat archive/part-* > WRONG_TRACK_AG1_NEGATIVE_CHECKPOINT.zip` from this directory. Expected 41666996 bytes, SHA256 f57e9c5ba589bfaa5e9472fedf163b0101a06c96eddbebf5000c0d967f9c4cca. 1047 manifest entries plus manifest itself. Each original Drive part is split into three Git blobs; concatenate in lexical order. See PARTS.json for original ten Drive part identities. Exact frozen FR1-W and production main remain unchanged.

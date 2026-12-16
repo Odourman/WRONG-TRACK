@@ -1,0 +1,1461 @@
+{
+  "total": {
+    "groups_a": 442,
+    "groups_b": 442,
+    "matched": 426,
+    "board_pixels": 9269760,
+    "wrong_board": 0,
+    "exact_board": 426,
+    "pre_raw_equal": 426,
+    "post_raw_equal": 426,
+    "prepos_equal": 426,
+    "board_TIA_tuples": 403902,
+    "board_TIA_exact": 426,
+    "audio_value_equal": 426,
+    "audio_samples": 194682,
+    "board_rows": 57936,
+    "one_WSYNC": 57936,
+    "unmatched": 16
+  },
+  "bounds": {
+    "0/0x1b": [
+      6,
+      6,
+      28968
+    ],
+    "0/0x1c": [
+      30,
+      33,
+      28968
+    ],
+    "0/0x8": [
+      45,
+      48,
+      28968
+    ],
+    "0/0xe": [
+      69,
+      72,
+      28968
+    ],
+    "0/0xf": [
+      90,
+      93,
+      28968
+    ],
+    "0/0x2": [
+      207,
+      222,
+      28968
+    ],
+    "1/0x1b": [
+      6,
+      6,
+      28968
+    ],
+    "1/0x1c": [
+      15,
+      15,
+      28968
+    ],
+    "1/0x8": [
+      30,
+      30,
+      27318
+    ],
+    "1/0xe": [
+      57,
+      126,
+      57936
+    ],
+    "1/0xf": [
+      78,
+      147,
+      57936
+    ],
+    "1/0x2": [
+      195,
+      225,
+      28968
+    ]
+  },
+  "fixtures": {
+    "blast66-owner0": {
+      "counts": {
+        "groups_a": 40,
+        "groups_b": 40,
+        "matched": 39,
+        "board_pixels": 848640,
+        "wrong_board": 0,
+        "exact_board": 39,
+        "pre_raw_equal": 39,
+        "post_raw_equal": 39,
+        "prepos_equal": 39,
+        "board_TIA_tuples": 37011,
+        "board_TIA_exact": 39,
+        "audio_value_equal": 39,
+        "audio_samples": 17823,
+        "board_rows": 5304,
+        "one_WSYNC": 5304,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          2652
+        ],
+        "0/0x8": [
+          45,
+          48,
+          2652
+        ],
+        "0/0xe": [
+          69,
+          72,
+          2652
+        ],
+        "0/0xf": [
+          90,
+          93,
+          2652
+        ],
+        "0/0x2": [
+          207,
+          222,
+          2652
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          2652
+        ],
+        "1/0x8": [
+          30,
+          30,
+          2535
+        ],
+        "1/0xe": [
+          57,
+          126,
+          5304
+        ],
+        "1/0xf": [
+          78,
+          147,
+          5304
+        ],
+        "1/0x2": [
+          195,
+          225,
+          2652
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 39
+      }
+    },
+    "blast66-owner1": {
+      "counts": {
+        "groups_a": 40,
+        "groups_b": 40,
+        "matched": 39,
+        "board_pixels": 848640,
+        "wrong_board": 0,
+        "exact_board": 39,
+        "pre_raw_equal": 39,
+        "post_raw_equal": 39,
+        "prepos_equal": 39,
+        "board_TIA_tuples": 37011,
+        "board_TIA_exact": 39,
+        "audio_value_equal": 39,
+        "audio_samples": 17823,
+        "board_rows": 5304,
+        "one_WSYNC": 5304,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          2652
+        ],
+        "0/0x8": [
+          45,
+          48,
+          2652
+        ],
+        "0/0xe": [
+          69,
+          72,
+          2652
+        ],
+        "0/0xf": [
+          90,
+          93,
+          2652
+        ],
+        "0/0x2": [
+          207,
+          222,
+          2652
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          2652
+        ],
+        "1/0x8": [
+          30,
+          30,
+          2535
+        ],
+        "1/0xe": [
+          57,
+          126,
+          5304
+        ],
+        "1/0xf": [
+          78,
+          147,
+          5304
+        ],
+        "1/0x2": [
+          195,
+          225,
+          2652
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 39
+      }
+    },
+    "blast72-owner0": {
+      "counts": {
+        "groups_a": 40,
+        "groups_b": 40,
+        "matched": 39,
+        "board_pixels": 848640,
+        "wrong_board": 0,
+        "exact_board": 39,
+        "pre_raw_equal": 39,
+        "post_raw_equal": 39,
+        "prepos_equal": 39,
+        "board_TIA_tuples": 37011,
+        "board_TIA_exact": 39,
+        "audio_value_equal": 39,
+        "audio_samples": 17823,
+        "board_rows": 5304,
+        "one_WSYNC": 5304,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          2652
+        ],
+        "0/0x8": [
+          45,
+          48,
+          2652
+        ],
+        "0/0xe": [
+          69,
+          72,
+          2652
+        ],
+        "0/0xf": [
+          90,
+          93,
+          2652
+        ],
+        "0/0x2": [
+          207,
+          219,
+          2652
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          2652
+        ],
+        "1/0x8": [
+          30,
+          30,
+          2535
+        ],
+        "1/0xe": [
+          57,
+          126,
+          5304
+        ],
+        "1/0xf": [
+          78,
+          147,
+          5304
+        ],
+        "1/0x2": [
+          195,
+          225,
+          2652
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 39
+      }
+    },
+    "blast72-owner1": {
+      "counts": {
+        "groups_a": 40,
+        "groups_b": 40,
+        "matched": 39,
+        "board_pixels": 848640,
+        "wrong_board": 0,
+        "exact_board": 39,
+        "pre_raw_equal": 39,
+        "post_raw_equal": 39,
+        "prepos_equal": 39,
+        "board_TIA_tuples": 37011,
+        "board_TIA_exact": 39,
+        "audio_value_equal": 39,
+        "audio_samples": 17823,
+        "board_rows": 5304,
+        "one_WSYNC": 5304,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          2652
+        ],
+        "0/0x8": [
+          45,
+          48,
+          2652
+        ],
+        "0/0xe": [
+          69,
+          72,
+          2652
+        ],
+        "0/0xf": [
+          90,
+          93,
+          2652
+        ],
+        "0/0x2": [
+          207,
+          219,
+          2652
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          2652
+        ],
+        "1/0x8": [
+          30,
+          30,
+          2535
+        ],
+        "1/0xe": [
+          57,
+          126,
+          5304
+        ],
+        "1/0xf": [
+          78,
+          147,
+          5304
+        ],
+        "1/0x2": [
+          195,
+          225,
+          2652
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 39
+      }
+    },
+    "claim0": {
+      "counts": {
+        "groups_a": 40,
+        "groups_b": 40,
+        "matched": 39,
+        "board_pixels": 848640,
+        "wrong_board": 0,
+        "exact_board": 39,
+        "pre_raw_equal": 39,
+        "post_raw_equal": 39,
+        "prepos_equal": 39,
+        "board_TIA_tuples": 36933,
+        "board_TIA_exact": 39,
+        "audio_value_equal": 39,
+        "audio_samples": 17823,
+        "board_rows": 5304,
+        "one_WSYNC": 5304,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          2652
+        ],
+        "0/0x8": [
+          45,
+          48,
+          2652
+        ],
+        "0/0xe": [
+          69,
+          72,
+          2652
+        ],
+        "0/0xf": [
+          90,
+          93,
+          2652
+        ],
+        "0/0x2": [
+          207,
+          219,
+          2652
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          2652
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          2652
+        ],
+        "1/0x8": [
+          30,
+          30,
+          2457
+        ],
+        "1/0xe": [
+          57,
+          126,
+          5304
+        ],
+        "1/0xf": [
+          78,
+          147,
+          5304
+        ],
+        "1/0x2": [
+          195,
+          222,
+          2652
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 39
+      }
+    },
+    "delivery0": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          48,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          72,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          93,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          219,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "delivery1": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          216,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          225,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate66-owner0-closed": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19929,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          48,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          72,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          93,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          222,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1365
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate66-owner0-open": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          48,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          72,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          93,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          222,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate66-owner1-closed": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19929,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          219,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1365
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          225,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate66-owner1-open": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          219,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          225,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate72-owner0-closed": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19929,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          48,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          72,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          93,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          222,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1365
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate72-owner0-open": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          33,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          48,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          72,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          93,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          222,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate72-owner1-closed": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19929,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          219,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1365
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          225,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "gate72-owner1-open": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          219,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          225,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21
+      }
+    },
+    "simultaneous-contact-arrival": {
+      "counts": {
+        "groups_a": 22,
+        "groups_b": 22,
+        "matched": 21,
+        "board_pixels": 456960,
+        "wrong_board": 0,
+        "exact_board": 21,
+        "pre_raw_equal": 21,
+        "post_raw_equal": 21,
+        "prepos_equal": 21,
+        "board_TIA_tuples": 19887,
+        "board_TIA_exact": 21,
+        "audio_value_equal": 21,
+        "audio_samples": 9597,
+        "board_rows": 2856,
+        "one_WSYNC": 2856,
+        "unmatched": 1
+      },
+      "bad": [],
+      "bounds": {
+        "0/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "0/0x1c": [
+          30,
+          30,
+          1428
+        ],
+        "0/0x8": [
+          45,
+          45,
+          1428
+        ],
+        "0/0xe": [
+          69,
+          69,
+          1428
+        ],
+        "0/0xf": [
+          90,
+          90,
+          1428
+        ],
+        "0/0x2": [
+          207,
+          213,
+          1428
+        ],
+        "1/0x1b": [
+          6,
+          6,
+          1428
+        ],
+        "1/0x1c": [
+          15,
+          15,
+          1428
+        ],
+        "1/0x8": [
+          30,
+          30,
+          1323
+        ],
+        "1/0xe": [
+          57,
+          126,
+          2856
+        ],
+        "1/0xf": [
+          78,
+          147,
+          2856
+        ],
+        "1/0x2": [
+          195,
+          222,
+          1428
+        ]
+      },
+      "ram_diff": {
+        "0xd8": 21,
+        "0xd7": 5
+      }
+    }
+  }
+}
