@@ -490,6 +490,84 @@ Offset15:
         .byte $00,$0f,$1e,$2d,$3c
 PtrLo: .byte <Contact0,<Contact1,<Contact2,<Contact3,<Contact4
 PtrHi: .byte >Contact0,>Contact1,>Contact2,>Contact3,>Contact4
+; Result-only board replacement: 136 WSYNC rows between the
+; same header/HUD phases. Does not borrow prepared score pointers.
+ResultBoard:
+        sta $02
+        lda #0
+        sta $0a
+        lda Score0+1
+        cmp Score1+1
+        bne ResultUnequal
+        lda Score0
+        cmp Score1
+        bne ResultUnequal
+        ldy #10
+        bne ResultChosen
+ResultUnequal:
+        ldy #0
+        bcs ResultChosen
+        ldy #5
+ResultChosen:
+        ldx #29
+        jsr ResultBlank
+        ldx #5
+        stx Row
+ResultRow:
+        ldx #5
+ResultLine:
+        sta $02
+        lda ResultPF0,y
+        sta $0d
+        lda ResultPF1,y
+        sta $0e
+        lda ResultPF2,y
+        sta $0f
+        REPEAT 7
+        nop
+        REPEND
+        lda ResultPF3,y
+        sta $0d
+        lda ResultPF4,y
+        sta $0e
+        lda ResultPF5,y
+        sta $0f
+        dex
+        bne ResultLine
+        iny
+        dec Row
+        bne ResultRow
+        sta $02
+        ldx #15
+        cpy #20
+        beq ResultBottom
+        jsr ResultClear
+        ldy #15
+        ldx #5
+        stx Row
+        bne ResultRow
+ResultBottom:
+        ldx #41
+        jsr ResultClear
+        jmp ResultReturn
+ResultBlank:
+        sta $02
+ResultClear:
+        lda #0
+        sta $0d
+        sta $0e
+        sta $0f
+        dex
+        bne ResultBlank
+        rts
+ResultPF0:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$e0,$20,$60,$20,$20
+ResultPF1:
+        .byte $c4,$ac,$c4,$84,$8e,$ce,$a2,$c4,$88,$8e,$01,$01,$01,$01,$01,$76,$25,$26,$25,$75
+ResultPF2:
+        .byte $10,$10,$50,$50,$a0,$10,$10,$50,$50,$a0,$19,$aa,$9a,$aa,$a9,$0e,$02,$06,$02,$0e
+ResultPF3:
+        .byte $d0,$90,$90,$90,$c0,$d0,$90,$90,$90,$c0,$90,$a0,$b0,$a0,$20,$e0,$e0,$a0,$a0,$a0
         align 256
 Contact0:
         .byte $00,$0c,$1e,$3e,$3f,$3f,$7e,$7f,$3f,$7e,$7e,$3e,$3c,$18,$00,$00
@@ -1086,6 +1164,12 @@ Costs1:
         .byte $06,$11,$10,$0e,$0a,$06,$0e,$0e,$0c,$09,$0a,$08,$05,$05,$09,$05
         .byte $02,$00,$0d,$10,$0e,$0a,$04,$0e,$0e,$0c,$09,$0a,$08,$05,$05,$09
         .byte $05,$02,$00,$0d,$10,$0e,$0a,$04
+        org $ff66
+        jmp ResultBoard
+ResultReturn:
+        lda $fff6
+ResultPF4:
+        .byte $a2,$32,$2a,$26,$a2,$a2,$32,$2a,$26,$a2,$10,$10,$50,$50,$a0,$74,$46,$65,$44,$74
         org $ff80
 RuleBank: lda $fff7
         jmp $fc00
@@ -1106,6 +1190,9 @@ InitialFillBank: lda $fff8
         org $ffa4
 AudioBank: lda $fff7
         jmp $fe62
+        org $ffaa
+ResultPF5:
+        .byte $07,$01,$03,$04,$07,$07,$01,$03,$04,$07,$00,$00,$00,$00,$00,$2a,$2a,$2a,$2b,$3a
         org $ffc0
 ResetStub: lda $fff6
         jmp $f000
