@@ -48,7 +48,7 @@ VTimer=$f5
 OFlag=$d7
 VFlag=$d8
         org $f000
-        jmp Coordinates
+        jmp CoordGate
 Coordinates:
         ldx Phase
         bne NotCommit
@@ -225,7 +225,7 @@ Done5:
         sta XCoords+8
         lda FreeY,x
         sta YCoords+8
-CoordExit: jmp ReturnBank
+CoordExit: jmp HideWaiting
 Compute: stx Tmp0
         sec
         sbc Tmp0
@@ -753,6 +753,77 @@ NodeY:
 ; Delay bit0 physical encounter latch, bits1-2 damage this edge.
 ; Tmp0 gate-hit mask, Tmp1 lawful arrival mask, Tmp2 union, Tmp3 winner.
 ; Scores little-endian biased by +3; permitted experimental saturation FFFF.
+; Quiet-only cue after a successful phase-0 closure. The Delay
+; counter's $80 failure bit also suppresses it; no override of crash
+; or delivery. Count 7 yields 8 frames, clear before phase16 delivery.
+AudioGateCandidate:
+        tax
+        bne AudioGateDone
+        lda Delay
+        and #$f8
+        cmp #$68
+        bne AudioGateDone
+        bit Lives
+        bvc AudioGateDone
+        lda Clock
+        and #$e0
+        bne AudioGateDone
+        lda #$a7
+        sta Clock
+AudioGateDone:
+        jmp AudioDecode
+; Blank only leading zero glyphs. A minus glyph stops suppression.
+; Use the already scheduled final audio WSYNC, one score on each side.
+CompactScoreLeft:
+        ldx #55
+ScoreLeftDigits:
+        lda $e9
+        bne CompactScoreRight
+        stx $e9
+        lda $ea
+        bne CompactScoreRight
+        stx $ea
+        lda $eb
+        bne CompactScoreRight
+        stx $eb
+        lda $ec
+        bne CompactScoreRight
+        stx $ec
+CompactScoreRight:
+        sta $02
+ScoreRightDigits:
+        lda $e3
+        bne ScoreRestore
+        stx $e3
+        lda $e4
+        bne ScoreRestore
+        stx $e4
+        lda $e5
+        bne ScoreRestore
+        stx $e5
+        lda $e6
+        bne ScoreRestore
+        stx $e6
+ScoreRestore:
+        jmp AudioReturnTail
+HideWaiting:
+        ; A claimed wagon is absent until its replacement arrives.
+        lda Goods2
+        and #$70
+        beq CoordReturn
+        ldx #2
+HidePending:
+        lda Goods2
+        and Pending,x
+        beq HideKeep
+        lda #193
+        sta YCoords+6,x
+HideKeep:
+        dex
+        bpl HidePending
+CoordReturn:
+        jmp ReturnBank
+Pending: .byte $10,$20,$40
         org $fc00
 ResolveEvents:
         lda #0
@@ -1044,7 +1115,9 @@ AudioMotorVol: sta $19
         sta $e8
         lda Phase
         cmp #16
-        bne AudioDecode
+        beq AudioPickup
+        jmp AudioGateCandidate
+AudioPickup:
         lda Goods2
         and #$70
         beq AudioDecode
@@ -1084,9 +1157,13 @@ AudioEffect:
         cmp #$80
         beq AudioCrash
         lda #4
+        ldx $ee
+        cpx #$a0
+        bne AudioWave
+        lda #12
+AudioWave:
         sta $16
         lda $df
-        ldx $ee
         cpx #$20
         bne AudioPitchDelivery
         clc
@@ -1134,7 +1211,8 @@ AudioNext:
 AudioClear: lda #0
 AudioSet: sta Clock
 AudioReturn:
-        sta $02
+        jmp CompactScoreLeft
+AudioReturnTail:
         lda #5
         sta $df
         jmp ReturnBank
@@ -1163,9 +1241,9 @@ ReleaseBank: lda $fff7
 GoodsBank: lda $fff9
         jmp $fc00
 PoolBank: lda $fff8
-        jmp $f009
+        jmp Coordinates
         org $ff98
-InitialFillBank: lda $fff8
+InitialFillBank: lda $fff9
         jmp $ff9e
         org $ff9e
         jsr $f798
@@ -1173,6 +1251,20 @@ InitialFillBank: lda $fff8
         org $ffa4
 AudioBank: lda $fff7
         jmp $fe62
+        org $ffaa
+CoordGate:
+        ldx Phase
+        dex
+        cpx #2
+        bcs CoordContinue
+        lda Goods2
+        and #$70
+        beq CoordContinue
+        txa
+        bne PoolBank
+        jmp InitialFillBank
+CoordContinue:
+        jmp Coordinates
         org $ffc0
 ResetStub: lda $fff6
         jmp $f000
