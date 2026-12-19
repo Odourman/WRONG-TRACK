@@ -202,7 +202,7 @@ MaskReady:
         bne SetRail
 Open:   lda #>Rail1
 SetRail:sta From+1
-        bne Wait
+        jmp BoardInk
 ArtPtr: cpy #$80
         bcc ArtActive
         beq ArtHidden
@@ -223,7 +223,7 @@ ArtActive: asl
         sta Ptr0+1,x
         lda ArtReflect,y
         rts
-        org $f15c
+        org $f15d
 Wait:
         lda $284
         bne Wait
@@ -296,6 +296,13 @@ HConvert:
         cld
         jmp HUnpack
 ArtReflect: .byte 0,0,8,0,0,0
+ArmSpan:
+        lda Left,x
+        ora Right,x
+        beq ANoCargo
+        jmp Wait
+ANoCargo:
+        jmp ArmEmpty
         org $f1f4
 ColdPowerOn:
         lda #$20
@@ -307,7 +314,7 @@ Even:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$2a
+        lda #$98
         sta $08
         lda (From),y
         sta $0e
@@ -326,7 +333,7 @@ OddPre: lda (Ptr1),y
 Odd:    sta $02
         sta $1b
         sty $1c
-        lda #$0e
+        lda #$f8
         sta $08
         ldy Left,x
         lda P,y
@@ -473,6 +480,11 @@ BandInit:
 BandReady:
         sta Counter1
         jmp EvenPre
+ArmInkPrepare:
+        lda Counter1
+        sta Tmp3
+        sta $02
+        jmp ArmInkReturn
         org $f51c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -535,8 +547,34 @@ TitleStartMatch:
         and #$80
         ora #$0f
         jmp ColdAccept
+LegacyPens:
+        lda #$1e
+        ldy #$9c
+        jmp InkOut
+ArmFind:
+        ldx #0
+ASearch:
+        lda Ends,x
+        cmp #95
+        bcs ASpanTest
+        inx
+        bne ASearch
+ASpanTest:
+        jmp ArmSpan
         org $f700
 Closed:
+BoardInk:
+        lda Lives
+        and #3
+        beq LegacyPens
+        lda Lives
+        and #12
+        beq LegacyPens
+        lda #$36
+        ldy #$b6
+InkOut: sta $06
+        sty $07
+        jmp ArmProof
         org $f71c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -556,6 +594,10 @@ RevHigh:
 TitleBankOut: lda $fff9
         org $f7e9
         jmp ReadyAfterVisible
+ArmRed:
+        lda #$44
+        sta Counter1
+        jmp Wait
         org $f7f7
 FireReleased:
         lda Lives
@@ -675,7 +717,7 @@ GEven:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$2a
+        lda #$98
         sta $08
         lda (From),y
         sta $0e
@@ -696,6 +738,8 @@ GPrepare: lda (From),y
 GateOdd:    sta $02
         sta $1b
         sty $1c
+        lda Tmp3
+        sta $08
         ldy Left,x
         lda P,y
         ora Index
@@ -713,6 +757,14 @@ GateOdd:    sta $02
         cpy #100
         bne GEPre
         jmp EvenPre
+ArmEmpty:
+        lda Ends,x
+        cmp #100
+        bcs ArmKeepRed
+        inx
+        jmp ArmSpan
+ArmKeepRed:
+        jmp ArmRed
         org $fbeb
 ResultSelectFrame:
         lda Lives
@@ -824,6 +876,14 @@ UENoEvent:
 UEReturn:
         rts
         org $fca0
+ArmProof:
+        lda #$f8
+        sta Counter1
+        bit Lives
+        bvc ArmOpen
+        jmp ArmFind
+ArmOpen:
+        jmp Wait
         org $fcb7
 ResultMenuWait:
         lda $284
@@ -1119,12 +1179,11 @@ HLifePadDone:
         sta $0e
         dex
         bne HLife
-        sta $02
-        lda #0
+        jmp ArmInkPrepare
+ArmInkReturn: lda #0
         sta $0e
         sta $0f
         sta $0d
-        sta Index
         lda #1
         sta $0a
         ldy #28
