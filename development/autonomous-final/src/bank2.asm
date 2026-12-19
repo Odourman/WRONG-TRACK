@@ -643,9 +643,12 @@ SkipShift0:
         lda Hist1+4
         sta Hist1+0
 SkipShift1:
-        jsr FillGoods
-        lda #0
+        lda Goods2
+        and #$70
+        bne CommitKeepPool
         sta $f5
+CommitKeepPool:
+        lda #0
         sta Seat
         lda Lives
         and #$10
@@ -804,7 +807,11 @@ Eligible=$f4
 EligibleH=$f5
 NValid=$db
 Rank=$dc
-Prepare:bit Lives
+Prepare:
+        lda Goods2
+        and #$70
+        bne PrepKeepEligibility
+        bit Lives
         bmi PrepReady
         lda Lives
         and #$20
@@ -822,6 +829,7 @@ Prepare:bit Lives
         sta Joy1
 PrepReady:lda #$40
         sta $f5
+PrepKeepEligibility:
         jmp ReturnBank
 CGFree=$e5
 CGSlot=$86
@@ -844,51 +852,29 @@ FillStart:lda Goods01
         lda Goods2
         and #15
         sta CGFree+2
-        lda #$ff
-        ldx Goods2
-        txa
-        and #$10
-        beq FillFlag1
-        lda #$ff
-        sta CGFree
-FillFlag1:txa
-        and #$20
-        beq FillFlag2
-        lda #$ff
-        sta CGFree+1
-FillFlag2:txa
-        and #$40
-        beq FillFlagsDone
-        lda #$ff
-        sta CGFree+2
-FillFlagsDone:
         jsr CountPool
-        lda NValid
         sta CGCount
-        lda CGFree+0
-        bpl FillNext0
+        ldx #0
+FillSlot:
+        lda Goods2
+        and PendingSlot,x
+        beq FillNext
+        stx Temp
         jsr PickSite
         bcc FillFail
-        sty CGFree+0
+        ldx Temp
+        sty CGFree,x
+        ; Exclude only before another pick. Last selected ID isn't read
+        ; from Eligible between this return and rebuilding the next pool.
+        lda Goods2
+        and LaterSlot,x
+        beq FillNext
         jsr ExcludeSite
         dec CGCount
-FillNext0:
-        lda CGFree+1
-        bpl FillNext1
-        jsr PickSite
-        bcc FillFail
-        sty CGFree+1
-        jsr ExcludeSite
-        dec CGCount
-FillNext1:
-        lda CGFree+2
-        bpl FillNext2
-        jsr PickSite
-        bcc FillFail
-        sty CGFree+2
-        jsr ExcludeSite
-        dec CGCount
-FillNext2:
+FillNext:
+        inx
+        cpx #3
+        bne FillSlot
         lda CGFree+1
         asl
         asl
@@ -899,6 +885,8 @@ FillNext2:
         lda CGFree+2
         sta Goods2
         rts
+PendingSlot: .byte $10,$20,$40
+LaterSlot: .byte $60,$40,$00
 FillFail:lda Delay
         ora #$80
         sta Delay
@@ -1164,6 +1152,13 @@ Costs1:
         .byte $06,$11,$10,$0e,$0a,$06,$0e,$0e,$0c,$09,$0a,$08,$05,$05,$09,$05
         .byte $02,$00,$0d,$10,$0e,$0a,$04,$0e,$0e,$0c,$09,$0a,$08,$05,$05,$09
         .byte $05,$02,$00,$0d,$10,$0e,$0a,$04
+RefillPhase1:
+        jsr FillGoods
+        lda #0
+        sta $f5
+        lda #1
+        sta Flags
+        jmp PoolBank
         org $ff66
         jmp ResultBoard
 ResultReturn:
@@ -1179,8 +1174,8 @@ ReleaseBank: lda $fff7
         org $ff8c
 GoodsBank: lda $fff9
         jmp $fc00
-PoolBank: lda $fff8
-        jmp $f009
+PoolBank: lda $fff7
+        jmp RefillPhase1
         org $ff98
 InitialFillBank: lda $fff8
         jmp $ff9e
