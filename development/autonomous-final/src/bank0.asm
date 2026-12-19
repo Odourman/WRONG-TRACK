@@ -307,45 +307,47 @@ Even:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
+        lda #$2a
+        sta $08
         lda (From),y
         sta $0e
         lda Rail2,y
         sta $0f
         iny
+        sty Row
         tya
         cmp Ends,x
         bne OddPre
         inx
-OddPre: lda (From),y
-        sta Index
-        lda (Ptr1),y
+OddPre: lda (Ptr1),y
         sta Counter0
         lda (Ptr0),y
         ldy Counter0
 Odd:    sta $02
         sta $1b
         sty $1c
+        lda #$0e
+        sta $08
         ldy Left,x
         lda P,y
-        ora Index
         sta $0e
         lda Q,y
         sta $0f
         ldy Right,x
         lda P,y
-        ora Index
         sta $0e
         lda Q,y
         sta $0f
         ldy Row
         iny
-        iny
-        sty Row
         cpy #164
+        beq Finish
+        cpy Counter1
         bne EvenPre
+        jmp GEPre
 Finish: sta $02
         jmp HUDBottom
-        org $f25a
+        org $f261
 FinishAfter: sta $02
         lda #2
         sta $01
@@ -406,7 +408,7 @@ PartialMark:jsr MarkBank
         cmp #38
         bcc NoEarly
 Expired:lda #0
-NoEarly:cmp #0
+NoEarly:tay
         beq OverExpired
 WaitOver:lda $284
         bne WaitOver
@@ -424,8 +426,6 @@ PosLoop: sbc #15
         sta $20,x
         sta $10,x
         rts
-        org $f2fa
-ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
         align 256
 P:
         .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
@@ -465,8 +465,14 @@ Q:
         align 256
         org $f500
 Rail1:
-TitleBits0:
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20,$00,$00,$00,$40,$40,$40,$00
+BandInit:
+        lda #90
+        bit Lives
+        bvc BandReady
+        lda #94
+BandReady:
+        sta Counter1
+        jmp EvenPre
         org $f51c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -525,16 +531,12 @@ GlyphLow:
         .byte $0e,$0a,$0e,$0e,$02,$02,$02,$02,$0e,$0a,$0e,$0a,$0e,$0e,$0a,$0e
         .byte $02,$0e,$00,$00,$0e,$00,$00,$00,$00,$00,$00,$00
         org $f6e0
-TitleBits1:
-        .byte $45,$45,$55,$55,$29,$00,$fb,$22,$23,$22,$22,$00,$40,$c0,$40,$40,$e0,$00,$e0,$20,$40,$80,$e0
 TitleStartMatch:
         and #$80
         ora #$0f
         jmp ColdAccept
         org $f700
 Closed:
-TitleBits2:
-        .byte $c7,$28,$27,$22,$c4,$00,$e3,$14,$f3,$11,$12,$00,$13,$15,$13,$11,$71,$00,$13,$15,$13,$11,$71
         org $f71c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -551,8 +553,10 @@ RevHigh:
         .byte $70,$50,$70,$70,$40,$40,$40,$40,$70,$50,$70,$50,$70,$70,$50,$70
         .byte $40,$70,$00,$00,$70,$00,$00,$00,$00,$00,$00,$00
         org $f7e0
-TitleBits3:
-        .byte $90,$a0,$a0,$a0,$90,$00,$80,$50,$50,$50,$90,$00,$20,$50,$70,$50,$50,$00,$20,$50,$70,$50,$50
+TitleBankOut: lda $fff9
+        org $f7e9
+        jmp ReadyAfterVisible
+        org $f7f7
 FireReleased:
         lda Lives
         and #$df
@@ -582,6 +586,8 @@ HUDBottom:
         lda #5
         sta $df
         jsr AudioBank
+        lda #$2a
+        sta $08
 HNext:  sta $02
         lda #2
         sta $01
@@ -663,58 +669,50 @@ ReadyArt:
         lda #0
         sta $09
         sta $0a                 ; one palette colour, two distinct PF halves
-        lda #$20
-        bit Lives
-        bpl TitleMask
-        asl
-TitleMask:
-        sta TouchCount          ; overwritten before every InitMatch
-        ldx #45
-ReadyTop:
-        sta $02
-        dex
-        bne ReadyTop
-        ldy #0
-ReadyRow:
-        ldx #4
-ReadyArtLine:
-        sta $02
-        lda TitleBits0,y
-        and TouchCount
-        sta $0d
-        lda TitleBits1,y
+        jmp $f7e0
+GEPre: lda (Ptr0),y
+GEven:   sta $02
+        sta $1b
+        lda (Ptr1),y
+        sta $1c
+        lda #$2a
+        sta $08
+        lda (From),y
         sta $0e
-        lda TitleBits2,y
+        lda Rail2,y
         sta $0f
-        REPEAT 5
-        nop
-        REPEND
-        lda TitleBits3,y
-        sta $0d
-        lda TitleBits4,y
-        sta $0e
-        lda TitleBits5,y
-        sta $0f
-        dex
-        bne ReadyArtLine
         iny
-        cpy #23
-        bne ReadyRow
-        sta $02
-        lda #0
-        sta $0d
+        sty Row
+        tya
+        cmp Ends,x
+        bne GPrepare
+        inx
+GPrepare: lda (From),y
+        sta Index
+        lda (Ptr1),y
+        sta Counter0
+        lda (Ptr0),y
+        ldy Counter0
+GateOdd:    sta $02
+        sta $1b
+        sty $1c
+        ldy Left,x
+        lda P,y
+        ora Index
         sta $0e
+        lda Q,y
         sta $0f
-        ldx #54
-ReadyTail:
-        sta $02
-        dex
-        bne ReadyTail
-        lda #1
-        sta $0a
-        jmp ReadyAfterVisible
-TitleBits5:
-        .byte $01,$00,$03,$02,$01,$00,$11,$10,$10,$00,$11,$00,$03,$05,$03,$05,$05,$00,$73,$15,$33,$45,$75
+        ldy Right,x
+        lda P,y
+        ora Index
+        sta $0e
+        lda Q,y
+        sta $0f
+        ldy Row
+        iny
+        cpy #100
+        bne GEPre
+        jmp EvenPre
         org $fbeb
 ResultSelectFrame:
         lda Lives
@@ -826,8 +824,6 @@ UENoEvent:
 UEReturn:
         rts
         org $fca0
-TitleBits4:
-        .byte $13,$94,$55,$34,$13,$00,$e8,$09,$0e,$09,$e8,$00,$ae,$a8,$4c,$48,$4e,$00,$ae,$a8,$4c,$48,$4e
         org $fcb7
 ResultMenuWait:
         lda $284
@@ -1092,7 +1088,7 @@ BoardOrResult:
         lda Lives
         and #12
         beq BoardShowResult
-        jmp EvenPre
+        jmp BandInit
 BoardShowResult:
         jmp ResultGateway
 HShow1: sta $02
@@ -1160,6 +1156,7 @@ ResultInput:
         bmi ResultMenu
 ResultStill:
         jmp WaitOver
+ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
         org $ff3e
 ResultArm:
         lda #$80
