@@ -436,6 +436,11 @@ Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
         .byte $01
+        org $f3c1
+TitleBits0:
+        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20,$00,$00,$00,$40,$40,$40,$00
+TitleBits1:
+        .byte $45,$45,$55,$55,$29,$00,$fb,$22,$23,$22,$22,$00,$40,$c0,$40,$40,$e0,$00,$e0,$20,$40,$80,$e0
         align 256
 BoundLo8:
         .byte $11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40,$40,$80,$80
@@ -451,6 +456,11 @@ BoundLo8:
         .byte $11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40,$40,$80,$80
         .byte $11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40,$40,$80,$80
         .byte $11
+        org $f4c1
+TitleBits2:
+        .byte $c7,$28,$27,$22,$c4,$00,$e3,$14,$f3,$11,$12,$00,$13,$15,$13,$11,$71,$00,$13,$15,$13,$11,$71
+TitleBits3:
+        .byte $90,$a0,$a0,$a0,$90,$00,$80,$50,$50,$50,$90,$00,$20,$50,$70,$50,$50,$00,$20,$50,$70,$50,$50
         align 256
 BoundHi8:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04,$08,$08
@@ -466,6 +476,11 @@ BoundHi8:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04,$08,$08
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04,$08,$08
         .byte $00
+        org $f5c1
+TitleBits4:
+        .byte $13,$94,$55,$34,$13,$00,$e8,$09,$0e,$09,$e8,$00,$ae,$a8,$4c,$48,$4e,$00,$ae,$a8,$4c,$48,$4e
+TitleBits5:
+        .byte $01,$00,$03,$02,$01,$00,$11,$10,$10,$00,$11,$00,$03,$05,$03,$05,$05,$00,$73,$15,$33,$45,$75
         align 256
 BoundLo4:
         .byte $05,$05,$0a,$0a,$14,$14,$28,$28,$50,$50,$a0,$a0,$40,$40,$80,$80
@@ -481,6 +496,35 @@ BoundLo4:
         .byte $05,$05,$0a,$0a,$14,$14,$28,$28,$50,$50,$a0,$a0,$40,$40,$80,$80
         .byte $05,$05,$0a,$0a,$14,$14,$28,$28,$50,$50,$a0,$a0,$40,$40,$80,$80
         .byte $05
+        org $f6c1
+ReadyArtBank3:
+        lda #$20
+        bit Lives
+        bpl TitleMask
+        asl
+TitleMask:
+        sta TouchCount          ; overwritten before every InitMatch
+        ldx #45
+ReadyTop:
+        sta $02
+        dex
+        bne ReadyTop
+        ldy #0
+        jmp ReadyRow
+ReadyTailBody:
+        sta $02
+        lda #0
+        sta $0d
+        sta $0e
+        sta $0f
+        ldx #54
+ReadyTail:
+        sta $02
+        dex
+        bne ReadyTail
+        lda #1
+        sta $0a
+        jmp $f7e6
         align 256
 BoundHi4:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02
@@ -496,6 +540,9 @@ BoundHi4:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02
         .byte $00
+        org $f7e3
+        jmp ReadyArtBank3
+        lda $fff6
         align 256
 Bucket:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -511,6 +558,33 @@ Bucket:
         .byte $0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a,$0a
         .byte $0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b,$0b
         .byte $0c
+        org $f8c1
+ReadyRow:
+        ldx #4
+ReadyArtLine:
+        sta $02
+        lda TitleBits0,y
+        and TouchCount
+        sta $0d
+        lda TitleBits1,y
+        sta $0e
+        lda TitleBits2,y
+        sta $0f
+        REPEAT 5
+        nop
+        REPEND
+        lda TitleBits3,y
+        sta $0d
+        lda TitleBits4,y
+        sta $0e
+        lda TitleBits5,y
+        sta $0f
+        dex
+        bne ReadyArtLine
+        iny
+        cpy #23
+        bne ReadyRow
+        jmp ReadyTailBody
         align 256
 LSB:
         .byte $00,$01,$03,$01,$05,$01,$03,$01,$07,$01,$03,$01,$05,$01,$03,$01
