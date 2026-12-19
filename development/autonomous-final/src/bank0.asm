@@ -202,7 +202,7 @@ MaskReady:
         bne SetRail
 Open:   lda #>Rail1
 SetRail:sta From+1
-        bne Wait
+        jmp BoardInk
 ArtPtr: cpy #$80
         bcc ArtActive
         beq ArtHidden
@@ -223,7 +223,7 @@ ArtActive: asl
         sta Ptr0+1,x
         lda ArtReflect,y
         rts
-        org $f15c
+        org $f15d
 Wait:
         lda $284
         bne Wait
@@ -307,7 +307,7 @@ Even:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$2a
+        lda #$8c
         sta $08
         lda (From),y
         sta $0e
@@ -326,7 +326,7 @@ OddPre: lda (Ptr1),y
 Odd:    sta $02
         sta $1b
         sty $1c
-        lda #$0e
+        lda #$f8
         sta $08
         ldy Left,x
         lda P,y
@@ -535,8 +535,24 @@ TitleStartMatch:
         and #$80
         ora #$0f
         jmp ColdAccept
+LegacyPens:
+        lda #$1e
+        ldy #$9c
+        jmp InkOut
         org $f700
 Closed:
+BoardInk:
+        lda Lives
+        and #3
+        beq LegacyPens
+        lda Lives
+        and #12
+        beq LegacyPens
+        lda #$36
+        ldy #$b6
+InkOut: sta $06
+        sty $07
+        jmp Wait
         org $f71c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -675,8 +691,6 @@ GEven:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$2a
-        sta $08
         lda (From),y
         sta $0e
         lda Rail2,y
