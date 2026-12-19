@@ -150,7 +150,7 @@ Frame:  lda #2
         bne SelectReleased
         bit Joy0
         bmi SelectDone
-        jmp WarmReset
+        jmp ResultSelectFrame
 SelectReleased:
         lda Joy0
         and #$7f
@@ -712,6 +712,18 @@ ReadyTail:
         jmp ReadyAfterVisible
 TitleBits5:
         .byte $01,$00,$03,$02,$01,$00,$11,$10,$10,$00,$11,$00,$03,$05,$03,$05,$05,$00,$73,$15,$33,$45,$75
+        org $fbeb
+ResultSelectFrame:
+        lda Lives
+        and #3
+        beq ResultLeaveForOverscan
+        lda Lives
+        and #12
+        bne ResultSelectLive
+ResultLeaveForOverscan:
+        jmp SelectDone
+ResultSelectLive:
+        jmp WarmReset
         org $fc00
 UpdateEvents:
         lda EnvCount
@@ -813,6 +825,11 @@ UEReturn:
         org $fca0
 TitleBits4:
         .byte $13,$94,$55,$34,$13,$00,$e8,$09,$0e,$09,$e8,$00,$ae,$a8,$4c,$48,$4e,$00,$ae,$a8,$4c,$48,$4e
+        org $fcb7
+ResultMenuWait:
+        lda $284
+        bne ResultMenuWait
+        jmp ReadyStart
         org $fcc0
 RevLow:
         .byte $07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$07,$04,$07,$01,$07,$07,$04,$07,$04,$07,$05,$05,$07,$04,$04,$07,$01,$07,$04,$07,$07,$01,$07,$05,$07,$07,$04,$04,$04,$04,$07,$05,$07,$05,$07,$07,$05,$07,$04,$07,$00,$00,$07,$00,$00,$00,$00,$00,$00,$00
@@ -983,7 +1000,7 @@ Frozen:
         sta $19
         lda #$40
         sta $f5
-        jmp NoEarly
+        jmp ResultInput
 HUnpack:
         ldy $e5
         lda Score0+1
@@ -1061,48 +1078,20 @@ HSign1: lda DigitBase,y
         lda DigitBase,y
         sta $e6
         sta $02
-        lda #0
-        sta $e8
+        sta $02
+        jmp HShow1
+; Screen selection occurs during the explicit leading board scanline,
+; after all HUD setup writes, before the next row's WSYNC.
+BoardOrResult:
         lda Lives
         and #3
-        beq HTerm
+        beq BoardShowResult
         lda Lives
         and #12
-        bne HLive
-HTerm:  lda Clock
-        and #16
-        beq HLive
-        lda Score0+1
-        cmp Score1+1
-        bne HCmp
-        lda Score0
-        cmp Score1
-        bne HCmp
-        lda #3
-        bne HWin
-HCmp:   lda #1
-        bcs HWin
-        lda #2
-HWin:   sta $e8
-HLive:  sta $02
-        lda $e8
-        and #1
-        beq HShow0
-        lda #55
-        sta $e9
-        sta $ea
-        sta $eb
-        sta $ec
-        sta $ed
-HShow0: lda $e8
-        and #2
-        beq HShow1
-        lda #55
-        sta $e3
-        sta $e4
-        sta $e5
-        sta $e6
-        sta $e7
+        beq BoardShowResult
+        jmp EvenPre
+BoardShowResult:
+        jmp ResultGateway
 HShow1: sta $02
         lda #2
         sta $0a
@@ -1141,7 +1130,38 @@ HLifePadDone:
         sta $0a
         ldy #28
         sty Row
-        jmp EvenPre
+        jmp BoardOrResult
+ColdInitDone:
+        ldx Seed
+        lda TouchCount
+        sta Seed
+        lda #0
+        sta TouchCount
+        jmp TitleSelect
+ColdWait:
+        lda $284
+        bne ColdWait
+        sta $02
+        sta $02
+        sta $02
+        jmp ColdFinalLine
+        org $ff19
+ResultInput:
+        lda $282
+        and #3
+        cmp #3
+        bne ResultMenu
+        bit $0c
+        bmi ResultArm
+        bit EnvCount
+        bmi ResultMenu
+ResultStill:
+        jmp WaitOver
+        org $ff3e
+ResultArm:
+        lda #$80
+        sta EnvCount
+        bne ResultStill
         org $ff44
 TickBlasts:
         lda HeadDir0
@@ -1160,20 +1180,21 @@ TickBlast1:
         sta HeadY1
 TickDec1: dec HeadDir1
 TickDone: jmp FinishAfter
-ColdInitDone:
-        ldx Seed
-        lda TouchCount
-        sta Seed
+        org $ff63
+ResultGateway:
+        lda $fff8
+        org $ff6c
+        jmp Finish
+        org $ff6f
+ResultMenu:
+        lda Lives
+        and #$80
+        ora #$60
+        sta Lives
         lda #0
-        sta TouchCount
-        jmp TitleSelect
-ColdWait:
-        lda $284
-        bne ColdWait
-        sta $02
-        sta $02
-        sta $02
-        jmp ColdFinalLine
+        sta Joy0
+        sta EnvCount
+        jmp ResultMenuWait
         org $ff80
 RuleBank: lda $fff7
         jmp $fc00
