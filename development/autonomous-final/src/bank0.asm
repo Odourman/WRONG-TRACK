@@ -146,15 +146,15 @@ Frame:  lda #2
         lda #0
         sta $00
         lda $282
-        and #2
-        bne SelectReleased
+        and #3
+        cmp #3
+        beq SelectReleased
         bit Joy0
         bmi SelectDone
         jmp ResultSelectFrame
 SelectReleased:
-        lda Joy0
-        and #$7f
-        sta Joy0
+        asl Joy0
+        lsr Joy0
 SelectDone:
         lda #44
         sta $296
@@ -224,11 +224,11 @@ ArtActive: asl
         lda ArtReflect,y
         rts
         org $f15c
-Wait:   lda $284
+Wait:
+        lda $284
         bne Wait
         lda #0
         sta $01
-        jmp HUDTop
 HUDTop:
         sta $02
         lda Score0
@@ -295,8 +295,6 @@ HConvert:
         sta $02
         cld
         jmp HUnpack
-ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
-ArtHi: .byte >ArtE,>ArtS,>ArtE,>ArtN,>ArtBlast,>ArtBlank
 ArtReflect: .byte 0,0,8,0,0,0
         org $f1f4
 ColdPowerOn:
@@ -426,6 +424,8 @@ PosLoop: sbc #15
         sta $20,x
         sta $10,x
         rts
+        org $f2fa
+ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
         align 256
 P:
         .byte $00,$c0,$30,$b0,$0c,$cc,$2c,$ac,$03,$c3,$33,$b3,$0b,$cb,$2b,$ab
@@ -497,14 +497,17 @@ ColdSeed:sta Seed
         lda #$0f
         sta Lives
         jmp InitMatch
+        org $f5fa
+ArtHi: .byte >ArtE,>ArtS,>ArtE,>ArtN,>ArtBlast,>ArtBlank
         org $f600
 Rail2:
 LengthSum: .byte 0,1,2,3,1,2,3,4,2,3,4,5,3,4,5,6
 ColdAccept:
         sta Lives
         stx Seed
-        lda #0
-        sta $09
+        ; ReadyArt already set COLUBK=0. 15 actual frames, before phase16.
+        lda #$ce
+        sta Clock
         jmp Frame
         org $f61c
         .byte $00,$00,$00,$00,$aa,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -1204,8 +1207,8 @@ ReleaseBank: lda $fff7
         org $ff8c
 GoodsBank: lda $fff9
         jmp $fc00
-PoolBank: lda $fff8
-        jmp $f009
+PoolBank: lda $fff9
+        jmp $ff13
         org $ff98
 InitialFillBank: lda $fff8
         jmp $ff9e
