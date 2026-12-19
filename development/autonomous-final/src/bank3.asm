@@ -613,11 +613,11 @@ CGClaim0:lda Lives
         lda CGCountLUT,x
         cmp #2
         bcs CGClaim1
+        ldx Hist0+4
+        lda CGSiteID,x
+        bmi CGClaim1
         ldx #2
-CGFind0:ldy CGFree,x
-        bmi CGNext0
-        lda SiteNode,y
-        cmp Hist0+4
+CGFind0:cmp CGFree,x
         bne CGNext0
         lda #$ff
         sta CGFree,x
@@ -643,11 +643,11 @@ CGClaim1:lda Lives
         lda CGCountLUT,x
         cmp #2
         bcs CGPending
+        ldx Hist1+4
+        lda CGSiteID,x
+        bmi CGPending
         ldx #2
-CGFind1:ldy CGFree,x
-        bmi CGNext1
-        lda SiteNode,y
-        cmp Hist1+4
+CGFind1:cmp CGFree,x
         bne CGNext1
         lda #$ff
         sta CGFree,x
@@ -721,9 +721,8 @@ CGPack2:ldx CGFree+2
         bpl CGPackDone
         ora #$40
 CGPackDone:sta Goods2
-        and #$70
-        beq CGFinish
-        jmp CGPool
+        ; Eligibility is consumed next phase 0, after phase-16 display.
+        ; Its computation now runs in the preceding VBLANK.
 CGFinish:lda Delay
         and #$f9
         sta Delay
@@ -745,17 +744,21 @@ CGCheck0:lda Lives
         beq CGBlocked
         lda Joy0
         and #$18
-        lsr
-        lsr
-        lsr
         beq CGCheck1
         tax
-        dex
-CGOcc0:lda Hist0,x
+        lda Hist0
         cmp CGNode
         beq CGBlocked
-        dex
-        bpl CGOcc0
+        cpx #$10
+        bcc CGCheck1
+        lda Hist0+1
+        cmp CGNode
+        beq CGBlocked
+        cpx #$18
+        bcc CGCheck1
+        lda Hist0+2
+        cmp CGNode
+        beq CGBlocked
 CGCheck1:lda Lives
         and #32
         bne CGCheckFree
@@ -764,17 +767,21 @@ CGCheck1:lda Lives
         beq CGBlocked
         lda Joy1
         and #$18
-        lsr
-        lsr
-        lsr
         beq CGCheckFree
         tax
-        dex
-CGOcc1:lda Hist1,x
+        lda Hist1
         cmp CGNode
         beq CGBlocked
-        dex
-        bpl CGOcc1
+        cpx #$10
+        bcc CGCheckFree
+        lda Hist1+1
+        cmp CGNode
+        beq CGBlocked
+        cpx #$18
+        bcc CGCheckFree
+        lda Hist1+2
+        cmp CGNode
+        beq CGBlocked
 CGCheckFree:ldx #2
 CGFreeLoop:ldy CGFree,x
         bmi CGFreeNext
@@ -868,7 +875,7 @@ CGPoolFreeLoop:ldy CGFree,x
         sta $f5
 CGPoolFreeNext:dex
         bpl CGPoolFreeLoop
-        jmp CGFinish
+        jmp PoolBank
 CGCountLUT:
         .byte $00,$00,$01,$02,$00,$01,$02,$03,$01,$02,$03,$04,$02,$03,$04,$05
 CGClearLo:
@@ -885,6 +892,43 @@ CGSiteID:
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
         .byte $ff,$0c,$ff,$ff,$0d,$ff,$0e,$ff,$ff,$ff,$0f
+        org $ff13
+DeferredPool:
+        lda Goods2
+        and #$70
+        beq DeferredNone
+        lda Lives
+        and #3
+        beq DeferredNone
+        lda Lives
+        and #12
+        beq DeferredNone
+        lda Goods01
+        and #15
+        sta CGFree
+        lda Goods01
+        lsr
+        lsr
+        lsr
+        lsr
+        sta CGFree+1
+        lda Goods2
+        and #15
+        sta CGFree+2
+        ldx #2
+DeferredSlot:
+        lda Goods2
+        and DeferredMask,x
+        beq DeferredKeep
+        lda #$ff
+        sta CGFree,x
+DeferredKeep:
+        dex
+        bpl DeferredSlot
+        jmp CGPool
+DeferredNone:
+        jmp PoolBank
+DeferredMask: .byte $10,$20,$40
         org $ff80
 RuleBank: lda $fff7
         jmp $fc00
@@ -894,11 +938,11 @@ ReleaseBank: lda $fff7
         org $ff8c
 GoodsBank: lda $fff9
         jmp $fc00
-PoolBank: lda $fff8
-        jmp $f009
+PoolBank: lda $fff7
+        jmp DeferredPool
         org $ff98
 InitialFillBank: lda $fff8
-        jmp $ff9e
+        jmp DeferredPool
         org $ff9e
         jsr $f798
         jmp ReturnBank
