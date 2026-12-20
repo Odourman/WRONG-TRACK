@@ -300,21 +300,21 @@ HConvert:
 ArtReflect = $f6d6
 ArmSpan:
         lda Left,x
-        bne ArmQuiet            ; original default quiet; short-circuit nonzero left
+        bne ArmQuiet
         lda Right,x
         beq ArmEmpty
-        lsr
-        bne ArmQuiet
-        jmp ArmRightProbe
+        ror                     ; C=0 only on the first searched span; later spans get D7
+        bne ArmQuiet            ; exact right mask $01, first span only
+        jmp ArmFirstSelector
 ArmQuiet:
         lda #$f9
         jmp GateInkStore
 ArmEmpty:
-        ldy Ends,x             ; preserve original scan timing, remember preceding boundary
-        cpy #100
-        bcs ArmKeepRed
+        lda #99
+        cmp Ends,x              ; C=1 on the continuing empty span; C=0 at the end
+        bcc ArmKeepRed
         inx
-        jmp ArmSpan
+        bne ArmSpan             ; compare carry survives; X cannot wrap in a valid list
 ArmKeepRed:
         jmp ArmRed
         org $f200
@@ -599,25 +599,24 @@ GateSplitEntry:
         sta $1c
         lda #$94
         sta $08
-        lda #$0c
+        lda (From),y
         sta $0e
         lda #$e0
         sta $0f
-        lda #97
-        cmp Ends,x
-        bcc NarrowIndexReady
-        inx
-        cmp Ends,x
-        bcc NarrowIndexReady
-        inx
-NarrowIndexReady:
         iny
-        nop
+        tya
+        cmp Ends,x
+        bne NarrowSprites
+        inx
 NarrowSprites:
+        nop                    ; physical odd-address D1 witnesses for the F531 enable stream
+        lda (From),y
+        sta Index
         lda (Ptr1),y
         sta Counter0
         lda (Ptr0),y
         jmp NarrowOdd
+        ds $f5dc-*,0
 BallPoseTramp:
         jmp BallPose2
         ds $f5e0-*,0
@@ -1033,39 +1032,40 @@ ResultMenuWait:
         jmp ReadyStart
         org $fcc0
         org $fcc0
-ArmRightProbe:
-        tya
-        asl
-        eor From+1
-        eor #$49               ; F7 requires y=95; F5 would require even y=94
-        cmp #1
-        lda #$f2
-        ror                    ; eligible: $79 mirror; otherwise original $f9
-        jmp GateInkStore
 NarrowOdd:
         sta $02
         sta $1b
         ldy Counter0
         sty $1c
-        lda #$0f
+        lda Index
         sta $0e
         lda #$44
         sta $08
         lda #0
         sta $0f
-        lda #$8f
+        lda Index
+        ora #$80
         sta $0e
-        ldy #99
-NarrowWait:
-        dey
-        cpy #96
-        bne NarrowWait
-        inc Index               ; 5-cycle pad; GPrepare replaces Index before its next draw
-        lda (Ptr0),y            ; preload NEXT even sprite before restoring gold
+        ldy Row
+        iny
+        iny
+        iny
+        sty Row
+        bit From
+        bit.w $00e1
+        nop
+        nop
+        lda (Ptr0),y
         ldy #$fa
-        sty $08                ; c66 or c67 with indirect page crossing
-        ldy #96
-        jmp GEven              ; original WSYNC, no successor-line JMP penalty
+        sty $08
+        ldy Row
+        jmp GEven
+ArmFirstSelector:
+        lda From                ; $00 neutral or inner; $20 closed outer
+        asl
+        asl
+        ora #$79                ; neutral/inner $79, outer quiet $F9
+        jmp GateInkStore
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
         org $fd00
