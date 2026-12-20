@@ -300,21 +300,17 @@ HConvert:
 ArtReflect = $f6d6
 ArmSpan:
         lda Left,x
-        bne ArmQuiet
-        lda Right,x
+        ora Right,x
         beq ArmEmpty
-        ror                     ; C=0 only on the first searched span; later spans get D7
-        bne ArmQuiet            ; exact right mask $01, first span only
-        jmp ArmFirstSelector
 ArmQuiet:
         lda #$f9
         jmp GateInkStore
 ArmEmpty:
-        lda #99
-        cmp Ends,x              ; C=1 on the continuing empty span; C=0 at the end
-        bcc ArmKeepRed
+        lda Ends,x
+        cmp #100
+        bcs ArmKeepRed
         inx
-        bne ArmSpan             ; compare carry survives; X cannot wrap in a valid list
+        bne ArmSpan
 ArmKeepRed:
         jmp ArmRed
         org $f200
@@ -1032,42 +1028,43 @@ ResultMenuWait:
         jmp ReadyStart
         org $fcc0
         org $fcc0
-NarrowOdd:
-        sta $02
-        sta $1b
-        ldy Counter0
-        sty $1c
-        lda Index
-        sta $0e
-        lda #$44
-        sta $08
+NarrowOdd = GEven
+NeutralEarly:
         lda #0
-        sta $0f
+        sta Index
+        bit Lives
+        bvs NeutralLife
+        lda #90
+        cmp Ends+7
+        bcc NeutralLife
+        lda Ends+8
+        cmp #100
+        bcc NeutralLife
+        stx Index               ; P1 still has lives; A1 shows results otherwise
+NeutralLife:
+        ldx #2
+        jmp HLife
+NeutralApply:
         lda Index
-        ora #$80
-        sta $0e
-        ldy Row
-        iny
-        iny
-        iny
-        sty Row
-        bit From
-        bit.w $00e1
-        nop
-        nop
-        lda (Ptr0),y
-        ldy #$fa
-        sty $08
-        ldy Row
-        jmp GEven
-ArmFirstSelector:
-        lda From                ; $00 neutral or inner; $20 closed outer
-        asl
-        asl
-        ora #$79                ; neutral/inner $79, outer quiet $F9
-        jmp GateInkStore
-        org $fcfc
-CenterDeltaL: .byte 2,4,2,4
+        beq NeutralFactsAbsent
+        lda Ends+18            ; producer's live-prefix count; C1 is the full (18) list
+        cmp #9
+        bcc NeutralFactsAbsent
+        lda Left+8
+        ora Right+8
+        bne NeutralFactsAbsent
+        lda #$f6
+        sta $f7
+        lda #$44
+        sta Counter1
+        jmp HLifePadDone
+NeutralFactsAbsent:
+        ldy #2
+NeutralPad:
+        dey
+        bne NeutralPad
+        bit Index
+        jmp HLifePadDone
         org $fd00
 GateAdvance:
         lda Delay
@@ -1341,14 +1338,11 @@ HShow1: sta $02
         tax
         lda LifeBars,x
         sta $ee
-        ldx #2
+        jmp NeutralEarly
 HLife:  sta $02
         lda $e8
         sta $0e
-        ldy #6
-HLifePad:dey
-        bne HLifePad
-        jmp HLifePadDone
+        jmp NeutralApply
 HLifePadDone:
         lda $ee
         sta $0e
@@ -1378,6 +1372,7 @@ ColdWait:
         sta $02
         sta $02
         jmp ColdFinalLine
+CenterDeltaL: .byte 2,4,2,4
         org $ff19
 ResultInput:
         lda $282
