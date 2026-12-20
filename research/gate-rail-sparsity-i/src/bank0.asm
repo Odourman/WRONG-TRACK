@@ -636,7 +636,7 @@ TitleStartMatch:
 LegacyPens:
         lda #$1e
         ldy #$9c
-        bne InkOut
+        jmp LegacyAlign
 ArmFind:
         bit $284           ; A=$7e: reject modeled INTIM 0/1 without changing the timer
         bne ArmSeek
@@ -649,8 +649,8 @@ ASearch:
         cmp Ends,x
         bcs ASearch
         jmp ArmSpan
-        org $f700
-Closed:
+Closed = $f700
+        org $f701
 BoardInk:
         lda Lives
         and #3
@@ -663,9 +663,9 @@ BoardInk:
 InkOut: sta $06
         sty $07
         jmp ArmProof
-BallPose2:
-        ldx #4
-        jmp Position
+LegacyAlign:
+        nop
+        jmp InkOut
         org $f71c
         .byte $80,$02,$00,$02,$95,$02,$00,$02,$00,$00,$80,$00,$00,$00,$00,$00
         .byte $80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00
@@ -858,7 +858,7 @@ ArmEmpty:
         jmp ArmSpan
 ArmKeepRed:
         jmp ArmRed
-        org $fbeb
+        org $fbe9
 ResultSelectFrame:
         lda Lives
         and #3
@@ -870,6 +870,9 @@ ResultLeaveForOverscan:
         jmp SelectDone
 ResultSelectLive:
         jmp WarmReset
+BallPose2:
+        ldx #4
+        jmp Position
         org $fc00
 UpdateEvents:
         lda EnvCount
