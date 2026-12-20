@@ -1,0 +1,62 @@
+{
+  "counts": {
+    "gopher_mature": 99980,
+    "gopher_scheduler_flags_diff": 36,
+    "stella_mature": 99980,
+    "stella_scheduler_flags_diff": 36,
+    "pixel_frames": 99980,
+    "audio_frames": 98731,
+    "audio_writes": 379778
+  },
+  "routes": {
+    "1-271-2-0": {
+      "counts": {
+        "gopher_mature": 24995,
+        "gopher_scheduler_flags_diff": 13,
+        "stella_mature": 24995,
+        "stella_scheduler_flags_diff": 13,
+        "pixel_frames": 24995,
+        "audio_frames": 24621,
+        "audio_writes": 98250
+      },
+      "sample_differences": {}
+    },
+    "2-419-1-1": {
+      "counts": {
+        "gopher_mature": 24995,
+        "gopher_scheduler_flags_diff": 9,
+        "stella_mature": 24995,
+        "stella_scheduler_flags_diff": 9,
+        "pixel_frames": 24995,
+        "audio_frames": 24731,
+        "audio_writes": 100593
+      },
+      "sample_differences": {}
+    },
+    "2-641-2-3": {
+      "counts": {
+        "gopher_mature": 24995,
+        "gopher_scheduler_flags_diff": 9,
+        "stella_mature": 24995,
+        "stella_scheduler_flags_diff": 9,
+        "pixel_frames": 24995,
+        "audio_frames": 24592,
+        "audio_writes": 89336
+      },
+      "sample_differences": {}
+    },
+    "2-917-3-3": {
+      "counts": {
+        "gopher_mature": 24995,
+        "gopher_scheduler_flags_diff": 5,
+        "stella_mature": 24995,
+        "stella_scheduler_flags_diff": 5,
+        "pixel_frames": 24995,
+        "audio_frames": 24787,
+        "audio_writes": 91599
+      },
+      "sample_differences": {}
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,326 @@
+{
+  "rom_sha256": "eac5a586c3c639fcf30c255533a4cb60cf41e761f496935882045aac6f834cf3",
+  "mature_frames": 1000000,
+  "raster": {
+    "262": 1000000
+  },
+  "gate": {
+    "naturalFullLoad": 10679,
+    "phase0": 260423,
+    "phase1": 57593,
+    "phase2": 253030,
+    "phase3": 53579,
+    "transition01": 1140,
+    "transition12": 1120,
+    "transition23": 1060,
+    "transition30": 1034,
+    "outOfOrder": 6,
+    "transition20": 6
+  },
+  "cases": [
+    {
+      "tape": "AG2-00",
+      "inputs_sha256": "1c7a89585a5cee725b79d7ca2ada2a4c511b3e79be656a161609f0124529b9af",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 158,
+        "phase0": 33955,
+        "phase1": 7479,
+        "phase2": 33277,
+        "phase3": 6942,
+        "transition01": 148,
+        "transition12": 146,
+        "transition23": 137,
+        "transition30": 133
+      },
+      "panel_restarts": [],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-01",
+      "inputs_sha256": "5734e841099a393d972d13027a7386c78545b8504452647f72c40a40f7cccbe5",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 3716,
+        "outOfOrder": 2,
+        "phase0": 30902,
+        "phase1": 6947,
+        "phase2": 31236,
+        "phase3": 6531,
+        "transition01": 138,
+        "transition12": 136,
+        "transition20": 2,
+        "transition23": 129,
+        "transition30": 126
+      },
+      "panel_restarts": [
+        {
+          "frame": 25019,
+          "input_frames": [
+            25018,
+            25019,
+            25020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "frame": 100019,
+          "input_frames": [
+            100018,
+            100019,
+            100020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        }
+      ],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-02",
+      "inputs_sha256": "c8fc8f669319ce1cbacd893d791fdf1d9050bf44b8ab81ee1ed89c0b8a2ebe70",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 260,
+        "phase0": 33617,
+        "phase1": 7326,
+        "phase2": 32372,
+        "phase3": 6883,
+        "transition01": 145,
+        "transition12": 143,
+        "transition23": 136,
+        "transition30": 132
+      },
+      "panel_restarts": [],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-03",
+      "inputs_sha256": "3a2662023b931de512dde4d69b730d88a80018383bb141cf648155a1b5a92fce",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 3156,
+        "phase0": 31130,
+        "phase1": 7033,
+        "phase2": 30856,
+        "phase3": 6531,
+        "transition01": 138,
+        "transition12": 137,
+        "transition23": 130,
+        "transition30": 127
+      },
+      "panel_restarts": [
+        {
+          "frame": 50019,
+          "input_frames": [
+            50018,
+            50019,
+            50020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        }
+      ],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-04",
+      "inputs_sha256": "cd9f6d0c30411e395d026e04825dbaf3a408e1a3bec0246919efe4653d55eda7",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 157,
+        "phase0": 34192,
+        "phase1": 7421,
+        "phase2": 32025,
+        "phase3": 6911,
+        "transition01": 148,
+        "transition12": 142,
+        "transition23": 137,
+        "transition30": 132
+      },
+      "panel_restarts": [],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-05",
+      "inputs_sha256": "c9f281bb0252038c46914716d9217f7636b30aff45af5f40f0c4d4bdcebff54f",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 908,
+        "outOfOrder": 1,
+        "phase0": 31898,
+        "phase1": 7173,
+        "phase2": 31422,
+        "phase3": 6721,
+        "transition01": 141,
+        "transition12": 139,
+        "transition20": 1,
+        "transition23": 134,
+        "transition30": 129
+      },
+      "panel_restarts": [
+        {
+          "frame": 50019,
+          "input_frames": [
+            50018,
+            50019,
+            50020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "frame": 100019,
+          "input_frames": [
+            100018,
+            100019,
+            100020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        }
+      ],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-06",
+      "inputs_sha256": "95d5838a9edac99a20ff6698081a02aae507533114b821a7e531340e84f0646e",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 325,
+        "phase0": 35125,
+        "phase1": 7617,
+        "phase2": 32463,
+        "phase3": 6914,
+        "transition01": 150,
+        "transition12": 148,
+        "transition23": 136,
+        "transition30": 135
+      },
+      "panel_restarts": [],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    },
+    {
+      "tape": "AG2-07",
+      "inputs_sha256": "8b17fefb6aab69a9ee8660593facf9f913b01ed2dd9b7f31848137d8d0fa4ed3",
+      "frames": 125005,
+      "raster": {
+        "262": 125000
+      },
+      "stack": 7,
+      "gate": {
+        "naturalFullLoad": 1999,
+        "outOfOrder": 3,
+        "phase0": 29604,
+        "phase1": 6597,
+        "phase2": 29379,
+        "phase3": 6146,
+        "transition01": 132,
+        "transition12": 129,
+        "transition20": 3,
+        "transition23": 121,
+        "transition30": 120
+      },
+      "panel_restarts": [
+        {
+          "frame": 25019,
+          "input_frames": [
+            25018,
+            25019,
+            25020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "frame": 50019,
+          "input_frames": [
+            50018,
+            50019,
+            50020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "frame": 75019,
+          "input_frames": [
+            75018,
+            75019,
+            75020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "frame": 100019,
+          "input_frames": [
+            100018,
+            100019,
+            100020
+          ],
+          "panel_mask": [
+            8,
+            8,
+            8
+          ]
+        }
+      ],
+      "via": "Gopher2600 v0.55.0 / native actual inputs"
+    }
+  ],
+  "violations": []
+}

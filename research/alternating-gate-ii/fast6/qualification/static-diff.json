@@ -1,0 +1,65 @@
+{
+  "banks_changed_bytes": [
+    70,
+    0,
+    0,
+    669
+  ],
+  "timer_and_fixed_entry_symbols": {
+    "Frame": "f0af",
+    "Position": "f2ee",
+    "Wait": "f15d",
+    "WaitOver": "f2e6",
+    "GateAdvance": "fd00",
+    "NoCommit": "f2a4",
+    "FinishAfter": "f261",
+    "ResultSelectFrame": "fbeb",
+    "BallPointerFrame": "f521"
+  },
+  "TimerPreloads": {
+    "Frame": 44,
+    "FinishAfter": 37
+  },
+  "ball_enable_streams": {
+    "Quiet": {
+      "base": "f400",
+      "on_rows": []
+    },
+    "Upper": {
+      "base": "f701",
+      "on_rows": [
+        28,
+        30,
+        32,
+        34
+      ]
+    },
+    "Middle": {
+      "base": "f601",
+      "on_rows": [
+        76,
+        78,
+        80,
+        82
+      ]
+    },
+    "Lower": {
+      "base": "f531",
+      "on_rows": [
+        108,
+        110,
+        112,
+        114
+      ]
+    },
+    "Bottom": {
+      "base": "f501",
+      "on_rows": [
+        156,
+        158,
+        160,
+        162
+      ]
+    }
+  }
+}
