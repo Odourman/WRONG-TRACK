@@ -430,13 +430,13 @@ MotionKey:
 Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
 FairNeutralSelector:
-        lda #$f9
-        sta $f7
-        bit Lives
-        bvs FairNeutralDone
         lda $284
         cmp #12
-        bcc FairNeutralDone
+        bcc FairEntry
+        cmp #45
+        bcs FairEntry
+        bit Lives
+        bvs FairEntry
         lda Ptr1
         cmp #155
         bcs FairNeutralDone
