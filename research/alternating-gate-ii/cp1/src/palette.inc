@@ -1,0 +1,3 @@
+LOCO_RED = $36
+LOCO_TURQUOISE = $b6
+HUD_INK = $2a
