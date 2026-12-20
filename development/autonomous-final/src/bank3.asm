@@ -414,8 +414,6 @@ PaintR: tya
 Painted:dec Obj
         bpl PaintObj
         jmp ReturnBank
-Heights:
-        .byte $08,$08,$08,$08,$08,$08,$08,$08,$08
 SlotMask:
         .byte $01,$02,$04,$08,$10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01
 ; Rendering only. Joy1 D7 is unused by steering, wagons and collisions.
@@ -429,6 +427,9 @@ FairEntry:
         jmp FairDirection
 FairNoLive:
         jmp ReturnBank
+MotionKey:
+        .byte $13,$13,$26,$24,$24,$00,$24,$24,$15,$13,$13,$31,$31,$51,$42,$42
+        .byte $00,$42,$42,$62,$31,$31
         align 256
 Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
@@ -638,6 +639,16 @@ ReadyTail:
         lda #1
         sta $0a
         jmp $f7e6
+MotionEncode:
+        sta Tmp3
+        cmp SlotMask,y
+        beq MotionSingle
+        jmp MotionMix
+MotionSingle:
+        eor #$ff
+MotionHave:
+        sta Right+15
+        rts
         align 256
 MotionKeyTest:
         lsr
@@ -665,7 +676,13 @@ MotionLowByte:
         and Tmp2
         beq MotionBad
 MotionEligible:
-        ; Ignore a singleton bit if another live wagon uses the same slot.
+        ldy Obj
+        ldx MotionHist,y
+        lda Hist0,x
+        and #$f0
+        clc
+        adc #29
+        sta Tmp2
         ldy #8
 MotionOther:
         cpy Obj
@@ -675,16 +692,22 @@ MotionOther:
         bne MotionOtherNext
         lda YCoords,y
         cmp #193
-        bne MotionBad
+        bcs MotionOtherNext
+        cmp #19
+        bcs MotionRawY
+        tax
+        lda Ends-1,x
+MotionRawY:
+        sec
+        sbc Tmp2
+        clc
+        adc #7
+        cmp #15
+        bcc MotionBad
 MotionOtherNext:
         dey
         bpl MotionOther
-        ldy Obj
-        ldx MotionHist,y
-        lda Hist0,x
-        and #$f0
-        clc
-        adc #29
+        lda Tmp2
         ldx #0
 MotionFind:
         cmp Ends,x
@@ -700,11 +723,18 @@ MotionStart:
         sta Span
         stx Mask
         ldy Tmp3
-        lda SlotMask,y
-        sta Tmp3
         inx
         cpy #8
-        bcs MotionCheckRight
+        bcs MotionReadRight
+        lda Left,x
+        jsr MotionEncode
+        beq MotionBad
+        bne MotionCheckLeft
+MotionReadRight:
+        lda Right,x
+        jsr MotionEncode
+        beq MotionBad
+        bne MotionCheckRight
 MotionCheckLeft:
         lda Left,x
         cmp Tmp3
@@ -739,21 +769,6 @@ MotionRightLoop:
         cpx Mask
         bne MotionRightLoop
         rts
-MotionStoreMeta:
-        stx Right+17
-        lda Mask
-        cpy #8
-        bcc MotionMetaLeft
-        ora #$80
-MotionMetaLeft:
-        sta Right+16
-        lda Tmp3
-        sta Right+18
-        eor #$ff
-        rts
-MotionKey:
-        .byte $13,$13,$26,$24,$24,$00,$24,$24,$15,$13,$13,$31,$31,$51,$42,$42
-        .byte $00,$42,$42,$62,$31,$31
         org $f7c5
 FairPositionY:
         lda HeadY0
@@ -777,6 +792,12 @@ FairNoY:
         org $f7e3
         jmp ReadyArtBank3
         lda $fff6
+MotionMetaLeft:
+        sta Right+16
+        lda Tmp3
+        sta Right+18
+        lda Right+15
+        rts
         org $f7f6
         jmp FairEntry
         align 256
@@ -1239,6 +1260,15 @@ DeferredKeep:
 DeferredNone:
         jmp PoolBank
 DeferredMask: .byte $10,$20,$40
+MotionStoreMeta:
+        stx Right+17
+        lda #0
+        cpy #8
+        ror
+        ora Mask
+        jmp MotionMetaLeft
+MixBase: .byte 5,0,6,0,0,160,0,0,0,0,160,0,0,6,0,5
+MixAlias: .byte 146,0,147,0,0,159,0,0,0,0,159,0,0,147,0,146
         org $ff80
 RuleBank: lda $fff7
         jmp $fc00
@@ -1259,6 +1289,14 @@ InitialFillBank: lda $fff8
         org $ffa4
 AudioBank: lda $fff7
         jmp $fe62
+MotionMix:
+        cmp MixBase,y
+        bne MotionMixFail
+        lda MixAlias,y
+        jmp MotionHave
+MotionMixFail:
+        lda #0
+        rts
         org $ffc0
 ResetStub: lda $fff6
         jmp $f000
