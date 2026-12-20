@@ -1,24 +1,24 @@
-# WRONG TRACK! · GATE RAIL SPARSITY CORRECTION I
+# WRONG TRACK! · GATE VISUAL SYMMETRY I
 
 **Speltestkandidat. NTSC F6, 16 384 byte. Ingen merge, release eller fysisk hårdvaruverifiering.**
 
-- ROM SHA-256: `64047943c2b807c69a9ffcca54a2fc283698011fce13f942a35c920e91e9d211`
-- Fryst bas: FAST6, källcommit `19f4bf2f4c3c8f2081d35abc4d0bd9193256739f`, ROM SHA-256 `eac5a586c3c639fcf30c255533a4cb60cf41e761f496935882045aac6f834cf3`.
-- FAST6 och alla tidigare varianter är oförändrade.
+- ROM SHA-256: `7eb179b1bfdaa38b8dde3ebebdb5d19c278934f99ed66bdafe7a2b099bd0b5d7`
+- Fryst bas: GATE RAIL SPARSITY CORRECTION I, källcommit `c30ae2b4de517b1ce58b6cca79432820d159785a`, ROM SHA-256 `64047943c2b807c69a9ffcca54a2fc283698011fce13f942a35c920e91e9d211`.
+- Gles räls I, FAST6 och äldre ROM-versioner är oförändrade.
 
-## Fel och korrigering
+## Ändringen
 
-Vid yttre stängning lät tre jämna rasterrader i `GateOuter` PF1:s två lägsta bitar rita en extra åtta färgklockor bred remsa på det **öppna inre spåret**, speglad på båda sidor om stationen. De lagrade maskerna innehöll alltså både den avsedda yttre bomformen och en oavsiktlig bit av grannspåret.
+Yttre bomformen är nu en exakt spegelbild av den inre på var sida om stationen. Det röda huvudstrecket är 16 färgklockor långt och en rasterrad högt för båda formerna. Ytterarmens grafiska fäste ligger fyra färgklockor längre ut än tidigare, så det kortare strecket fortfarande ligger över rätt spår. Inga spår, noder eller kollisionskoordinater har flyttats. Blå extralinjer runt ytterarmen har tagits bort; kvar finns samma korta stöd som vid innerarmen.
 
-Tre tabelldatabyte i bank 0 ändrades: `$F57E: $FB → $F8`, `$F580: $FB → $F8`, `$F582: $CB → $C8`. Inga andra ROM-byte ändrades. Inga nya instruktioner eller CPU-cykler, inga ändrade registerskrivningspunkter och ingen ändring av TIA Ball/PQ, bomlogik, vinnarfärg eller färgpalett. Ball-aktiveringsströmmarnas avlästa bitar är byte-verifierade mot FAST6. Alla fyra bomfaserna finns kvar.
+I bank 0 ändrades endast sex PF1-tabelldata i `GateOuter` (`$F57E–$F583: F8 F8 F8 08 C8 08 → 30 F0 30 10 10 10`). Den nya koden är oförändrad utanför maskvärdena; inga extra CPU-cykler och inga ändrade registertider. Det inre spåret förblir glesrälsat även när ytterbommen är stängd. Alla färger, gleshet och godsskydd behålls.
 
-## Verifiering
+## Provat på den exakta ROM:en
 
-- I Gopher2600 spelades en naturlig hel fyrfassekvens upp på båda ROM-versionerna. Pixeldata visar endast 48 borttagna rälsfärgade pixlar per bild i yttre stängt läge, över exakt 51 bilder. TIA-färgen i återstående pixlar, geometrin och ljudspåret är oförändrade.
-- I Stella jämfördes alla fyra faser i samma faktiska spelstatus i två scener, en med två lok och nio vagnar. Hela det öppna spårets remsor matchar respektive öppet läge exakt, vid både inre och yttre stängning. Bommarnas form, röda markering, station och vagnar är bildidentiska mot FAST6 utanför de borttagna rälsbitarna. Före/efter-PCM är identiskt. Bilderna visar emulatorns verkliga raster, med redovisad fasstyrning för likadana jämförelsescener.
-- Fyra naturliga joystickrepriser, **99 980 mogna 262-radersbildrutor per emulator**, i både 1P och 2P. Spelstatus, bomfaser och **379 778 tidsatta TIA-ljudskrivningar** matchade FAST6. Alla övriga bildpunkter matchade i Stella; 5 374 bilder med yttre bom stängd hade bara den avsedda lokala pixeldifferensen (vissa rälsbitar var skymda av lok).
-- Fem riktade återprov av tidigare timingfel gav 225/225 mogna ramar vid 262 rader per fall. Högsta observerade stack: 7 byte. Faktisk SMOKE_PASS med godkänd kedja och två byteidentiska DASM-byggen.
-- Det tidigare miljontestet gäller fryst FAST6. Denna trebytesrevision har den riktade täckningen ovan, inte ett nytt miljontest eller godkännande av fysisk hårdvara.
+- Alla fyra faser med faktiskt raster från Stella och Gopher2600. De båda öppna lägena och det inre stängda läget är bildidentiska före/efter. Speglingen av ytterarmens pixelform verifierades i båda emulatorerna; rött färgvärde `$44` oförändrat.
+- Matchade Stella-scener med och utan maxlast (två lok, nio vagnar) visade samma öppna spår i samtliga relevanta faser. Inga godspixlar ändrades. Vid last i bomområdet gäller fortfarande befintligt färgskydd.
+- Fyra naturliga joystickrepriser i både 1P och 2P gav **99 980 mogna 262-radersbilder per emulator**. Spelstatus och bomfaser matchade basen. **379 778 tidsatta TIA-ljudskrivningar** och jämförd PCM matchade exakt. Bildskillnaderna i 5 374 Stella-bilder begränsades till ytterbommarnas eget område; inga andra bildpunkter ändrades.
+- Fem tidigare timingvittnen: 225/225 mogna ramar vardera vid 262 rader. Högsta observerade stack: 7 byte. SMOKE_PASS med godkänd kedja och två byteidentiska riktiga DASM-byggen. Ingen fysisk Atari-kvalificering och inget nytt miljontest för denna lokala dataändring.
+- **182 sekunder** sammanhängande gameplay från den nya ROM:en i Stella, 60 bilder/s med autentiskt TIA-stereoljud. Videon drivs av joystickband, inte injicerade faser.
 
-Underlagen innehåller båda före/efter-bilderna, testskript, inmatningar, råloggar, komplett byggbar källa, ROM och SHA-256-manifest.
+Evidenspaketet innehåller byggbar källa, testskript, råloggar, före- och efterbilder, video och SHA-256-manifest.
 
