@@ -1,0 +1,314 @@
+--- a/src/bank0.asm
++++ b/src/bank0.asm
+@@ -363,21 +363,21 @@
+         lda P,y
+         sta $0e
+         lda Q,y
+-        sta $0f
++        sta.w $000f
+         ldy Row
+         iny
+         cpy Counter1
+         beq GateFirst
+         cpy #164
+         bcc EvenPre
+-Finish: sta $02
+-        jmp HUDBottom
++Finish: jmp BottomSync
+ GateFirst:
+         bit $f7
+-        bmi GateGeneral
+-        jmp GateSplitEntry
++        bpl GateSpecial
+ GateGeneral:
+         jmp GEPre
++GateSpecial:
++        jmp GateSplitEntry
+         org $f269
+ FinishAfter: sta $02
+         lda #2
+@@ -464,7 +464,7 @@
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$aa
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$00
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$aa
+-        .byte $00,$80,$48,$24,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$00
++        .byte $00,$80,$48,$24,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$08,$2a,$00
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$aa
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$00
+         .byte $00,$80,$20,$a0,$08,$88,$28,$a8,$02,$82,$22,$a2,$0a,$8a,$2a,$aa
+@@ -482,7 +482,7 @@
+         .byte $14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14,$14
+         .byte $15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$15,$80
+         .byte $40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40,$40
+-        .byte $41,$41,$00,$00,$41,$41,$41,$41,$41,$41,$41,$41,$41,$41,$41,$48
++        .byte $41,$41,$00,$00,$41,$41,$41,$41,$41,$41,$41,$41,$41,$80,$41,$48
+         .byte $44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44,$44
+         .byte $45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$45,$20
+         .byte $50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50,$50
+@@ -753,6 +753,8 @@
+ ArtBlast: .byte $24,$24,$5a,$5a,$ff,$ff,$7e,$7e
+ ArtBlank:
+         ds 136,0
++BottomSync:
++        sta $02
+ HUDBottom:
+         lda #2
+         sta $01
+@@ -849,10 +851,9 @@
+         jmp HNext
+ HEnd:   ldx #0
+         sta $02
+-        lda #0
+-        sta $0d
+-        sta $0e
+-        sta $0f
++        stx $0d
++        stx $0e
++        stx $0f
+         lda #1
+         sta $0a
+         jmp TickBlasts
+--- a/src/bank1.asm
++++ b/src/bank1.asm
+@@ -1404,25 +1404,28 @@
+ ReleaseBank: lda $fff7
+         jmp $fd20
+         org $ff8c
+-GoodsBank: lda $fff9
+-        jmp $fc00
++CoordZero: nop
++        bit Phase
++        jmp ZStart
++        org $ff92
+ PoolBank: lda $fff8
+         jmp Coordinates
+         org $ff98
+ InitialFillBank: lda $fff9
+-        jmp $ff9e
+-        org $ff9e
+-        jsr $f798
+-        jmp ReturnBank
+-        org $ffa4
+-AudioBank: lda $fff7
+-        jmp $fe62
++        org $ff9b
++CoordLate:
++        bmi CoordZero
++        cpx #3
++        beq TopUndo
++        jmp NotCommit
++        org $ffa7
++AudioLanding: jmp $fe62
+         org $ffaa
+ CoordGate:
+         ldx Phase
+         dex
+         cpx #2
+-        bcs CoordContinue
++        bcs CoordLate
+         lda Goods2
+         and #$70
+         beq CoordContinue
+@@ -1442,12 +1445,16 @@
+         jmp $f006
+ PaintBank: lda $fff9
+         jmp $f003
+-ContactBank: lda $fff8
+-        jmp $f000
+-CommitBank: lda $fff8
+-        jmp $f003
+-PrepareBank: lda $fff8
+-        jmp $f006
++TopUndo:
++        lda Right+2
++        cmp #$9d
++        bne TopUndoDone
++        lda #$84
++        sta Right+2
++        lda #$80
++        sta Right+1
++TopUndoDone: jmp NotCommit
++        org $fff0
+ ReturnBank: lda $fff6
+         rts
+         org $fffa
+--- a/src/bank3.asm
++++ b/src/bank3.asm
+@@ -560,7 +560,16 @@
+         ldy $f3
+         jmp BallExt77Tail
+         org $f40d
+-        .byte $40,$80,$80,$11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40
++TopHist:
++        lda Hist1+1
++        cmp #5
++        bne TopHistNo
++        lda Hist1
++        cmp #6
++        bne TopHistNo
++        jmp TopGeom
++TopHistNo: rts
++        org $f41d
+         .byte $40,$80,$80,$11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40
+         .byte $40,$80,$80,$11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40
+         .byte $40,$80,$80,$11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40
+@@ -626,9 +635,18 @@
+         bcc BallBudgetFail
+         jmp BallElig1
+ BallBudgetFail:
+-        jmp ReturnBank
++        jmp BallFastBudget
+         org $f50d
+-        .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
++TopPhase:
++        ldx Phase
++        dex
++        dex
++        cpx #2
++        bcs TopPhaseNo
++        jsr TopHist
++TopPhaseNo: jmp ReturnBank
++TopIndex: .byte 0,19
++        org $f51d
+         .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
+         .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
+         .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
+@@ -992,16 +1010,23 @@
+ ; Bucket inputs are raw car rows before rank encoding. NodeY >=28, DY<=16
+ ; and car rows are odd, so even a north edge from the top cannot read <13.
+ Bucket = $f800
++BallFastBudget:
++        cmp #15                ; bounded fixed-span fast path; generic path still needs #18
++        bcc BallBack
++        lda $f3
++        ldx #6                ; never scan: one probe and same exact end/mask proof 
++        cmp Ends,x
++        bne BallBack
++        jmp BallSpan77
+ BallElig2:
+         ldx $f2
+         bpl BallBack
+         lda $14,x
+-        and #$bf
++        and #$be
+         cmp #$80
+         jmp BallGuardResult
+-        org $f80d
+-        .byte $00,$00,$00,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
+-        .byte $01,$01,$01,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02
++        org $f81c
++        .byte $01,$01,$01,$01,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02
+         .byte $02,$02,$02,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03
+         .byte $03,$03,$03,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04
+         .byte $04,$04,$04,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05
+@@ -1061,7 +1086,7 @@
+ BallGuardResult:
+         bne BallReject2
+         lda $14,x
+-        jmp BallSet
++        jmp TopBallSet
+ BallReject2:
+         jmp ReturnBank
+         align 256
+@@ -1612,8 +1637,16 @@
+         pla
+         sta $02              ; first WSYNC precisely as in the schedule-only probe (y58)
+         jmp HudTripleSwitchBridge ; bytes at real CG node 40 remain negative
+-        .byte $ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
+-        .byte $ff,$08,$ff,$ff,$ff,$09,$ff,$ff,$0a,$ff,$0b,$ff,$ff,$ff
++TopFinish:
++        lda Joy1
++        and #$18
++        beq TopFinishNoCargo
++        lda #$7f
++        sta Left+1,x
++        tya
++        sta Left+2,x
++TopFinishNoCargo: rts
++        .byte $08,$ff,$ff,$ff,$09,$ff,$ff,$0a,$ff,$0b,$ff,$ff,$ff
+ ; Overlay only on NeighborMask=0 (indices 5D-5F, 61-69, 6B-6F, 71-79)
+ ; or still-negative bytes at real nodes 6A,70,7A.
+ HudLegacyNo:
+@@ -1694,13 +1727,14 @@
+         lda #0
+         rts
+         org $ff80
+-RuleBank: lda $fff7
+-        jmp $fc00
+-        org $ff86
+-ReleaseBank: lda $fff7
+-        jmp $fd20
+-        org $ff8c
+-GoodsBank: lda $fff9
++TopBallSet:
++        sty $ef
++        and #$7f
++        sta $14,x
++        cpy #109
++        bne ReturnBank
++        jmp TopPhase
++        org $ff8f
+         jmp $fc00
+ PoolBank: lda $fff7
+         jmp DeferredPool
+@@ -1708,11 +1742,14 @@
+ InitialFillBank: lda $fff8
+         jmp DeferredPool
+         org $ff9e
+-        jsr $f798
+-        jmp ReturnBank
+-        org $ffa4
+-AudioBank: lda $fff7
+-        jmp $fe62
++TopGeom:
++        lda Ends+2
++        cmp #37
++        bne TopRts
++        lda TopIndex,x
++        tax
++        jmp TopMasks
++TopRts: rts
+ MotionMix:
+         cmp MixBase,y
+         bne MotionMixFail
+@@ -1727,21 +1764,29 @@
+         jmp MotionHave
+         org $ffc0
+ ResetStub: lda $fff8
+-        jmp $f8c7
+-CoordBank: lda $fff7
+-        jmp $f000
+-EndsBank: lda $fff9
+-        jmp $f000
++TopMasks:
++        lda Left+1,x
++        cmp #$80
++        bne TopRts
++        lda Left+2,x
++        jmp TopSelect
++        org $ffcf
++EndsBankLanding: jmp $f000
+ MarkBank: lda $fff9
+         jmp $f006
+ PaintBank: lda $fff9
+         jmp $f003
+-ContactBank: lda $fff8
+-        jmp $f000
+-CommitBank: lda $fff8
+-        jmp $f003
+-PrepareBank: lda $fff8
+-        jmp $f006
++TopSelect:
++        ldy #$7f
++        cpx #0
++        beq TopCompare
++        eor #4
++        ldy #$9d
++TopCompare:
++        cmp #$80
++        bne TopRts
++        jmp TopFinish
++        org $fff0
+ ReturnBank: lda $fff6
+         rts
+         org $fffa
