@@ -143,6 +143,8 @@ Frame:  lda #2
         sta $01
         sta $00
         sta $02
+        lda #$f9
+        sta $f7
         sta $02
         sta $02
         lda #0
@@ -224,7 +226,7 @@ ArtActive: asl
         sta Ptr0+1,x
         lda ArtReflect,y
         rts
-        org $f15e
+        org $f162
 Wait:
         lda $284
         bne Wait
