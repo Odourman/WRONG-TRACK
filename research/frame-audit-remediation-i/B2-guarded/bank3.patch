@@ -1,0 +1,39 @@
+--- a/src/bank3.asm
++++ b/src/bank3.asm
+@@ -626,7 +626,7 @@
+         bcc BallBudgetFail
+         jmp BallElig1
+ BallBudgetFail:
+-        jmp ReturnBank
++        jmp BallFastBudget
+         org $f50d
+         .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
+         .byte $04,$08,$08,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04
+@@ -992,16 +992,23 @@
+ ; Bucket inputs are raw car rows before rank encoding. NodeY >=28, DY<=16
+ ; and car rows are odd, so even a north edge from the top cannot read <13.
+ Bucket = $f800
++BallFastBudget:
++        cmp #15                ; bounded fixed-span fast path; generic path still needs #18
++        bcc BallBack
++        lda $f3
++        ldx #6                ; never scan: one probe and same exact end/mask proof 
++        cmp Ends,x
++        bne BallBack
++        jmp BallSpan77
+ BallElig2:
+         ldx $f2
+         bpl BallBack
+         lda $14,x
+-        and #$bf
++        and #$be
+         cmp #$80
+         jmp BallGuardResult
+-        org $f80d
+-        .byte $00,$00,$00,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01,$01
+-        .byte $01,$01,$01,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02
++        org $f81c
++        .byte $01,$01,$01,$01,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02,$02
+         .byte $02,$02,$02,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03,$03
+         .byte $03,$03,$03,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04,$04
+         .byte $04,$04,$04,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05,$05
