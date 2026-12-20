@@ -300,27 +300,25 @@ HConvert:
 ArtReflect = $f6d6
 ArmSpan:
         lda Left,x
-        bne ArmQuiet
-        lda Right,x
+        ora Right,x
         beq ArmEmpty
-        ror                     ; C=0 only on the first searched span; later spans get D7
-        bne ArmQuiet            ; exact right mask $01, first span only
-        jmp ArmFirstSelector
 ArmQuiet:
         lda #$f9
         jmp GateInkStore
 ArmEmpty:
-        lda #99
-        cmp Ends,x              ; C=1 on the continuing empty span; C=0 at the end
-        bcc ArmKeepRed
+        lda Ends,x
+        cmp #100
+        bcs ArmKeepRed
         inx
-        bne ArmSpan             ; compare carry survives; X cannot wrap in a valid list
+        bne ArmSpan
 ArmKeepRed:
         jmp ArmRed
+CenterDeltaL: .byte 2,4,2,4
         org $f200
 EvenPre: lda (Ptr0),y
 Even:   sta $02
         sta $1b
+RegularEvenTail:
         lda (Ptr1),y
         sta $1c
         lda #$94
@@ -595,27 +593,29 @@ GateSplitEntry:
         lda (Ptr0),y
         sta $02
         sta $1b
-        lda (Ptr1),y
-        sta $1c
+NeutralEvenPost:
         lda #$94
         sta $08
         lda (From),y
         sta $0e
-        lda #$e0
+        lda (Ptr1),y
+        sta $1c
+        clc                    ; preserve executable D1 aliases to the F531 stream
+        lda Rail2,y
         sta $0f
         iny
         tya
         cmp Ends,x
-        bne NarrowSprites
+        bne NeutralPre
         inx
-NarrowSprites:
-        nop                    ; physical odd-address D1 witnesses for the F531 enable stream
-        lda (From),y
-        sta Index
-        lda (Ptr1),y
-        sta Counter0
-        lda (Ptr0),y
-        jmp NarrowOdd
+NeutralPre:
+        sty Row
+        cpy #101
+        bcc NeutralPrep
+        jmp OddPre             ; restore the ordinary non-gate renderer after y100
+        .byte 0,0             ; zero D1 in the physical branch operand
+NeutralPrep:
+        jmp PrepNeutral
         ds $f5dc-*,0
 BallPoseTramp:
         jmp BallPose2
@@ -1032,42 +1032,43 @@ ResultMenuWait:
         jmp ReadyStart
         org $fcc0
         org $fcc0
-NarrowOdd:
+PrepNeutral:
+        lda (Ptr0),y
+        ldy #0
+NeutralOddSpecial:
         sta $02
         sta $1b
-        ldy Counter0
         sty $1c
-        lda Index
+        lda #$fa
+        sta $08
+        lda Left,x
+        lsr
+        ror
+        ora #8
         sta $0e
+        nop
         lda #$44
         sta $08
         lda #0
         sta $0f
-        lda Index
-        ora #$80
+        lda Right,x
+        lsr
+        ror
+        ora #8
         sta $0e
         ldy Row
         iny
-        iny
-        iny
-        sty Row
-        bit From
-        bit.w $00e1
-        nop
-        nop
+        cpy #100
+        bcs NeutralLastSafe
+        lda #$fa
+        bit Index
+        sta $08
         lda (Ptr0),y
-        ldy #$fa
-        sty $08
-        ldy Row
-        jmp GEven
-ArmFirstSelector:
-        lda From                ; $00 neutral or inner; $20 closed outer
-        asl
-        asl
-        ora #$79                ; neutral/inner $79, outer quiet $F9
-        jmp GateInkStore
-        org $fcfc
-CenterDeltaL: .byte 2,4,2,4
+        sta $02
+        sta $1b
+        jmp NeutralEvenPost
+NeutralLastSafe:
+        jmp EvenPre           ; only when no right-side freight on y99
         org $fd00
 GateAdvance:
         lda Delay
