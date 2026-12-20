@@ -74,15 +74,15 @@ CT:     sta $00,x
         lda #$a5
         ldx #4
 Guard:  sta $ef,x
+        sta $f6,x
+        sta $fb,x
         dex
         bpl Guard
-        ldx #9
-Stack:  sta $f6,x
-        dex
-        bpl Stack
         lda #18
         sta Seed
-        jmp ColdPowerOn
+        lda #$20               ; as original ColdPowerOn: require a release before FIRE
+        sta Lives
+        jmp ReadyStart
 InitMatch:
         lda #53
         sta Hist0+0
@@ -224,11 +224,11 @@ ArtActive: asl
         sta Ptr0+1,x
         lda ArtReflect,y
         rts
-        org $f15d
+        org $f15e
 Wait:
         lda $284
         bne Wait
-        lda #0
+        nop                    ; INTIM read already returned zero; preserve timing
         sta $01
 HUDTop:
         sta $02
@@ -298,26 +298,25 @@ HConvert:
         jmp HUnpack
 ; Only D3 of REFP is decoded by TIA. Reuse an existing native byte sequence.
 ArtReflect = $f6d6
-Finish: sta $02
-        jmp HUDBottom
-        nop
 ArmSpan:
         lda Left,x
-        ora Right,x
-        beq ANoCargo
+        bne ArmQuiet            ; original default quiet; short-circuit nonzero left
+        lda Right,x
+        beq ArmEmpty
+        lsr
+        bne ArmQuiet
+        jmp ArmRightProbe
 ArmQuiet:
         lda #$f9
         jmp GateInkStore
-ANoCargo:
-        jmp ArmEmpty
-        org $f1f4
-ColdPowerOn:
-        lda #$20
-        sta Lives               ; require a release before the first FIRE
-        jmp ReadyStart
-BallPose0:
-        sta $2b
-        jmp BallPointerFrame
+ArmEmpty:
+        ldy Ends,x             ; preserve original scan timing, remember preceding boundary
+        cpy #100
+        bcs ArmKeepRed
+        inx
+        jmp ArmSpan
+ArmKeepRed:
+        jmp ArmRed
         org $f200
 EvenPre: lda (Ptr0),y
 Even:   sta $02
@@ -359,14 +358,19 @@ Odd:    sta $02
         sta $0f
         ldy Row
         iny
-        cpy #164
-        beq Finish
         cpy Counter1
-        bne EvenPre
+        beq GateFirst
+        cpy #164
+        bcc EvenPre
+Finish: sta $02
+        jmp HUDBottom
+GateFirst:
+        bit $f7
+        bmi GateGeneral
+        jmp GateSplitEntry
+GateGeneral:
         jmp GEPre
-BallPoseTramp:
-        jmp BallPose2
-        org $f261
+        org $f269
 FinishAfter: sta $02
         lda #2
         sta $01
@@ -427,11 +431,7 @@ PartialMark:jsr MarkBank
         cmp #38
         bcc NoEarly
 Expired:lda #0
-NoEarly:tay
-        beq OverExpired
-WaitOver:lda $284
-        bne WaitOver
-OverExpired:jmp Frame
+NoEarly: jmp LateNoEarly
 Position:
         sta $02
         sec
@@ -580,12 +580,47 @@ GateHoldBody:
         sbc #8               ; both gate equality exits guarantee Carry=1
         sta Delay
         rts
-        .byte $02,$00,$02,$95,$02,$00,$02
-GlyphHigh:
-        .byte $e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$e0,$20,$e0,$80,$e0,$e0
-        .byte $20,$e0,$20,$e0,$a0,$a0,$e0,$20,$20,$e0,$80,$e0,$20,$e0,$e0,$80
-        .byte $e0,$a0,$e0,$e0,$20,$20,$20,$20,$e0,$a0,$e0,$a0,$e0,$e0,$a0,$e0
-        .byte $20,$e0,$00,$00,$e0,$00,$00,$00,$00,$00,$00,$00
+        .byte $02,$00,$02,$95,$02,$00
+        org $f5a3
+LateNoEarly:
+        tax                  ; same N/Z, X/Y dead here; D1 matches the old ENABL byte
+        beq OverExpired
+WaitOver:
+        lda $284
+        bne WaitOver
+OverExpired:
+        jmp Frame
+        org $f5af
+GateSplitEntry:
+        lda (Ptr0),y
+        sta $02
+        sta $1b
+        lda (Ptr1),y
+        sta $1c
+        lda #$94
+        sta $08
+        lda #$0c
+        sta $0e
+        lda #$e0
+        sta $0f
+        lda #97
+        cmp Ends,x
+        bcc NarrowIndexReady
+        inx
+        cmp Ends,x
+        bcc NarrowIndexReady
+        inx
+NarrowIndexReady:
+        iny
+        nop
+NarrowSprites:
+        lda (Ptr1),y
+        sta Counter0
+        lda (Ptr0),y
+        jmp NarrowOdd
+BallPoseTramp:
+        jmp BallPose2
+        ds $f5e0-*,0
         org $f5e0
 ColdPrepare:
         lda #32
@@ -723,46 +758,57 @@ HUDBottom:
         jsr AudioBank
         lda #HUD_INK
         sta $08
+        ldx #2
 HNext:  sta $02
-        lda #2
-        sta $01
-        ldy $e9
+        stx $01
+        ldy $e5
         lda RevHigh,y
         sta $d9
         ldy $ea
-        inc $ea
-        lda GlyphHigh,y
-        ldy $eb
-        inc $eb
+        lda GlyphLow,y
+        asl
+        asl
+        asl
+        asl
+        ldy $ed
+        inc $ed
         ora GlyphLow,y
         sta $da
         ldy $ec
-        inc $ec
-        lda RevLow,y
-        ldy $ed
-        inc $ed
+        lda RevHigh,y
+        lsr
+        lsr
+        lsr
+        lsr
+        ldy $e4
+        inc $e4
         ora RevHigh,y
         sta $db
         sta $02
         ldy $e3
         lda RevHigh,y
         sta $dc
-        ldy $e4
-        inc $e4
-        lda GlyphHigh,y
-        ldy $e5
-        inc $e5
-        ora GlyphLow,y
-        sta $dd
-        ldy $e6
-        inc $e6
-        lda RevLow,y
+        ldy $e9
+        lda GlyphLow,y
+        asl
+        asl
+        asl
+        asl
         ldy $e7
         inc $e7
+        ora GlyphLow,y
+        sta $dd
+        ldy $eb
+        lda RevHigh,y
+        lsr
+        lsr
+        lsr
+        lsr
+        ldy $e6
+        inc $e6
         ora RevHigh,y
         sta $de
         ldx #2
-        jmp HDraw
 HDraw:  sta $02
         lda #0
         sta $01
@@ -772,9 +818,8 @@ HDraw:  sta $02
         sta $0e
         lda $db
         sta $0f
-        REPEAT 6
-        nop
-        REPEND
+        inc $e8,x
+        inc $ea,x
         lda $dc
         sta $0d
         lda $dd
@@ -783,14 +828,17 @@ HDraw:  sta $02
         sta $0f
         cpx #2
         bne HDrawSkip
-        inc $e9
+        inc $e5
         inc $e3
-HDrawSkip: dex
+        dex
         bne HDraw
+HDrawSkip:
         dec $df
         beq HEnd
+        ldx #2
         jmp HNext
-HEnd:   sta $02
+HEnd:   ldx #0
+        sta $02
         lda #0
         sta $0d
         sta $0e
@@ -807,6 +855,7 @@ ReadyArt:
         jmp $f7e0
 GEPre: lda (Ptr0),y
 GEven:   sta $02
+GEvenPost:
         sta $1b
         lda (Ptr1),y
         sta $1c
@@ -850,14 +899,9 @@ GateOdd:    sta $02
         cpy #100
         bne GEPre
         jmp EvenPre
-ArmEmpty:
-        lda Ends,x
-        cmp #100
-        bcs ArmKeepRed
-        inx
-        jmp ArmSpan
-ArmKeepRed:
-        jmp ArmRed
+BallPose0:
+        sta $2b
+        jmp BallPointerFrame
         org $fbe9
 ResultSelectFrame:
         lda Lives
@@ -988,8 +1032,40 @@ ResultMenuWait:
         bne ResultMenuWait
         jmp ReadyStart
         org $fcc0
-RevLow:
-        .byte $07,$05,$05,$05,$07,$02,$03,$02,$02,$07,$07,$04,$07,$01,$07,$07,$04,$07,$04,$07,$05,$05,$07,$04,$04,$07,$01,$07,$04,$07,$07,$01,$07,$05,$07,$07,$04,$04,$04,$04,$07,$05,$07,$05,$07,$07,$05,$07,$04,$07,$00,$00,$07,$00,$00,$00,$00,$00,$00,$00
+        org $fcc0
+ArmRightProbe:
+        tya
+        asl
+        eor From+1
+        eor #$49               ; F7 requires y=95; F5 would require even y=94
+        cmp #1
+        lda #$f2
+        ror                    ; eligible: $79 mirror; otherwise original $f9
+        jmp GateInkStore
+NarrowOdd:
+        sta $02
+        sta $1b
+        ldy Counter0
+        sty $1c
+        lda #$0f
+        sta $0e
+        lda #$44
+        sta $08
+        lda #0
+        sta $0f
+        lda #$8f
+        sta $0e
+        ldy #100
+NarrowWait:
+        dey
+        cpy #96
+        bne NarrowWait
+        nop
+        lda Tmp3          ; quiet proof owns FA; 1 byte saved and 66-cycle color write unchanged
+        sta $08
+        lda (Ptr0),y
+        sta $02
+        jmp GEvenPost
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
         org $fd00
@@ -1167,12 +1243,12 @@ HUnpack:
         bcs HSign0
         ldy #10
 HSign0: lda DigitBase,y
-        sta $e9
+        sta $e5
         lda $e4
         and #15
         tay
         lda DigitBase,y
-        sta $eb
+        sta $ed
         lda $e4
         lsr
         lsr
@@ -1187,7 +1263,7 @@ HSign0: lda DigitBase,y
         and #15
         tay
         lda DigitBase,y
-        sta $ed
+        sta $e4
         txa
         lsr
         lsr
@@ -1207,20 +1283,6 @@ HSign0: lda DigitBase,y
 HSign1: lda DigitBase,y
         sta $e3
         lda $e7
-        and #15
-        tay
-        lda DigitBase,y
-        sta $e5
-        lda $e7
-        lsr
-        lsr
-        lsr
-        lsr
-        tay
-        lda DigitBase,y
-        sta $e4
-        sta $02
-        lda $e6
         tax
         and #15
         tay
@@ -1233,7 +1295,22 @@ HSign1: lda DigitBase,y
         lsr
         tay
         lda DigitBase,y
+        sta $e9
+        sta $02
+        lda $e6
+        tax
+        and #15
+        tay
+        lda DigitBase,y
         sta $e6
+        txa
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        lda DigitBase,y
+        sta $eb
         jsr BallPose0
         jmp BallHUDExit
         nop
