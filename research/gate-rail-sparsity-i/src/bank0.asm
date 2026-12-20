@@ -558,8 +558,9 @@ GateInitA:
         sta GateSide
         sta Phase
         rts
-; Even rows: retain the outer arm and post, not the inner-track PF1 bits.
-GateOuter: .byte $08,$08,$8a,$08,$f8,$f8,$f8,$08,$c8,$08
+; Rows 94..99: mirror GateInner around the gap between PF1 cells 3 and 4.
+; The 4-cell red arm still covers the outer rail; the inner rail is untouched.
+GateOuter: .byte $08,$08,$8a,$08,$30,$f0,$30,$10,$10,$10
         org $f584
 GateOpenBody:
         clv                  ; pad: keep sampled odd control bits quiescent
