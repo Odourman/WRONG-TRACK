@@ -1,0 +1,442 @@
+{
+  "1-271-2-0": {
+    "native": {
+      "gopher": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 30,
+        "max_load_nine_two": 31
+      },
+      "stella": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 30,
+        "max_load_nine_two": 31
+      }
+    },
+    "stack": 7,
+    "audio_ref_writes": 107838,
+    "audio_new_writes": 107838,
+    "audio_differences": 0,
+    "audio_first_differences": [],
+    "raster": {
+      "262": 24995
+    },
+    "memory": {
+      "gopher": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24903,
+          "0x94": 42,
+          "0x95": 29,
+          "0x96": 19,
+          "0x97": 26,
+          "0x98": 38,
+          "0x99": 14,
+          "0x9a": 24,
+          "0x9b": 3,
+          "0x9c": 24,
+          "0x9d": 15,
+          "0xa7": 49,
+          "0xa8": 12,
+          "0xa9": 6,
+          "0xaa": 4,
+          "0xab": 31,
+          "0xac": 6,
+          "0xad": 19,
+          "0xae": 2,
+          "0xaf": 1,
+          "0xb5": 140,
+          "0xb6": 255,
+          "0xb7": 284,
+          "0xb8": 205,
+          "0xc6": 30,
+          "0xed": 1564,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24994,
+          "0xf3": 24995,
+          "0xfa": 586,
+          "0xfc": 325,
+          "0xfd": 295
+        }
+      },
+      "stella": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24903,
+          "0x94": 42,
+          "0x95": 29,
+          "0x96": 19,
+          "0x97": 26,
+          "0x98": 38,
+          "0x99": 14,
+          "0x9a": 24,
+          "0x9b": 3,
+          "0x9c": 24,
+          "0x9d": 15,
+          "0xa7": 49,
+          "0xa8": 12,
+          "0xa9": 6,
+          "0xaa": 4,
+          "0xab": 31,
+          "0xac": 6,
+          "0xad": 19,
+          "0xae": 2,
+          "0xaf": 1,
+          "0xb5": 140,
+          "0xb6": 255,
+          "0xb7": 284,
+          "0xb8": 205,
+          "0xc6": 30,
+          "0xed": 1564,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24994,
+          "0xf3": 24995,
+          "0xfa": 586,
+          "0xfc": 325,
+          "0xfd": 298,
+          "0xfe": 3
+        }
+      }
+    },
+    "exact_dual_removal_witness": {
+      "left": [],
+      "right": []
+    }
+  },
+  "2-419-1-1": {
+    "native": {
+      "gopher": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 97,
+        "max_load_nine_two": 914
+      },
+      "stella": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 97,
+        "max_load_nine_two": 914
+      }
+    },
+    "stack": 7,
+    "audio_ref_writes": 105011,
+    "audio_new_writes": 105011,
+    "audio_differences": 0,
+    "audio_first_differences": [],
+    "raster": {
+      "262": 24995
+    },
+    "memory": {
+      "gopher": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24849,
+          "0x94": 61,
+          "0x95": 35,
+          "0x96": 46,
+          "0x97": 60,
+          "0x98": 88,
+          "0x99": 90,
+          "0x9a": 127,
+          "0x9b": 16,
+          "0x9c": 62,
+          "0x9d": 44,
+          "0x9e": 4,
+          "0xa7": 89,
+          "0xa8": 11,
+          "0xa9": 16,
+          "0xab": 8,
+          "0xac": 1,
+          "0xad": 33,
+          "0xaf": 3,
+          "0xb5": 197,
+          "0xb6": 383,
+          "0xb7": 452,
+          "0xb8": 330,
+          "0xc6": 97,
+          "0xed": 3609,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 868,
+          "0xfc": 214,
+          "0xfd": 117
+        }
+      },
+      "stella": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24849,
+          "0x94": 61,
+          "0x95": 35,
+          "0x96": 46,
+          "0x97": 60,
+          "0x98": 88,
+          "0x99": 90,
+          "0x9a": 127,
+          "0x9b": 16,
+          "0x9c": 62,
+          "0x9d": 44,
+          "0x9e": 4,
+          "0xa7": 89,
+          "0xa8": 11,
+          "0xa9": 16,
+          "0xab": 8,
+          "0xac": 1,
+          "0xad": 33,
+          "0xaf": 3,
+          "0xb5": 197,
+          "0xb6": 383,
+          "0xb7": 452,
+          "0xb8": 330,
+          "0xc6": 97,
+          "0xed": 3609,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 868,
+          "0xfc": 214,
+          "0xfd": 130,
+          "0xfe": 13
+        }
+      }
+    },
+    "exact_dual_removal_witness": {
+      "left": [],
+      "right": []
+    }
+  },
+  "2-641-2-3": {
+    "native": {
+      "gopher": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 31,
+        "max_load_nine_two": 14
+      },
+      "stella": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 31,
+        "max_load_nine_two": 14
+      }
+    },
+    "stack": 7,
+    "audio_ref_writes": 108232,
+    "audio_new_writes": 108232,
+    "audio_differences": 0,
+    "audio_first_differences": [],
+    "raster": {
+      "262": 24995
+    },
+    "memory": {
+      "gopher": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24872,
+          "0x94": 47,
+          "0x95": 22,
+          "0x96": 27,
+          "0x97": 24,
+          "0x98": 35,
+          "0x99": 22,
+          "0x9a": 40,
+          "0x9b": 5,
+          "0x9c": 12,
+          "0x9d": 10,
+          "0x9e": 1,
+          "0xa7": 37,
+          "0xa8": 17,
+          "0xa9": 30,
+          "0xaa": 14,
+          "0xab": 21,
+          "0xac": 6,
+          "0xad": 8,
+          "0xaf": 6,
+          "0xb5": 158,
+          "0xb6": 230,
+          "0xb7": 275,
+          "0xb8": 203,
+          "0xc6": 31,
+          "0xed": 1560,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 430,
+          "0xfc": 171,
+          "0xfd": 140
+        }
+      },
+      "stella": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24872,
+          "0x94": 47,
+          "0x95": 22,
+          "0x96": 27,
+          "0x97": 24,
+          "0x98": 35,
+          "0x99": 22,
+          "0x9a": 40,
+          "0x9b": 5,
+          "0x9c": 12,
+          "0x9d": 10,
+          "0x9e": 1,
+          "0xa7": 37,
+          "0xa8": 17,
+          "0xa9": 30,
+          "0xaa": 14,
+          "0xab": 21,
+          "0xac": 6,
+          "0xad": 8,
+          "0xaf": 6,
+          "0xb5": 158,
+          "0xb6": 230,
+          "0xb7": 275,
+          "0xb8": 203,
+          "0xc6": 31,
+          "0xed": 1560,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 430,
+          "0xfc": 171,
+          "0xfd": 149,
+          "0xfe": 9
+        }
+      }
+    },
+    "exact_dual_removal_witness": {
+      "left": [],
+      "right": []
+    }
+  },
+  "2-917-3-3": {
+    "native": {
+      "gopher": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 22,
+        "max_load_nine_two": 14
+      },
+      "stella": {
+        "mature": 24995,
+        "raster_diffs": 0,
+        "game_state_outside_render_flags_diff": 0,
+        "render_flag_diff": 22,
+        "max_load_nine_two": 14
+      }
+    },
+    "stack": 7,
+    "audio_ref_writes": 105119,
+    "audio_new_writes": 105119,
+    "audio_differences": 0,
+    "audio_first_differences": [],
+    "raster": {
+      "262": 24995
+    },
+    "memory": {
+      "gopher": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24935,
+          "0x94": 37,
+          "0x95": 20,
+          "0x96": 10,
+          "0x97": 16,
+          "0x98": 24,
+          "0x99": 11,
+          "0x9a": 13,
+          "0x9b": 1,
+          "0x9c": 16,
+          "0x9d": 11,
+          "0x9e": 1,
+          "0xa7": 27,
+          "0xa8": 11,
+          "0xa9": 14,
+          "0xaa": 5,
+          "0xab": 18,
+          "0xac": 5,
+          "0xad": 23,
+          "0xb5": 99,
+          "0xb6": 145,
+          "0xb7": 180,
+          "0xb8": 152,
+          "0xc6": 22,
+          "0xed": 989,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 326,
+          "0xfc": 131,
+          "0xfd": 109
+        }
+      },
+      "stella": {
+        "first_game_or_raster_differences": [],
+        "differing_addresses": {
+          "0x92": 24935,
+          "0x94": 37,
+          "0x95": 20,
+          "0x96": 10,
+          "0x97": 16,
+          "0x98": 24,
+          "0x99": 11,
+          "0x9a": 13,
+          "0x9b": 1,
+          "0x9c": 16,
+          "0x9d": 11,
+          "0x9e": 1,
+          "0xa7": 27,
+          "0xa8": 11,
+          "0xa9": 14,
+          "0xaa": 5,
+          "0xab": 18,
+          "0xac": 5,
+          "0xad": 23,
+          "0xb5": 99,
+          "0xb6": 145,
+          "0xb7": 180,
+          "0xb8": 152,
+          "0xc6": 22,
+          "0xed": 989,
+          "0xef": 24995,
+          "0xf0": 24995,
+          "0xf1": 24995,
+          "0xf2": 24995,
+          "0xf3": 24995,
+          "0xfa": 326,
+          "0xfc": 131,
+          "0xfd": 111,
+          "0xfe": 2
+        }
+      }
+    },
+    "exact_dual_removal_witness": {
+      "left": [],
+      "right": []
+    }
+  }
+}
