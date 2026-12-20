@@ -327,12 +327,13 @@ RankObj:stx Obj
         bcs RankSkip
         tay
         ldx Bucket,y
+        and #15
+        tay
         lda Left,x
         and Inclusive,y
         tay
         lda Pop,y
-        clc
-        adc Right,x
+        adc Right,x           ; C=0 from the accepted CMP #193
         ldx Obj
         sta YCoords,x
 RankSkip:dex
@@ -384,8 +385,7 @@ PaintObj:ldy Obj
         bcs Painted
         tax
         lda Ends-1,x
-        clc
-        adc #8
+        adc #8                ; C=0 from the accepted CMP #193
         sta Span
         lda XCoords,y
         tay
@@ -429,18 +429,58 @@ MotionKey:
         align 256
 Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01
+FairNeutralSelector:
+        lda #$f9
+        sta $f7
+        bit Lives
+        bvs FairNeutralDone
+        lda $284
+        cmp #12
+        bcc FairNeutralDone
+        lda Ptr1
+        cmp #155
+        bcs FairNeutralDone
+        lda HeadDir1
+        cmp #4
+        bcs FairNeutralDone
+        lda HeadY1
+        sbc #41                ; C=0 from valid direction: subtract 42
+        cmp #8
+        bcc FairNeutralDone    ; HeadY=42..49 could cover y91..99, reserve fallback
+        lda Ends+18
+        cmp #$c1
+        bne FairNeutralCount
+        lda #18
+FairNeutralCount:
+        sta $da               ; projection scratch is dead before HUD
+        lda #0
+        sta $eb               ; Obj scratch is dead after paint
+        ldx #0
+FairNeutralSpan:
+        cpx $da
+        bcs FairNeutralDone
+        lda Ends,x
+        cmp #92
+        bcc FairNeutralNext
+        lda Left,x
+        ora Right,x
+        cmp #2
+        bcs FairNeutralDone
+        ora $eb
+        sta $eb
+        lda Ends,x
+        cmp #100
+        bcs FairNeutralReady
+FairNeutralNext:
+        inx
+        bne FairNeutralSpan
+FairNeutralReady:
+        lda $eb
+        beq FairNeutralDone
+        lda #$76
+        sta $f7
+FairNeutralDone:
+        jmp FairEntry
         org $f3c1
 TitleBits0:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20,$00,$00,$00,$40,$40,$40,$00
@@ -823,7 +863,7 @@ MotionMetaLeft:
         lda Right+15
         rts
         org $f7f6
-        jmp FairEntry
+        jmp FairNeutralSelector
 BallMask:
         and #$7f
         sta $14,x
