@@ -1,0 +1,11 @@
+--- a/src/bank0.asm
++++ b/src/bank0.asm
+@@ -748,7 +748,7 @@
+         ds 128,0
+ ArtS: .byte $7f,$b1,$7f,$b0,$70,$bc,$78,$60
+         ds 128,0
+-ArtN: .byte $06,$1e,$3d,$0e,$0d,$fe,$8d,$fe
++ArtN: .byte $06,$1e,$3d,$0e,$0d,$fe,$bd,$fe
+         ds 128,0
+ ArtBlast: .byte $24,$24,$5a,$5a,$ff,$ff,$7e,$7e
+ ArtBlank:
