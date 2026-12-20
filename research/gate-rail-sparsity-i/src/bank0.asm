@@ -970,11 +970,11 @@ UEReturn:
 ArmProof:
         lda #$fa
         sta Counter1
-        ldy #94
+        ldy #95
         lda #126
         bit Lives
         bvs ArmFindStart
-        ldy #90
+        ldy #91
 ArmFindStart:
         jmp ArmFind
 MotionBefore:
