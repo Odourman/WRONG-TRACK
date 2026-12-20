@@ -599,11 +599,11 @@ GateSplitEntry:
         sta $1c
         lda #$94
         sta $08
-        lda #$0c
+        lda #$08
         sta $0e
         lda #$e0
         sta $0f
-        lda #97
+        lda #93
         cmp Ends,x
         bcc NarrowIndexReady
         inx
@@ -1037,34 +1037,34 @@ ArmRightProbe:
         tya
         asl
         eor From+1
-        eor #$49               ; F7 requires y=95; F5 would require even y=94
+        eor #$43               ; neutral F5 requires y91; inner F7 would require even y90
         cmp #1
         lda #$f2
-        ror                    ; eligible: $79 mirror; otherwise original $f9
+        ror                    ; active $79 mirror of quiet $F9
         jmp GateInkStore
 NarrowOdd:
         sta $02
         sta $1b
         ldy Counter0
         sty $1c
-        lda #$0f
+        lda #$08
         sta $0e
         lda #$44
         sta $08
         lda #0
         sta $0f
-        lda #$8f
+        lda #$88
         sta $0e
-        ldy #99
+        ldy #95
 NarrowWait:
         dey
-        cpy #96
+        cpy #92
         bne NarrowWait
-        inc Index               ; 5-cycle pad; GPrepare replaces Index before its next draw
+        inc Index               ; keep cycles; $79 is the ordinary quiet mask mirror
         lda (Ptr0),y            ; preload NEXT even sprite before restoring gold
         ldy #$fa
         sty $08                ; c66 or c67 with indirect page crossing
-        ldy #96
+        ldy #92
         jmp GEven              ; original WSYNC, no successor-line JMP penalty
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
