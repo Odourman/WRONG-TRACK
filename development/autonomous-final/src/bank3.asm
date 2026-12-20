@@ -561,7 +561,7 @@ MotionNext:
         bit $285
         bmi MotionExit
         lda $284
-        cmp #20
+        cmp #22
         bcc MotionExit
         jsr MotionOne
         lda Right+18

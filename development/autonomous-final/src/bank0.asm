@@ -173,14 +173,13 @@ BuildDirty:jsr EndsBank
 MaskReady:
         jmp MotionBefore
 MotionX0:
-        sbc #3
         ldx #0
-        jsr Position
-        lda HeadX1
-        sec
-        sbc #3
+        ldy HeadDir0
+        jsr CenterX
         ldx #1
-        jsr Position
+        lda HeadX1
+        ldy HeadDir1
+        jsr CenterX
         sta $02
         sta $2a
         lda #0
@@ -489,15 +488,15 @@ FairRailHook:
         jsr FairBank
         jmp BoardInk
         org $f51c
-        .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$00,$00,$80,$00,$00,$00,$00,$00
+        .byte $80,$00,$00,$00,$95,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00
         .byte $80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00
         .byte $00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00
-        .byte $03,$00,$c3,$00,$d7,$00,$c3,$00,$00,$00,$00,$00,$82,$00,$08,$08
-        .byte $0b,$08,$8b,$08,$0b,$08,$0b,$08,$8a,$00,$00,$00,$00,$00,$82,$00
-        .byte $00,$00,$c3,$00,$d7,$00,$c3,$00,$00,$00,$80,$00,$00,$00,$00,$00
+        .byte $02,$00,$00,$00,$96,$00,$00,$00,$00,$00,$82,$00,$00,$00,$08,$08
+        .byte $8a,$08,$08,$08,$08,$08,$08,$08,$8a,$00,$00,$00,$00,$00,$82,$00
+        .byte $00,$00,$00,$00,$96,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00
         .byte $80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00
         .byte $00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00
-        .byte $00,$00,$c0,$00,$d5,$00,$c0,$00
+        .byte $00,$00,$00,$00,$95,$00,$00,$00
 GlyphHigh:
         .byte $e0,$a0,$a0,$a0,$e0,$40,$c0,$40,$40,$e0,$e0,$20,$e0,$80,$e0,$e0
         .byte $20,$e0,$20,$e0,$a0,$a0,$e0,$20,$20,$e0,$80,$e0,$20,$e0,$e0,$80
@@ -579,15 +578,15 @@ InkOut: sta $06
         sty $07
         jmp ArmProof
         org $f71c
-        .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$00,$00,$80,$00,$00,$00,$00,$00
+        .byte $80,$00,$00,$00,$95,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00
         .byte $80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00
         .byte $00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00
-        .byte $03,$00,$c3,$00,$d7,$00,$c3,$00,$00,$00,$00,$00,$82,$00,$00,$00
-        .byte $03,$00,$8f,$0f,$0f,$08,$0b,$08,$8a,$00,$00,$00,$00,$00,$82,$00
-        .byte $00,$00,$c3,$00,$d7,$00,$c3,$00,$00,$00,$80,$00,$00,$00,$00,$00
+        .byte $02,$00,$00,$00,$96,$00,$00,$00,$00,$00,$82,$00,$00,$00,$00,$00
+        .byte $82,$00,$0c,$0f,$0c,$08,$08,$08,$8a,$00,$00,$00,$00,$00,$82,$00
+        .byte $00,$00,$00,$00,$96,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00
         .byte $80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00
         .byte $00,$00,$80,$00,$00,$00,$00,$00,$80,$00,$00,$00,$00,$00,$80,$00
-        .byte $00,$00,$c0,$00,$d5,$00,$c0,$00
+        .byte $00,$00,$00,$00,$95,$00,$00,$00
 RevHigh:
         .byte $70,$50,$50,$50,$70,$20,$30,$20,$20,$70,$70,$40,$70,$10,$70,$70
         .byte $40,$70,$40,$70,$50,$50,$70,$40,$40,$70,$10,$70,$40,$70,$70,$10
@@ -595,6 +594,7 @@ RevHigh:
         .byte $40,$70,$00,$00,$70,$00,$00,$00,$00,$00,$00,$00
         org $f7e0
 TitleBankOut: lda $fff9
+ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
         org $f7e9
         jmp ReadyAfterVisible
 ArmRed:
@@ -986,6 +986,7 @@ SelectDown:
         sta Lives
 SelectFinish:
         jmp ColdWait
+CenterDeltaL: .byte 2,4,2,4
         org $fd8f
 ReadyStart:
         lda #2
@@ -1225,12 +1226,19 @@ ResultInput:
         bmi ResultMenu
 ResultStill:
         jmp WaitOver
-ArtLo: .byte <ArtE,<ArtS,<ArtE,<ArtN,<ArtBlast,<ArtBlank
-        org $ff3e
-ResultArm:
-        lda #$80
-        sta EnvCount
-        bne ResultStill
+CenterX:
+        bpl CenterActive
+        ldy #0
+CenterActive:
+        cmp #80
+        bcs CenterRight
+        sbc CenterDeltaL,y
+        bcs CenterDone
+CenterRight:
+        sbc CenterDeltaR,y
+CenterDone:
+        jmp Position
+CenterDeltaR: .byte 3,1,3,1
         org $ff44
 TickBlasts:
         lda HeadDir0
@@ -1252,6 +1260,10 @@ TickDone: jmp FinishAfter
         org $ff63
 ResultGateway:
         lda $fff8
+ResultArm:
+        lda #$80
+        sta EnvCount
+        bne ResultStill
         org $ff6c
         jmp Finish
         org $ff6f
