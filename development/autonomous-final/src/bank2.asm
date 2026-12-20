@@ -882,7 +882,9 @@ FillNext:
         asl
         ora CGFree
         sta Goods01
-        lda CGFree+2
+        lda Goods2
+        and #$80
+        ora CGFree+2
         sta Goods2
         rts
 PendingSlot: .byte $10,$20,$40
