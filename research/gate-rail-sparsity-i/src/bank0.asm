@@ -300,21 +300,17 @@ HConvert:
 ArtReflect = $f6d6
 ArmSpan:
         lda Left,x
-        bne ArmQuiet
-        lda Right,x
+        ora Right,x
         beq ArmEmpty
-        ror                     ; C=0 only on the first searched span; later spans get D7
-        bne ArmQuiet            ; exact right mask $01, first span only
-        jmp ArmFirstSelector
 ArmQuiet:
         lda #$f9
         jmp GateInkStore
 ArmEmpty:
-        lda #99
-        cmp Ends,x              ; C=1 on the continuing empty span; C=0 at the end
-        bcc ArmKeepRed
+        lda Ends,x
+        cmp #100
+        bcs ArmKeepRed
         inx
-        bne ArmSpan             ; compare carry survives; X cannot wrap in a valid list
+        bne ArmSpan
 ArmKeepRed:
         jmp ArmRed
         org $f200
@@ -599,23 +595,24 @@ GateSplitEntry:
         sta $1c
         lda #$94
         sta $08
-        lda (From),y
+        lda #$18
         sta $0e
         lda #$e0
         sta $0f
-        iny
-        tya
-        cmp Ends,x
-        bne NarrowSprites
-        inx
-NarrowSprites:
-        nop                    ; physical odd-address D1 witnesses for the F531 enable stream
-        lda (From),y
-        sta Index
-        lda (Ptr1),y
-        sta Counter0
-        lda (Ptr0),y
+        lda #0
         jmp NarrowOdd
+        .byte 0                ; preserve sampled D1 alignment for the F531 stream
+GatePositionM0:
+        lda #$20
+        sta $22
+        ldy #3
+GatePosDelay:
+        dey
+        bne GatePosDelay
+        nop
+        sta $12
+        ldx #2
+        jmp HLife
         ds $f5dc-*,0
 BallPoseTramp:
         jmp BallPose2
@@ -864,6 +861,7 @@ GEvenPost:
         sta $0e
         lda Rail2,y
         sta $0f
+GEvenRows:
         iny
         sty Row
         tya
@@ -1034,38 +1032,36 @@ ResultMenuWait:
         org $fcc0
 NarrowOdd:
         sta $02
-        sta $1b
-        ldy Counter0
-        sty $1c
-        lda Index
-        sta $0e
+        lda #$30
+        sta $04                ; only M0 width field, P0 remains one normal copy
+        lda #2
+        sta $1d
         lda #$44
+        sta $06
         sta $08
+        lda #$f8
+        sta $0e
         lda #0
         sta $0f
-        lda Index
-        ora #$80
-        sta $0e
-        ldy Row
-        iny
-        iny
-        iny
-        sty Row
-        bit From
-        bit.w $00e1
-        nop
-        nop
-        lda (Ptr0),y
+        ldy #6
+OuterHold:
+        dey
+        bne OuterHold
+        bit Index
         ldy #$fa
-        sty $08
-        ldy Row
-        jmp GEven
-ArmFirstSelector:
-        lda From                ; $00 neutral or inner; $20 closed outer
-        asl
-        asl
-        ora #$79                ; neutral/inner $79, outer quiet $F9
-        jmp GateInkStore
+        sty $08                ; c67, only the M0 overlay x132..139 remains red
+        ldy #96
+        sta $02
+        sta $1d                ; A=0; disable before any active next-line pixel
+        lda #LOCO_RED
+        sta $06
+        lda #$94
+        sta $08
+        lda #$18
+        sta $0e
+        lda #$a0
+        sta $0f
+        jmp GEvenRows
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
         org $fd00
@@ -1341,14 +1337,14 @@ HShow1: sta $02
         tax
         lda LifeBars,x
         sta $ee
-        ldx #2
+        jmp GatePositionM0
 HLife:  sta $02
         lda $e8
         sta $0e
         ldy #6
 HLifePad:dey
         bne HLifePad
-        jmp HLifePadDone
+        bit Index
 HLifePadDone:
         lda $ee
         sta $0e
