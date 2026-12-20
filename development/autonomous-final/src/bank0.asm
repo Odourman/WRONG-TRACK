@@ -202,7 +202,7 @@ MaskReady:
         bne SetRail
 Open:   lda #>Rail1
 SetRail:sta From+1
-        jmp BoardInk
+        jmp FairRailHook
 ArtPtr: cpy #$80
         bcc ArtActive
         beq ArtHidden
@@ -314,7 +314,7 @@ Even:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$8c
+        lda #$94
         sta $08
         lda (From),y
         sta $0e
@@ -485,6 +485,9 @@ ArmInkPrepare:
         sta Tmp3
         sta $02
         jmp ArmInkReturn
+FairRailHook:
+        jsr FairBank
+        jmp BoardInk
         org $f51c
         .byte $c0,$00,$c0,$00,$d5,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
         .byte $c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00,$c0,$00
@@ -598,6 +601,7 @@ ArmRed:
         lda #$44
         sta Counter1
         jmp Wait
+FairBank: lda $fff9
         org $f7f7
 FireReleased:
         lda Lives
@@ -717,7 +721,7 @@ GEven:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$8c
+        lda #$94
         sta $08
         lda (From),y
         sta $0e
