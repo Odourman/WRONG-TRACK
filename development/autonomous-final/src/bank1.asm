@@ -718,7 +718,8 @@ West1:
 FreeSlot:
         .byte $00,$06,$09,$0d,$02,$05,$09,$0f,$00,$06,$0a,$0d,$02,$06,$09,$0f
 FreeY:
-        .byte $1f,$1f,$1f,$1f,$4f,$4f,$4f,$4f,$6f,$6f,$6f,$6f,$9f,$9f,$9f,$9f
+        ; Lift the bottom anchors by one two-line cell so TALL does not clip.
+        .byte $1f,$1f,$1f,$1f,$4f,$4f,$4f,$4f,$6f,$6f,$6f,$6f,$9d,$9d,$9d,$9d
 DX:
         .byte $00,$00,$01,$02,$03,$03,$04,$05,$06,$06,$07,$08,$09,$09,$0a,$0b
         .byte $0c
@@ -736,6 +737,42 @@ NodeX:
         .byte $10,$1c,$28,$34,$40,$4c,$58,$64,$70,$7c,$88,$94,$a0,$ac,$b8,$c4
         .byte $10,$1c,$28,$34,$40,$4c,$58,$64,$70,$7c,$88,$94,$a0,$ac,$b8,$c4
         .byte $10,$1c,$28,$34,$40,$4c,$58,$64,$70,$7c,$88
+CaptureBlast:
+        txa
+        asl
+        sta Tmp3
+        txa
+        clc
+        adc Tmp3
+        tay
+        lda HeadY0,y
+        sec
+        sbc #96
+        sta HeadY0,y
+        lda #$88
+        sta HeadDir0,y
+        rts
+DeferredPickup:
+        lda Goods2
+        ora #$80
+        sta Goods2
+        jmp AudioDecode
+QueuedPickup:
+        lda Phase
+        cmp #5
+        bne PickupVoice
+        lda Goods2
+        and #$7f
+        sta Goods2
+        lda #5
+PickupVoice:
+        ldx #4
+        stx $15
+        clc
+        adc #6
+        sta $17
+        lda #5
+        jmp AudioMotorVol
         align 256
 NodeY:
         .byte $1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c,$1c
@@ -1086,6 +1123,10 @@ AudioKernel:
         lda Lives
         and #12
         beq AudioMotorMute
+        bit Goods2
+        bpl AudioMotorNormal
+        jmp QueuedPickup
+AudioMotorNormal:
         lda Lives
         and #$30
         cmp #$30
@@ -1123,7 +1164,9 @@ AudioPickup:
         beq AudioDecode
         lda Clock
         and #$c0
-        bne AudioDecode
+        beq PickupFreeTone
+        jmp DeferredPickup
+PickupFreeTone:
         lda #$2a
         sta Clock
         bne AudioDecode
@@ -1216,21 +1259,6 @@ AudioReturnTail:
         lda #5
         sta $df
         jmp ReturnBank
-CaptureBlast:
-        txa
-        asl
-        sta Tmp3
-        txa
-        clc
-        adc Tmp3
-        tay
-        lda HeadY0,y
-        sec
-        sbc #96
-        sta HeadY0,y
-        lda #$88
-        sta HeadDir0,y
-        rts
         org $ff80
 RuleBank: lda $fff7
         jmp $fc00
