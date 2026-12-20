@@ -940,15 +940,15 @@ AudioGateDone:
 CompactScoreLeft:
         ldx #55
 ScoreLeftDigits:
-        lda $e9
+        lda $e5
         bne CompactScoreRight
-        stx $e9
+        stx $e5
         lda $ea
         bne CompactScoreRight
         stx $ea
-        lda $eb
+        lda $ed
         bne CompactScoreRight
-        stx $eb
+        stx $ed
         lda $ec
         bne CompactScoreRight
         stx $ec
@@ -958,15 +958,15 @@ ScoreRightDigits:
         lda $e3
         bne ScoreRestore
         stx $e3
-        lda $e4
+        lda $e9
         bne ScoreRestore
-        stx $e4
-        lda $e5
+        stx $e9
+        lda $e7
         bne ScoreRestore
-        stx $e5
-        lda $e6
+        stx $e7
+        lda $eb
         bne ScoreRestore
-        stx $e6
+        stx $eb
 ScoreRestore:
         jmp AudioReturnTail
 HideWaiting:
