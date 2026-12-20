@@ -156,10 +156,10 @@ MarkSkip5:
         bcs MarkSkip6
         ldx Bucket,y
         lda Left,x
-        ora BoundLo4,y
+        ora BoundLo8,y
         sta Left,x
         lda Left+1,x
-        ora BoundHi4,y
+        ora BoundHi8,y
         sta Left+1,x
 MarkSkip6:
         ldy YCoords+7
@@ -167,10 +167,10 @@ MarkSkip6:
         bcs MarkSkip7
         ldx Bucket,y
         lda Left,x
-        ora BoundLo4,y
+        ora BoundLo8,y
         sta Left,x
         lda Left+1,x
-        ora BoundHi4,y
+        ora BoundHi8,y
         sta Left+1,x
 MarkSkip7:
         ldy YCoords+8
@@ -178,10 +178,10 @@ MarkSkip7:
         bcs MarkSkip8
         ldx Bucket,y
         lda Left,x
-        ora BoundLo4,y
+        ora BoundLo8,y
         sta Left,x
         lda Left+1,x
-        ora BoundHi4,y
+        ora BoundHi8,y
         sta Left+1,x
 MarkSkip8:
         rts
@@ -385,20 +385,17 @@ PaintObj:ldy Obj
         cmp #193
         bcs Painted
         tax
-        dex
-        lda Ends,x
+        lda Ends-1,x
         clc
-        adc Heights,y
+        adc #8
         sta Span
         lda XCoords,y
-        tax
-        lda SlotMask,x
-        sta Mask
-        txa
-        ldx YCoords,y
-        and #8
-        bne PaintR
-PaintL: lda Mask
+        tay
+        cpy #8
+        lda SlotMask,y
+        tay
+        bcs PaintR
+PaintL: tya
         ora Left,x
         sta Left,x
         lda Ends,x
@@ -406,7 +403,7 @@ PaintL: lda Mask
         bcs Painted
         inx
         bne PaintL
-PaintR: lda Mask
+PaintR: tya
         ora Right,x
         sta Right,x
         lda Ends,x
@@ -418,7 +415,7 @@ Painted:dec Obj
         bpl PaintObj
         jmp ReturnBank
 Heights:
-        .byte $08,$08,$08,$08,$08,$08,$06,$06,$06
+        .byte $08,$08,$08,$08,$08,$08,$08,$08,$08
 SlotMask:
         .byte $01,$02,$04,$08,$10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01
 ; Rendering only. Joy1 D7 is unused by steering, wagons and collisions.
