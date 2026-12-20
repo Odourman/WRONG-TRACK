@@ -299,11 +299,11 @@ HConvert:
 ; Only D3 of REFP is decoded by TIA. Reuse an existing native byte sequence.
 ArtReflect = $f6d6
 ArmSpan:
-        lda Left,x
-        bne ArmQuiet            ; original default quiet; short-circuit nonzero left
         lda Right,x
+        bne ArmQuiet
+        lda Left,x
         beq ArmEmpty
-        lsr
+        cmp #8
         bne ArmQuiet
         jmp ArmRightProbe
 ArmQuiet:
@@ -314,7 +314,7 @@ ArmEmpty:
         cpy #100
         bcs ArmKeepRed
         inx
-        jmp ArmSpan
+        bne ArmSpan           ; INX is nonzero for the valid span range
 ArmKeepRed:
         jmp ArmRed
         org $f200
@@ -599,7 +599,7 @@ GateSplitEntry:
         sta $1c
         lda #$94
         sta $08
-        lda #$0c
+        lda #$18
         sta $0e
         lda #$e0
         sta $0f
@@ -1037,35 +1037,35 @@ ArmRightProbe:
         tya
         asl
         eor From+1
-        eor #$49               ; F7 requires y=95; F5 would require even y=94
+        eor From
+        eor #$6b                ; outer side F5:$20 with y95
         cmp #1
         lda #$f2
-        ror                    ; eligible: $79 mirror; otherwise original $f9
+        ror
         jmp GateInkStore
 NarrowOdd:
         sta $02
         sta $1b
         ldy Counter0
         sty $1c
-        lda #$0f
-        sta $0e
         lda #$44
         sta $08
+        lda #$fa               ; outer arm plus independent inward wagon, LEFT only
+        sta $0e
         lda #0
         sta $0f
-        lda #$8f
+        lda #$fa
+        nop
+        nop
+        nop
+        sta $08                ; c35, x37: after x35, before middle wagon x40
+        lda #$f8
         sta $0e
-        ldy #99
-NarrowWait:
-        dey
-        cpy #96
-        bne NarrowWait
-        inc Index               ; 5-cycle pad; GPrepare replaces Index before its next draw
-        lda (Ptr0),y            ; preload NEXT even sprite before restoring gold
-        ldy #$fa
-        sty $08                ; c66 or c67 with indirect page crossing
+        lda #$44
+        sta $08                 ; inter-arm span is blank once x43 is past
         ldy #96
-        jmp GEven              ; original WSYNC, no successor-line JMP penalty
+        lda (Ptr0),y
+        jmp GEven
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
         org $fd00
