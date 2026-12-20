@@ -1,0 +1,126 @@
+{
+  "1-271-2-0": {
+    "gopher_frames": 24995,
+    "gopher_raster_diffs": 0,
+    "gopher_protected_ram_diffs": 0,
+    "gopher_other_ram_diffs": 0,
+    "gopher_old_guard_f1_f3_diffs": 0,
+    "gopher_9_and_2": 31,
+    "gopher_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "stella_frames": 24995,
+    "stella_raster_diffs": 0,
+    "stella_protected_ram_diffs": 0,
+    "stella_other_ram_diffs": 0,
+    "stella_old_guard_f1_f3_diffs": 0,
+    "stella_9_and_2": 31,
+    "stella_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "audio_counts": [
+      107838,
+      107838
+    ],
+    "audio_exact": true,
+    "stack": 7,
+    "scanlines": {
+      "262": 24995
+    },
+    "vblank_min_INTIM": 3,
+    "overscan_min_INTIM": 2
+  },
+  "2-419-1-1": {
+    "gopher_frames": 24995,
+    "gopher_raster_diffs": 0,
+    "gopher_protected_ram_diffs": 0,
+    "gopher_other_ram_diffs": 0,
+    "gopher_old_guard_f1_f3_diffs": 0,
+    "gopher_9_and_2": 914,
+    "gopher_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "stella_frames": 24995,
+    "stella_raster_diffs": 0,
+    "stella_protected_ram_diffs": 0,
+    "stella_other_ram_diffs": 0,
+    "stella_old_guard_f1_f3_diffs": 0,
+    "stella_9_and_2": 914,
+    "stella_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "audio_counts": [
+      105011,
+      105011
+    ],
+    "audio_exact": true,
+    "stack": 7,
+    "scanlines": {
+      "262": 24995
+    },
+    "vblank_min_INTIM": 1,
+    "overscan_min_INTIM": 2
+  },
+  "2-641-2-3": {
+    "gopher_frames": 24995,
+    "gopher_raster_diffs": 0,
+    "gopher_protected_ram_diffs": 0,
+    "gopher_other_ram_diffs": 0,
+    "gopher_old_guard_f1_f3_diffs": 0,
+    "gopher_9_and_2": 14,
+    "gopher_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "stella_frames": 24995,
+    "stella_raster_diffs": 0,
+    "stella_protected_ram_diffs": 0,
+    "stella_other_ram_diffs": 0,
+    "stella_old_guard_f1_f3_diffs": 0,
+    "stella_9_and_2": 14,
+    "stella_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "audio_counts": [
+      108232,
+      108232
+    ],
+    "audio_exact": true,
+    "stack": 7,
+    "scanlines": {
+      "262": 24995
+    },
+    "vblank_min_INTIM": 3,
+    "overscan_min_INTIM": 2
+  },
+  "2-917-3-3": {
+    "gopher_frames": 24995,
+    "gopher_raster_diffs": 0,
+    "gopher_protected_ram_diffs": 0,
+    "gopher_other_ram_diffs": 0,
+    "gopher_old_guard_f1_f3_diffs": 0,
+    "gopher_9_and_2": 14,
+    "gopher_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "stella_frames": 24995,
+    "stella_raster_diffs": 0,
+    "stella_protected_ram_diffs": 0,
+    "stella_other_ram_diffs": 0,
+    "stella_old_guard_f1_f3_diffs": 0,
+    "stella_9_and_2": 14,
+    "stella_ptr_encodings": {
+      "0bf6": 24995
+    },
+    "audio_counts": [
+      105119,
+      105119
+    ],
+    "audio_exact": true,
+    "stack": 7,
+    "scanlines": {
+      "262": 24995
+    },
+    "vblank_min_INTIM": 3,
+    "overscan_min_INTIM": 3
+  }
+}
