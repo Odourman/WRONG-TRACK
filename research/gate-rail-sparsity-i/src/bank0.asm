@@ -1055,17 +1055,17 @@ NarrowOdd:
         sta $0f
         lda #$8f
         sta $0e
-        ldy #100
+        ldy #99
 NarrowWait:
         dey
         cpy #96
         bne NarrowWait
-        nop
-        lda Tmp3          ; quiet proof owns FA; 1 byte saved and 66-cycle color write unchanged
-        sta $08
-        lda (Ptr0),y
-        sta $02
-        jmp GEvenPost
+        inc Index               ; 5-cycle pad; GPrepare replaces Index before its next draw
+        lda (Ptr0),y            ; preload NEXT even sprite before restoring gold
+        ldy #$fa
+        sty $08                ; c66 or c67 with indirect page crossing
+        ldy #96
+        jmp GEven              ; original WSYNC, no successor-line JMP penalty
         org $fcfc
 CenterDeltaL: .byte 2,4,2,4
         org $fd00
