@@ -303,7 +303,7 @@ ArmSpan:
         ora Right,x
         beq ArmEmpty
 ArmQuiet:
-        lda #$f9
+        lda $f7          ; Fair selector always seeds quiet, promotes only proven neutral scope
         jmp GateInkStore
 ArmEmpty:
         lda Ends,x
@@ -504,31 +504,29 @@ FairRailHook:
 BallPointerFrame:
         lda $ef
         beq BallPointerDone
-        clc                ; harmless to Z; clean odd control bytes
+        clc
         ldx #1
-        clc                ; harmless to Z; clean odd control bytes
+        clc
         ldy #$f6
         cmp #77
         beq BallPointerStore
         dey
         cmp #157
+        clc
         beq BallPointerStore
         cmp #109
-        clc                ; harmless to Z; clean odd control bytes
-        bne BallPointerTop
-        clc                ; harmless to Z; clean odd control bytes
-        ldx #49
-        clc                ; harmless to Z; clean odd control bytes
-        bne BallPointerStore
-BallPointerTop:
+        beq BallPointer109
         ldy #$f7
+        bne BallPointerStore
+BallPointer109:
+        ldy #$f9
+        clc
+        ldx #$25
 BallPointerStore:
-        clc                ; harmless to Z; clean odd control bytes
         txa
         sta $ef
         sty $f0
 BallPointerDone:
-        clc
         lda $f1
         jmp BallPoseTramp
         org $f54d
@@ -596,11 +594,10 @@ GateSplitEntry:
 NeutralEvenPost:
         lda #$94
         sta $08
-        lda (From),y
+        lda Rail1,y
         sta $0e
         lda (Ptr1),y
         sta $1c
-        clc                    ; preserve executable D1 aliases to the F531 stream
         lda Rail2,y
         sta $0f
         iny
@@ -1058,8 +1055,8 @@ NeutralOddSpecial:
         sta $0e
         ldy Row
         iny
-        cpy #100
-        bcs NeutralLastSafe
+        nop
+        nop
         lda #$fa
         bit Index
         sta $08
@@ -1067,8 +1064,6 @@ NeutralOddSpecial:
         sta $02
         sta $1b
         jmp NeutralEvenPost
-NeutralLastSafe:
-        jmp EvenPre           ; only when no right-side freight on y99
         org $fd00
 GateAdvance:
         lda Delay
