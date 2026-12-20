@@ -1,0 +1,160 @@
+--- a/src/bank0.asm
++++ b/src/bank0.asm
+@@ -305,7 +305,8 @@
+         lda Left,x
+         ora Right,x
+         beq ANoCargo
+-        jmp GateInkMask
++        lda #$f9
++        jmp GateInkStore
+ ANoCargo:
+         jmp ArmEmpty
+         org $f1f4
+@@ -633,15 +634,14 @@
+         ldy #$9c
+         jmp InkOut
+ ArmFind:
+-        ldx #0
++        ldx #$ff
+ ASearch:
++        inx
+         lda Ends,x
+         cmp #95
+-        bcs ASpanTest
+-        inx
+-        bne ASearch
+-ASpanTest:
++        bcc ASearch
+         jmp ArmSpan
++        org $f6fc
+ BallPose1:
+         ldx #4
+         bne BallPose2
+@@ -927,34 +927,32 @@
+ UEApply:
+         jsr RuleBank
+         ; Drop absent tails immediately, including full station unload.
++        ldx #193
+         lda Joy0
+         and #$18
+-        lsr
+-        lsr
+-        lsr
+-        tax
+-        lda #193
+-UEHide0: cpx #3
+-        bcs UEHide1Start
+-        sta YCoords,x
+-        inx
+-        bne UEHide0
++        bne UEHide0Second
++        stx YCoords
++UEHide0Second:
++        cmp #$10
++        bcs UEHide0Third
++        stx YCoords+1
++UEHide0Third:
++        cmp #$18
++        beq UEHide1Start
++        stx YCoords+2
+ UEHide1Start:
+         lda Joy1
+         and #$18
+-        lsr
+-        lsr
+-        lsr
+-        clc
+-        adc #3
+-        tax
+-        lda #193
+-UEHide1: cpx #6
+-        bcs UEHeads
+-        sta YCoords,x
+-        inx
+-        bne UEHide1
+-UEHeads:
++        bne UEHide1Second
++        stx YCoords+3
++UEHide1Second:
++        cmp #$10
++        bcs UEHide1Third
++        stx YCoords+4
++UEHide1Third:
++        cmp #$18
++        beq UEChanged
++        stx YCoords+5
+ UEChanged:
+         lda #1
+         sta Flags
+--- a/src/bank3.asm
++++ b/src/bank3.asm
+@@ -190,7 +190,6 @@
+         ldy Left+0
+         beq BucketDone0
+ Extract0:lda LSB,y
+-        ora #0
+         sta Ends,x
+         inx
+         lda ClearLow,y
+@@ -321,7 +320,6 @@
+         stx Ends+18
+         lda #193
+         sta Ends,x
+-        jmp Paint
+ Paint:  ldx #8
+ RankObj:stx Obj
+         lda YCoords,x
+@@ -419,12 +417,10 @@
+ ; Rendering only. Joy1 D7 is unused by steering, wagons and collisions.
+ ; InitMatch clears D7; all later Joy1 paths mask it or preserve it.
+ FairEntry:
+-        lda Lives
+-        and #$0f
+-        tax
+-        lda FairLive,x
+-        beq FairNoLive
+-        jmp FairDirection
++        lda HeadX0
++        cmp HeadX1
++        bne FairNoLive
++        jmp FairCheckLive
+ FairNoLive:
+         jmp ReturnBank
+ MotionKey:
+@@ -455,7 +451,7 @@
+         bmi FairNoDir
+         cmp HeadDir1
+         bne FairNoDir
+-        jmp FairPositionX
++        jmp FairPositionY
+ FairNoDir:
+         jmp ReturnBank
+         org $f3fd
+@@ -519,11 +515,13 @@
+         .byte $13,$94,$55,$34,$13,$00,$e8,$09,$0e,$09,$e8,$00,$ae,$a8,$4c,$48,$4e,$00,$ae,$a8,$4c,$48,$4e
+ TitleBits5:
+         .byte $01,$00,$03,$02,$01,$00,$11,$10,$10,$00,$11,$00,$03,$05,$03,$05,$05,$00,$73,$15,$33,$45,$75
+-FairPositionX:
+-        lda HeadX0
+-        cmp HeadX1
+-        bne FairNoX
+-        jmp FairPositionY
++FairCheckLive:
++        lda Lives
++        and #$0f
++        tax
++        lda FairLive,x
++        beq FairNoX
++        jmp FairDirection
+ FairNoX:
+         jmp ReturnBank
+         align 256
+@@ -1368,7 +1366,7 @@
+ MarkBank: lda $fff9
+         jmp $f006
+ PaintBank: lda $fff9
+-        jmp $f003
++        jmp MotionEntry
+ ContactBank: lda $fff8
+         jmp $f000
+ CommitBank: lda $fff8

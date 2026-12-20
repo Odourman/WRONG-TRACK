@@ -1,0 +1,8 @@
+# WRONG TRACK! — alternating gates II / CP2 timing development checkpoint
+
+**NOT FINAL QUALIFICATION / NO MERGE / NO RELEASE.** Candidate SHA-256 `5cbbf516b556e721a962703e3ebe0124cdd3cbdf3910d6bd0bbd10b7ef335d22`, 16,384-byte NTSC F6. CP1 `e68a6f328d2d8636318ff251461b4ef993275b2f` and the pre-gate playable freeze remain immutable. Copy CP1's entire directory to a writable tree, apply `patch -p1 < CP1-to-fast5.patch` from that tree, and execute `DASM=/path/to/approved/dasm bash build.sh /tmp/check`. Two clean local builds are byte-identical.
+
+- CP1 long replay: 999,984/1,000,000 mature frames had 262 raster lines. AG2-04 native frame 106941 and AG2-05's multi-frame cascade were reproduced in both emulators. Continued Stella review exposed two additional single late overscans in AG2-05 (45672 and 47426).
+- VBLANK: shorten the ordered raster span scan, remove redundant renderer jumps, and check mismatched head X before the existing pure live/direction/Y fair-overlap predicate. Never promote x-unequal engines into alternating display. Do not change any RAM allocation, object ownership or timer preload.
+- Overscan: after the existing event-resolution call, write the same suffix of absent YCoords directly. By train length 0, 1, 2, 3 the write suffix has length 3, 2, 1, 0 respectively for *both* trains. Exact overscan phase budgets remain unchanged. The tail cleanup happens after RuleBank, so no event logic or sound queue is bypassed.
+- Five short native diagnostic replays from recorded RAM snapshots each returned 225/225 mature 262-line frames after correction. The snapshots diagnose timing only: the new ROM's natural full-tape replay, fresh test qualification and final publication are pending.
