@@ -327,12 +327,13 @@ RankObj:stx Obj
         bcs RankSkip
         tay
         ldx Bucket,y
+        and #15
+        tay
         lda Left,x
         and Inclusive,y
         tay
         lda Pop,y
-        clc
-        adc Right,x
+        adc Right,x           ; C=0 from the accepted CMP #193
         ldx Obj
         sta YCoords,x
 RankSkip:dex
@@ -384,8 +385,7 @@ PaintObj:ldy Obj
         bcs Painted
         tax
         lda Ends-1,x
-        clc
-        adc #8
+        adc #8                ; C=0 from the accepted CMP #193
         sta Span
         lda XCoords,y
         tay
@@ -429,18 +429,54 @@ MotionKey:
         align 256
 Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
-        .byte $01
+FairNeutralSelector:
+        lda $284
+        cmp #12
+        bcc FairEntry
+        cmp #45
+        bcs FairEntry
+        bit Lives
+        bvc FairEntry
+        lda $f6
+        beq FairEntry
+        lda HeadDir0
+        ora HeadDir1
+        cmp #4
+        bcs FairOuterDone
+        lda HeadY0
+        sbc #43
+        cmp #5
+        bcc FairOuterDone
+        lda HeadY1
+        sbc #44
+        cmp #5
+        bcc FairOuterDone
+        lda Ends+18
+        cmp #$c1
+        bne FairOuterCount
+        lda #18
+FairOuterCount:
+        sta $da               ; replaced by actual row-95 X only for the selected renderer
+        ldx #0
+FairOuterScan:
+        cpx $da
+        bcs FairOuterDone
+        lda Ends,x
+        cmp #96
+        bcs FairOuterMasks
+        inx
+        bne FairOuterScan
+FairOuterMasks:
+        lda Left,x
+        bne FairOuterDone
+        lda Right,x
+        cmp #1
+        bne FairOuterDone
+        stx $da
+        lda #$79
+        sta $f7
+FairOuterDone:
+        jmp FairEntry
         org $f3c1
 TitleBits0:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20,$00,$00,$00,$40,$40,$40,$00
@@ -823,7 +859,7 @@ MotionMetaLeft:
         lda Right+15
         rts
         org $f7f6
-        jmp FairEntry
+        jmp FairNeutralSelector
 BallMask:
         and #$7f
         sta $14,x
