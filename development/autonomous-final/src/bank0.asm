@@ -314,7 +314,7 @@ Even:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$98
+        lda #$8c
         sta $08
         lda (From),y
         sta $0e
@@ -717,7 +717,7 @@ GEven:   sta $02
         sta $1b
         lda (Ptr1),y
         sta $1c
-        lda #$98
+        lda #$8c
         sta $08
         lda (From),y
         sta $0e
