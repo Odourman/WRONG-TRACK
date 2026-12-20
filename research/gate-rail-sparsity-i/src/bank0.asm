@@ -305,6 +305,7 @@ ArmSpan:
         lda Left,x
         ora Right,x
         beq ANoCargo
+ArmQuiet:
         lda #$f9
         jmp GateInkStore
 ANoCargo:
@@ -363,6 +364,8 @@ Odd:    sta $02
         cpy Counter1
         bne EvenPre
         jmp GEPre
+BallPoseTramp:
+        jmp BallPose2
         org $f261
 FinishAfter: sta $02
         lda #2
@@ -528,8 +531,8 @@ BallPointerStore:
         sty $f0
 BallPointerDone:
         clc
-        jmp BallPose1
-        .byte 0,0
+        lda $f1
+        jmp BallPoseTramp
         org $f54d
 BallHUDExit:
         lda $f0
@@ -544,10 +547,10 @@ BallHUDAligned:
         .byte $08,$08,$8a,$08,$08,$08,$08,$08,$08,$08,$8a
         org $f565
 GateInkMask:
-        lda #$f9             ; quiet in either gate-side offset
-        bit Counter1
-        bmi GateInkStore
-        lda From+1           ; red uses exactly the active open/A/B bank-zero mask
+        lda From+1
+        bit Lives
+        bvs GateInkStore
+        lda #$f6            ; one neutral mask for either persistent GateSide
 GateInkStore:
         sta $f7
         jmp Wait
@@ -558,9 +561,8 @@ GateInitA:
         sta GateSide
         sta Phase
         rts
-; Rows 94..99: mirror GateInner around the gap between PF1 cells 3 and 4.
-; The 4-cell red arm still covers the outer rail; the inner rail is untouched.
-GateOuter: .byte $08,$08,$8a,$08,$30,$f0,$30,$10,$10,$10
+; Pivot cell stays fixed; the one-line outer arm spans its fifth cell.
+GateOuter: .byte $08,$08,$8a,$08,$18,$f8,$18,$08,$08,$08
         org $f584
 GateOpenBody:
         clv                  ; pad: keep sampled odd control bits quiescent
@@ -615,10 +617,10 @@ ColdAccept:
         .byte $00,$00,$00,$00,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        .byte $00,$82,$00,$02,$aa,$02,$00,$02,$00,$80,$80,$00,$c0,$00,$e0,$00
-        .byte $f0,$00,$e0,$00,$a0,$00,$a0,$00,$e0,$00,$60,$00,$60,$00,$f8,$00
-        .byte $00,$00,$00,$00,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        .byte $00,$82,$00,$02,$aa,$02,$00,$02,$00,$80,$80,$00,$c0,$00,$e0,$08
+        .byte $f0,$08,$e0,$08,$a0,$08,$a0,$08,$e0,$00,$60,$00,$60,$00,$f8,$00
+        .byte $00,$00,$00,$00,$aa,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$08
+        .byte $00,$08,$00,$08,$00,$08,$00,$08,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
         .byte $00,$00,$00,$00,$aa,$00,$00,$00
 GlyphLow:
@@ -634,19 +636,19 @@ TitleStartMatch:
 LegacyPens:
         lda #$1e
         ldy #$9c
-        jmp InkOut
+        bne InkOut
 ArmFind:
+        bit $284           ; A=$7e: reject modeled INTIM 0/1 without changing the timer
+        bne ArmSeek
+        jmp ArmQuiet
+ArmSeek:
+        tya
         ldx #$ff
 ASearch:
         inx
-        lda Ends,x
-        cmp #95
-        bcc ASearch
+        cmp Ends,x
+        bcs ASearch
         jmp ArmSpan
-        org $f6fc
-BallPose1:
-        ldx #4
-        bne BallPose2
         org $f700
 Closed:
 BoardInk:
@@ -662,7 +664,7 @@ InkOut: sta $06
         sty $07
         jmp ArmProof
 BallPose2:
-        lda $f1
+        ldx #4
         jmp Position
         org $f71c
         .byte $80,$02,$00,$02,$95,$02,$00,$02,$00,$00,$80,$00,$00,$00,$00,$00
@@ -958,26 +960,26 @@ UEHide1Third:
 UEChanged:
         lda #1
         sta Flags
-        rts
 UENoEvent:
 UEReturn:
         rts
-        org $fca0
+        org $fc9f
 ArmProof:
         lda #$fa
         sta Counter1
+        ldy #94
+        lda #126
         bit Lives
-        bvc ArmOpen
+        bvs ArmFindStart
+        ldy #90
+ArmFindStart:
         jmp ArmFind
-ArmOpen:
-        jmp GateInkMask
 MotionBefore:
         jsr PaintBank
 MotionLoad:
-        lda HeadX0
-        sec
+        lda HeadX0         ; CenterX's CMP establishes carry before its SBCs
         jmp MotionX0
-        org $fcb7
+        org $fcb8
 ResultMenuWait:
         lda $284
         bne ResultMenuWait
