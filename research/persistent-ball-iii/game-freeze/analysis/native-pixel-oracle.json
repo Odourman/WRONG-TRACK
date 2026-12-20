@@ -1,0 +1,172 @@
+{
+  "verified_result_cases": [
+    {
+      "route": "1-271-2-0",
+      "frame": 3805,
+      "mode": "1P",
+      "label": "Lok 2",
+      "TIA": "$B6",
+      "RGB": [
+        55,
+        149,
+        118
+      ],
+      "changed_pixels": 1220,
+      "score": [
+        11,
+        13
+      ],
+      "remaining_lives": 1
+    },
+    {
+      "route": "1-271-2-0",
+      "frame": 6329,
+      "mode": "1P",
+      "label": "Lok 2",
+      "TIA": "$B6",
+      "RGB": [
+        55,
+        149,
+        118
+      ],
+      "changed_pixels": 1220,
+      "score": [
+        8,
+        12
+      ],
+      "remaining_lives": 8
+    },
+    {
+      "route": "1-271-2-0",
+      "frame": 14382,
+      "mode": "1P",
+      "label": "Lok 1",
+      "TIA": "$36",
+      "RGB": [
+        192,
+        97,
+        47
+      ],
+      "changed_pixels": 1200,
+      "score": [
+        9,
+        8
+      ],
+      "remaining_lives": 4
+    },
+    {
+      "route": "2-917-3-3",
+      "frame": 3175,
+      "mode": "2P",
+      "label": "Lok 1",
+      "TIA": "$36",
+      "RGB": [
+        192,
+        97,
+        47
+      ],
+      "changed_pixels": 1200,
+      "score": [
+        13,
+        10
+      ],
+      "remaining_lives": 2
+    },
+    {
+      "route": "2-917-3-3",
+      "frame": 23856,
+      "mode": "2P",
+      "label": "Lok 2",
+      "TIA": "$B6",
+      "RGB": [
+        55,
+        149,
+        118
+      ],
+      "changed_pixels": 1220,
+      "score": [
+        28,
+        30
+      ],
+      "remaining_lives": 3
+    },
+    {
+      "route": "2-917-3-3",
+      "frame": 17459,
+      "mode": "2P",
+      "label": "Oavgjort",
+      "TIA": null,
+      "RGB": null,
+      "changed_pixels": 0,
+      "score": [
+        14,
+        14
+      ],
+      "remaining_lives": 3
+    },
+    {
+      "route": "2-419-1-1",
+      "frame": 11699,
+      "mode": "2P",
+      "label": "Lok 1",
+      "TIA": "$36",
+      "RGB": [
+        192,
+        97,
+        47
+      ],
+      "changed_pixels": 1200,
+      "score": [
+        28,
+        25
+      ],
+      "remaining_lives": 2
+    },
+    {
+      "route": "2-641-2-3",
+      "frame": 14315,
+      "mode": "2P",
+      "label": "Lok 2",
+      "TIA": "$B6",
+      "RGB": [
+        55,
+        149,
+        118
+      ],
+      "changed_pixels": 1220,
+      "score": [
+        31,
+        34
+      ],
+      "remaining_lives": 4
+    },
+    {
+      "route": "2-641-2-3",
+      "frame": 22683,
+      "mode": "2P",
+      "label": "Oavgjort",
+      "TIA": null,
+      "RGB": null,
+      "changed_pixels": 0,
+      "score": [
+        22,
+        22
+      ],
+      "remaining_lives": 2
+    }
+  ],
+  "ghost": {
+    "route": "2-641-2-3",
+    "frame": 10773,
+    "removed_pixels": 40,
+    "rows": [
+      105,
+      107,
+      109,
+      111,
+      113
+    ],
+    "real_wagon_kept": true,
+    "free_wagon_kept": true
+  }
+}
