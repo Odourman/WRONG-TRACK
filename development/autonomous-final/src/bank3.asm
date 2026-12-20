@@ -49,7 +49,7 @@ OFlag=$d7
 VFlag=$d8
         org $f000
         jmp MarkSort
-        jmp Paint
+        jmp MotionEntry
         jmp MarkEarly
 MarkSort:
         lda Flags
@@ -507,20 +507,108 @@ FairPositionX:
 FairNoX:
         jmp ReturnBank
         align 256
-BoundLo4:
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
-        .byte $09
+; Only unused coarse masks with seven bits are aliases; decode exactly.
+MotionEntry:
+        bit $285
+        bmi MotionExit
+        lda $284
+        cmp #18
+        bcc MotionExit
+        ldx #0
+MotionCount:
+        lda Ends,x
+        cmp #193
+        beq MotionSized
+        inx
+        cpx #14
+        bne MotionCount
+MotionExit:
+        jmp ReturnBank
+MotionSized:
+        lda Right+18
+        beq MotionFresh
+        ldx Right+17
+        ldy Right+16
+        bmi MotionRestoreRight
+MotionRestoreLeft:
+        sta Left,x
+        dex
+        cpx Right+16
+        bne MotionRestoreLeft
+        beq MotionRestoreDone
+MotionRestoreRight:
+        tya
+        and #$7f
+        sta Mask
+        lda Right+18
+MotionRestoreRLoop:
+        sta Right,x
+        dex
+        cpx Mask
+        bne MotionRestoreRLoop
+MotionRestoreDone:
+        lda #0
+        sta Right+18
+MotionFresh:
+        ldy Phase
+        beq MotionExit
+        cpy #16
+        bcs MotionExit
+        lda #0
+        sta Obj
+MotionNext:
+        bit $285
+        bmi MotionExit
+        lda $284
+        cmp #20
+        bcc MotionExit
+        jsr MotionOne
+        lda Right+18
+        bne MotionExit
+        lda Obj
+        clc
+        adc #3
+        sta Obj
+        cmp #6
+        bcc MotionNext
+        jmp ReturnBank
+MotionOne:
+        ldy Obj
+        lda YCoords,y
+        cmp #193
+        beq MotionOneExit
+        lda XCoords,y
+        cmp #16
+        bcs MotionOneExit
+        sta Tmp3
+        ldx MotionHist,y
+        lda Hist0-1,x
+        sec
+        sbc Hist0,x
+        cmp #1
+        beq MotionEast
+        cmp #255
+        bne MotionOneExit
+        lda #11
+        bne MotionDirection
+MotionEast:
+        lda #0
+MotionDirection:
+        sta Mask
+        lda Hist0,x
+        and #$0f
+        clc
+        adc Mask
+        cpy #3
+        bcc MotionSeat0
+        adc #21
+MotionSeat0:
+        jmp MotionKeyTest
+MotionOneExit:
+        rts
+MotionHist: .byte 1,2,3,6,7,8
+MotionBits:
+        .byte $00,$e0,$00,$06,$38,$3e,$06,$00,$00,$00,$07,$38,$c0,$c0,$f8,$00
         org $f6c1
 ReadyArtBank3:
         lda #$20
@@ -551,20 +639,122 @@ ReadyTail:
         sta $0a
         jmp $f7e6
         align 256
-BoundHi4:
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
-        .byte $00
+MotionKeyTest:
+        lsr
+        tax
+        lda MotionKey,x
+        bcc MotionLowDigit
+        lsr
+        lsr
+        lsr
+        lsr
+MotionLowDigit:
+        and #7
+        ldy Phase
+        cpy #8
+        bcc MotionLowByte
+        ora #8
+MotionLowByte:
+        tax
+        lda MotionBits,x
+        sta Tmp2
+        tya
+        and #7
+        tax
+        lda SlotMask,x
+        and Tmp2
+        beq MotionBad
+MotionEligible:
+        ; Ignore a singleton bit if another live wagon uses the same slot.
+        ldy #8
+MotionOther:
+        cpy Obj
+        beq MotionOtherNext
+        lda XCoords,y
+        cmp Tmp3
+        bne MotionOtherNext
+        lda YCoords,y
+        cmp #193
+        bne MotionBad
+MotionOtherNext:
+        dey
+        bpl MotionOther
+        ldy Obj
+        ldx MotionHist,y
+        lda Hist0,x
+        and #$f0
+        clc
+        adc #29
+        ldx #0
+MotionFind:
+        cmp Ends,x
+        beq MotionStart
+        inx
+        cpx #14
+        bcc MotionFind
+MotionBad:
+        rts
+MotionStart:
+        clc
+        adc #8
+        sta Span
+        stx Mask
+        ldy Tmp3
+        lda SlotMask,y
+        sta Tmp3
+        inx
+        cpy #8
+        bcs MotionCheckRight
+MotionCheckLeft:
+        lda Left,x
+        cmp Tmp3
+        bne MotionBad
+        lda Ends,x
+        cmp Span
+        bcs MotionWriteLeft
+        inx
+        bne MotionCheckLeft
+MotionWriteLeft:
+        jsr MotionStoreMeta
+MotionLeftLoop:
+        sta Left,x
+        dex
+        cpx Mask
+        bne MotionLeftLoop
+        rts
+MotionCheckRight:
+        lda Right,x
+        cmp Tmp3
+        bne MotionBad
+        lda Ends,x
+        cmp Span
+        bcs MotionWriteRight
+        inx
+        bne MotionCheckRight
+MotionWriteRight:
+        jsr MotionStoreMeta
+MotionRightLoop:
+        sta Right,x
+        dex
+        cpx Mask
+        bne MotionRightLoop
+        rts
+MotionStoreMeta:
+        stx Right+17
+        lda Mask
+        cpy #8
+        bcc MotionMetaLeft
+        ora #$80
+MotionMetaLeft:
+        sta Right+16
+        lda Tmp3
+        sta Right+18
+        eor #$ff
+        rts
+MotionKey:
+        .byte $13,$13,$26,$24,$24,$00,$24,$24,$15,$13,$13,$31,$31,$51,$42,$42
+        .byte $00,$42,$42,$62,$31,$31
+        org $f7c5
 FairPositionY:
         lda HeadY0
         cmp HeadY1
