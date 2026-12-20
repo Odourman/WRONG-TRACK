@@ -1,0 +1,46 @@
+{
+  "gopher": {
+    "native_replay_frames": 700,
+    "mature_262": 695,
+    "phase_frames": [
+      150,
+      318,
+      369,
+      590
+    ],
+    "changed_phase": "CLOSED_B",
+    "affected_native_frames": 51,
+    "removed_pixels_each": 48,
+    "native_rows": [
+      130,
+      132,
+      134
+    ]
+  },
+  "stella-600": {
+    "mode": "matched native",
+    "mature_262": true,
+    "affected_phase": "CLOSED_B",
+    "pixels_removed": 48,
+    "changed_rows": [
+      108,
+      110,
+      112
+    ],
+    "open_masks_match": true,
+    "Audio": "byte-identical PCM"
+  },
+  "stella-3636": {
+    "mode": "matched native",
+    "mature_262": true,
+    "affected_phase": "CLOSED_B",
+    "pixels_removed": 48,
+    "changed_rows": [
+      108,
+      110,
+      112
+    ],
+    "open_masks_match": true,
+    "Audio": "byte-identical PCM"
+  }
+}

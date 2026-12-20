@@ -1,0 +1,51 @@
+{
+  "candidate_sha256": "64047943c2b807c69a9ffcca54a2fc283698011fce13f942a35c920e91e9d211",
+  "rom_diff": [
+    {
+      "address": "f57e",
+      "old": "fb",
+      "new": "f8"
+    },
+    {
+      "address": "f580",
+      "old": "fb",
+      "new": "f8"
+    },
+    {
+      "address": "f582",
+      "old": "cb",
+      "new": "c8"
+    }
+  ],
+  "native_routes": {
+    "1-271-2-0": {
+      "mature_frames_per_emulator": 24995,
+      "frames_with_rail_changes": 1479,
+      "changed_pixels": 70731,
+      "unchanged_audio_writes": 98250
+    },
+    "2-419-1-1": {
+      "mature_frames_per_emulator": 24995,
+      "frames_with_rail_changes": 1831,
+      "changed_pixels": 87726,
+      "unchanged_audio_writes": 100593
+    },
+    "2-641-2-3": {
+      "mature_frames_per_emulator": 24995,
+      "frames_with_rail_changes": 964,
+      "changed_pixels": 46094,
+      "unchanged_audio_writes": 89336
+    },
+    "2-917-3-3": {
+      "mature_frames_per_emulator": 24995,
+      "frames_with_rail_changes": 1100,
+      "changed_pixels": 52800,
+      "unchanged_audio_writes": 91599
+    }
+  },
+  "notes": [
+    "Only hardware PF1 mask bytes differ.",
+    "Gameplay RAM, phase and audio timestamps matched.",
+    "All Stella raster pixels outside the 48 addressed window positions are exact."
+  ]
+}

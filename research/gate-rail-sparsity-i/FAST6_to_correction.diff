@@ -1,0 +1,12 @@
+--- FAST6/src/bank0.asm
++++ CORRECTION/src/bank0.asm
+@@ -558,7 +558,8 @@
+         sta GateSide
+         sta Phase
+         rts
+-GateOuter: .byte $08,$08,$8a,$08,$fb,$f8,$fb,$08,$cb,$08
++; Even rows: retain the outer arm and post, not the inner-track PF1 bits.
++GateOuter: .byte $08,$08,$8a,$08,$f8,$f8,$f8,$08,$c8,$08
+         org $f584
+ GateOpenBody:
+         clv                  ; pad: keep sampled odd control bits quiescent
