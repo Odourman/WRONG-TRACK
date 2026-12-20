@@ -421,6 +421,17 @@ Heights:
         .byte $08,$08,$08,$08,$08,$08,$06,$06,$06
 SlotMask:
         .byte $01,$02,$04,$08,$10,$20,$40,$80,$80,$40,$20,$10,$08,$04,$02,$01
+; Rendering only. Joy1 D7 is unused by steering, wagons and collisions.
+; InitMatch clears D7; all later Joy1 paths mask it or preserve it.
+FairEntry:
+        lda Lives
+        and #$0f
+        tax
+        lda FairLive,x
+        beq FairNoLive
+        jmp FairDirection
+FairNoLive:
+        jmp ReturnBank
         align 256
 Inclusive:
         .byte $01,$01,$03,$03,$07,$07,$0f,$0f,$1f,$1f,$3f,$3f,$7f,$7f,$ff,$ff
@@ -441,6 +452,14 @@ TitleBits0:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$20,$20,$20,$00,$00,$00,$40,$40,$40,$00
 TitleBits1:
         .byte $45,$45,$55,$55,$29,$00,$fb,$22,$23,$22,$22,$00,$40,$c0,$40,$40,$e0,$00,$e0,$20,$40,$80,$e0
+FairDirection:
+        lda HeadDir0
+        bmi FairNoDir
+        cmp HeadDir1
+        bne FairNoDir
+        jmp FairPositionX
+FairNoDir:
+        jmp ReturnBank
         align 256
 BoundLo8:
         .byte $11,$11,$22,$22,$44,$44,$88,$88,$10,$10,$20,$20,$40,$40,$80,$80
@@ -461,6 +480,8 @@ TitleBits2:
         .byte $c7,$28,$27,$22,$c4,$00,$e3,$14,$f3,$11,$12,$00,$13,$15,$13,$11,$71,$00,$13,$15,$13,$11,$71
 TitleBits3:
         .byte $90,$a0,$a0,$a0,$90,$00,$80,$50,$50,$50,$90,$00,$20,$50,$70,$50,$50,$00,$20,$50,$70,$50,$50
+FairLive:
+        .byte 0,0,0,0,0,1,1,1,0,1,1,1,0,1,1,1
         align 256
 BoundHi8:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04,$08,$08
@@ -481,6 +502,13 @@ TitleBits4:
         .byte $13,$94,$55,$34,$13,$00,$e8,$09,$0e,$09,$e8,$00,$ae,$a8,$4c,$48,$4e,$00,$ae,$a8,$4c,$48,$4e
 TitleBits5:
         .byte $01,$00,$03,$02,$01,$00,$11,$10,$10,$00,$11,$00,$03,$05,$03,$05,$05,$00,$73,$15,$33,$45,$75
+FairPositionX:
+        lda HeadX0
+        cmp HeadX1
+        bne FairNoX
+        jmp FairPositionY
+FairNoX:
+        jmp ReturnBank
         align 256
 BoundLo4:
         .byte $09,$09,$12,$12,$24,$24,$48,$48,$90,$90,$20,$20,$40,$40,$80,$80
@@ -540,9 +568,30 @@ BoundHi4:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$01,$01,$02,$02,$04,$04
         .byte $00
+FairPositionY:
+        lda HeadY0
+        cmp HeadY1
+        bne FairNoY
+        ; Toggle only on complete same-direction overlap, including Phase 16 -> 0.
+        ldx #0
+        lda Joy1
+        eor #$80
+        sta Joy1
+        bmi FairHide
+        ldx #2
+FairHide:
+        ; Bank 0 ArtBlank is FA20. Render Y is 28..163.
+        lda #$04
+        sta Ptr0,x
+        lda #$fa
+        sta Ptr0+1,x
+FairNoY:
+        jmp ReturnBank
         org $f7e3
         jmp ReadyArtBank3
         lda $fff6
+        org $f7f6
+        jmp FairEntry
         align 256
 Bucket:
         .byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
