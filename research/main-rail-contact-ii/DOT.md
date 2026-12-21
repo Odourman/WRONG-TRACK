@@ -1,0 +1,25 @@
+# WRONG TRACK! | MAIN till Dot | Rail Contact II A
+
+Fortsätt från A på separat utvecklingsgren. Användaren vill bevara den horisontella kontakten och förbättra den vertikala, särskilt i båda färdriktningarna. Ingen merge, release eller produktpromotion. Ändra inte spelpositioner, kollisioner, spelregler eller godkänd grafik utan särskilt beslut.
+
+Källpatch 06b82055deeaacea9c60547b072a0b525a5e027d i research/main-rail-contact-ii/A.patch, appliceras med patch -p1 i uppackad Rail Contact I. Bas 46d36a322b93bf1d74eecc6f1f0759b2e5f52dd2, ROM 604f4208e71207afc8c8a468af59dc9edba9ffbc024980b25a1db1ef6bd17419. Hämta komplett källkod i A/src i det nya paketet. Kör bash A/build.sh output med godkänd DASM.
+A SHA-256 c48a0cbb644574d1c6aa11fb4e03e201e7278314637a6fc52d71792c06815abc. NTSC F6 16384 byte. Drive https://drive.google.com/drive/folders/1nU3xmvXNozPJY64C5vo_qr36GFtDH-DA
+
+## Vad MAIN redan gjort
+
+Användarens tidigare kameragranskning visade utåtförskjutning. Rail Contact I hade flyttat sliprarna fyra färgklockor inåt. A återställer vänsterkanterna 20/44/112/136 till 16/40/116/140. Endast 23 grafikbyte i bank 0, även i bomtabellerna. Inga nya instruktioner eller RAM-byte. Vågräta rader 36/84/116/164 är oförändrade. B ändrar dessutom fyra vågräta anslutningsmasker och är endast jämförelse. B saknar påvisad raksträckevinst. B ingår i ZIP men ska inte ersätta A utan visuell bedömning.
+
+Färsk SMOKE_PASS med ordinarie kit, X11-hjälpare och Xorg-adapter. Referensen återbyggd byteidentiskt. Två rena byggen per variant samt separat återbyggnad av A från patch. Gopher2600 HEADLESS jämförde 3600 bilder i alla tre samt 900 per band för sex korta inledningar i A och bas. Alla 9000 i A höll 262 rader. Loggarna är byteidentiska inklusive RAM och ljudregister. Två AG2-avsnitt är dubbletter av andra inledningar. Debuggerstart fdcd till fdd2 användes eftersom STICK FIRE gav fel. Detta är riktade diagnoser. Kommandon med fel radlängd gav tolkningsfel och kasserades. Endast valid/ med 51-byte-rader och test/*.log enligt results.txt räknas. Ingen PCM-verifiering.
+
+Stella 6.7.1, separata diagnostiska kopior med gemensamt startvärde vid DC2. 1200 X11-samplingar per version, 850/747/831 unika efter maskning av blått. 226 matchade referens/A-lägen och 108 referens/B. Urval genom likhet utanför blått innebär att detta inte bevisar övrig pixelidentitet generellt. Vid A ligger alla uppmätta skillnader inom x16–23,40–47,112–119,136–143 utanför horisontella rälsrader. 250 identifierade vertikala lok i referensen har fyra klockors mittfel. A har noll i 229 av 229. B har noll i 239 av 239. Mätt som mitt på 8x8-siluettens omgivande rektangel. N och S har fortfarande olika tyngdpunkt (+0,392 och −0,471). Vid centrering faller 64,9 respektive 62,9 procent av de fyllda pixlarna inom rälsens fyra kolumner. Behåll nuvarande lok och $BD.
+
+Ny 182 s Stella-film från den spelbara A-filen. Automatiska riktningsbyten och FIRE, flera omgångar möjliga. X11 60 fps, TIA-ljud via SDL med atempo 1.021218 och 0,30 s trim, uppskattad synk. 10920 avkodade bilder, 1808 identiska med föregående vid nedsampling. 10348 har över 50 träffar på yttre sliprar. 3124 bilder gav 3410 identifierbara lodräta lok, 1721 norr och 1689 söder, båda spelarna i båda riktningarna i alla fyra kolumnerna. Inget mittfel bland dessa. Övriga lägen ej klassificerade. RGB-konvertering före nedsampling krävdes för att upptäcka siluetterna. Första metoden gav inga lok och förkastades.
+
+För freight.csv ska endast bildnummer med outer_rail_pixels > 50 i video.csv användas. Sluttexten ger falska vagnar. Fyra ockrapixlar i bredd på minst tre varannan rad med lodräta avgränsningar gav 1640/59/140/1431 observationer på respektive spår, samtliga centrerade. Urval på raksträckor. Detta avgör inte ägarskap, antal levande vagnar eller osynlighet.
+
+## Dot, fortsätt här
+
+1. Kontrollera aktuell MAIN-order, återbygg A byteidentiskt, kör färsk SMOKE_PASS och kvalificera separat instrumentering. Bevara A, B och tidigare versioner.
+2. Kör sex hela joystickband i Stella och Gopher2600 mot Rail Contact I. Jämför faktisk RAM-epoch, PCM, raster, stack, CPU-marginaler och alla objekt utanför tillåten vertikal rälsmask. Kontrollera särskilt samtliga bomfaser, stationsanslutningar, nio vagnar, båda loken, överlapp, SELECT och omstart. Återanvänd giltiga resultat.
+3. Kontrollera varje vagn mot identiteten i RAM genom kurvor, korsningar och Ball/PQ-överlämningar. Granska om A lämnar en synlig lucka vid hörn där vågrät räls möter ytterspåret. Jämför B isolerat om det behövs. Behåll vågrät räls intakt. Flytta inte lok utifrån tyngdpunkten ensam. Visa användaren eventuella grafiska kompromisser först.
+4. Åtgärda verifierade kvarstående kontaktfel inom uppdraget. Spela därefter in minst tre minuter med autentiskt TIA-ljud och granska varje bild mot synkroniserad input och RAM. Upprepa efter korrigering. Redovisa ej matchade lägen. Leverera BIN, källkod, rådata, före/efter, video och manifest på Drive och separat GitHub-gren. Rapportera i Issue #2. Ingen oberoende slutverifiering eller produktpromotion i denna order.
