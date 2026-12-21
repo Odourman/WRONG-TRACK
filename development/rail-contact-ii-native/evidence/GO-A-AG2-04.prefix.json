@@ -1,0 +1,9 @@
+{
+  "frames": 90368,
+  "ram_equal": true,
+  "ram_sha256": "9c848a09624450ea1d34e0a21fdeb52071c13816fd1f35d767b3d1fe302505b3",
+  "tia_complete_before_frame": 86238,
+  "tia_records": 307390,
+  "tia_equal": true,
+  "tia_sha256": "184f303504bb7a6131648b45335ea2f2f0b31a352546e8e0cc3de8f2e2ea86dc"
+}

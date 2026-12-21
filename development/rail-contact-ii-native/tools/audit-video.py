@@ -52,7 +52,7 @@ def vessels(r):
 
 with gzip.open(R/'frames.csv.gz','rt') as lf,gzip.open(R/'video.bgra.gz','rb') as f,gzip.open(R/'image-audit.csv.gz','wt') as out:
  writer=csv.writer(out);writer.writerow(['source_frame','mp4_frame','logic_epoch','raster','mode','gate_phase','n_loco','s_loco','overlap','wagon_slots','unique_visible_ids','unmatched_or_occluded_ids','changed_pixels','outside_rail','input0','input1'])
- prev=None
+ prev=None;prior_cargo={}
  for i,q in enumerate(csv.DictReader(lf)):
   data=f.read(160*228*4)
   assert len(data)==160*228*4
@@ -114,6 +114,25 @@ with gzip.open(R/'frames.csv.gz','rt') as lf,gzip.open(R/'video.bgra.gz','rb') a
     if len(candidates)==1:
      ids.append(name);u=candidates[0]; stat['unambiguous wagon observations']+=1
      movers['free' if j>=6 else 'attached_vertical' if abs(d)==16 else 'attached_horizontal']+=1
+     if j<6:
+      axis_type='vertical' if abs(d)==16 else 'horizontal'
+      p0=57+(j//3)*5+j%3
+      src,dst=e[p0+1],e[p0]
+      previous=e[p0+2] if j%3<2 else None
+      if previous is not None and abs(dst-src) in (1,16) and abs(src-previous) in (1,16) and abs(dst-src)!=abs(src-previous):
+       movers['identified_curve']+=1
+      if any(0<=h-y<8 for h in horizontal) and any(abs(x-u)<=5 for x in lanes):movers['identified_crossing']+=1
+      if axis_type=='horizontal':
+       slot=e[89+j];px=16+8*slot if slot<8 else 84+8*(slot-8)
+       tag='fine-position' if u%4 else 'pq-grid-or-ball'
+       movers['horizontal_'+tag]+=1
+       token=(j,src,dst)
+       if token in prior_cargo:
+        last,mode,px0=prior_cargo[token]
+        if last==n-1:
+         if mode!=tag:movers['adjacent_fine_grid_handoff']+=1
+         movers[f'adjacent_horizontal_step_{abs(u-px0)}']+=1
+       prior_cargo[token]=(n,tag,u)
      if abs(d)==16:
       lane=min(lanes,key=lambda p:abs(p-u));movers[f'vertical_freight_dx_{u-lane}']+=1
      if j>=6 and u in lanes:movers['free_at_vertical_rail']+=1

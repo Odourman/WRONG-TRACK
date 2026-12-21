@@ -1,0 +1,64 @@
+{
+  "stat": {
+    "frames": 10920,
+    "non262": 0,
+    "logical wagon slots": 65389,
+    "unambiguous wagon observations": 62370,
+    "max wagons in source epoch": 9
+  },
+  "vertical_locomotives": {
+    "1:S:140:0": 1763,
+    "2:N:16:0": 1788,
+    "1:N:16:0": 1672,
+    "2:S:140:0": 1722,
+    "1:N:40:0": 34,
+    "2:N:140:0": 135,
+    "1:N:140:0": 235,
+    "2:S:16:0": 134,
+    "1:S:16:0": 198,
+    "2:N:40:0": 34
+  },
+  "unmatched": {
+    "loco_partial": 104,
+    "cargo_occluded_or_outside_model": 1379,
+    "cargo_ambiguous": 1640,
+    "loco_template_mismatch": 8
+  },
+  "board_and_gate": {
+    "('board', 0)": 8969,
+    "('board', 2)": 1925,
+    "('board', 3)": 13,
+    "('board', 1)": 13
+  },
+  "witness": {
+    "board": 150,
+    "south": 217,
+    "north": 217
+  },
+  "wagon_and_overlap": {
+    "free": 30945,
+    "corner_50_16_laterally_offset": 10656,
+    "corner_50_140_laterally_offset": 10656,
+    "corner_178_16_laterally_offset": 10714,
+    "corner_178_140_laterally_offset": 10651,
+    "attached_horizontal": 18840,
+    "horizontal_pq-grid-or-ball": 18117,
+    "adjacent_horizontal_step_4": 757,
+    "adjacent_horizontal_step_0": 14940,
+    "horizontal_fine-position": 723,
+    "adjacent_fine_grid_handoff": 341,
+    "adjacent_horizontal_step_1": 570,
+    "identified_crossing": 6420,
+    "adjacent_horizontal_step_8": 1142,
+    "free_at_vertical_rail": 5208,
+    "attached_vertical": 12585,
+    "identified_curve": 3430,
+    "vertical_freight_dx_0": 12585,
+    "adjacent_horizontal_step_12": 31,
+    "adjacent_horizontal_step_5": 54,
+    "adjacent_horizontal_step_2": 1,
+    "adjacent_horizontal_step_3": 8,
+    "adjacent_horizontal_step_9": 6,
+    "adjacent_horizontal_step_6": 23
+  }
+}
