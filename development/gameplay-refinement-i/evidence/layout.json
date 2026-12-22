@@ -1,0 +1,23 @@
+{
+  "CGSiteID": 139,
+  "SiteNode": 16,
+  "CGCountLUT": 16,
+  "FreeY": 16,
+  "FreeSlot": 16,
+  "DX": 17,
+  "DY": 17,
+  "Costs0": 408,
+  "Costs1": 408,
+  "Jump7": 256,
+  "P": 256,
+  "Q": 256,
+  "Rail2": 164,
+  "Rail1": 164,
+  "relocated_junction_slots_proven_unreachable": 80,
+  "changed_rom_offsets_by_bank": [
+    171,
+    492,
+    1095,
+    736
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "matrix/baseline": {
+    "runs": 4,
+    "executed_frames": 57600,
+    "frames_non262": 0,
+    "active_frames": 55422,
+    "yard_occupancy_percent": {
+      "0": 0.0,
+      "1": 0.06,
+      "2": 2.717,
+      "3": 97.223
+    },
+    "mean_free": 2.972,
+    "longest_no_free_s": 0.0,
+    "spawn_multi": 11,
+    "mean_inter_spawn_s": 1.729,
+    "mean_inter_delivery_s": 3.481,
+    "multi_match_mean_s": 40.695,
+    "terminal": {
+      "elimination": 19
+    },
+    "winners": {
+      "elimination:1": 17,
+      "elimination:2": 2
+    },
+    "totals": {
+      "spawn": 524,
+      "deliver0": 187,
+      "deliver1": 196,
+      "lost0": 20,
+      "lost1": 55
+    },
+    "tape_policies": {
+      "varied:smart": 2,
+      "smart:smart": 2,
+      "smart:ai": 7,
+      "varied:ai": 8
+    }
+  },
+  "matrix/v3-A": {
+    "runs": 4,
+    "executed_frames": 57600,
+    "frames_non262": 0,
+    "active_frames": 54903,
+    "yard_occupancy_percent": {
+      "0": 17.851,
+      "1": 54.786,
+      "2": 21.104,
+      "3": 6.258
+    },
+    "mean_free": 1.158,
+    "longest_no_free_s": 6.567,
+    "spawn_multi": 0,
+    "mean_inter_spawn_s": 3.758,
+    "mean_inter_delivery_s": 5.513,
+    "multi_match_mean_s": 34.2,
+    "terminal": {
+      "elimination": 23
+    },
+    "winners": {
+      "elimination:2": 4,
+      "elimination:1": 18,
+      "elimination:3": 1
+    },
+    "totals": {
+      "deliver0": 99,
+      "deliver1": 82,
+      "spawn": 208,
+      "lost0": 36,
+      "lost1": 67
+    },
+    "tape_policies": {
+      "varied:smart": 3,
+      "smart:smart": 4,
+      "varied:ai": 8,
+      "smart:ai": 8
+    }
+  },
+  "matrix/v3-B": {
+    "runs": 4,
+    "executed_frames": 57600,
+    "frames_non262": 0,
+    "active_frames": 54842,
+    "yard_occupancy_percent": {
+      "0": 35.495,
+      "1": 51.07,
+      "2": 7.401,
+      "3": 6.034
+    },
+    "mean_free": 0.84,
+    "longest_no_free_s": 9.967,
+    "spawn_multi": 0,
+    "mean_inter_spawn_s": 5.336,
+    "mean_inter_delivery_s": 6.452,
+    "multi_match_mean_s": 34.681,
+    "terminal": {
+      "elimination": 24
+    },
+    "winners": {
+      "elimination:3": 3,
+      "elimination:2": 6,
+      "elimination:1": 15
+    },
+    "totals": {
+      "deliver0": 81,
+      "deliver1": 71,
+      "spawn": 140,
+      "lost0": 35,
+      "lost1": 66
+    },
+    "tape_policies": {
+      "varied:smart": 5,
+      "smart:ai": 5,
+      "varied:ai": 9,
+      "smart:smart": 5
+    }
+  },
+  "matrix/v3-C": {
+    "runs": 4,
+    "executed_frames": 57600,
+    "frames_non262": 0,
+    "active_frames": 55361,
+    "yard_occupancy_percent": {
+      "0": 45.863,
+      "1": 44.959,
+      "2": 4.498,
+      "3": 4.68
+    },
+    "mean_free": 0.68,
+    "longest_no_free_s": 10.533,
+    "spawn_multi": 0,
+    "mean_inter_spawn_s": 7.237,
+    "mean_inter_delivery_s": 7.765,
+    "multi_match_mean_s": 38.525,
+    "terminal": {
+      "elimination": 19
+    },
+    "winners": {
+      "elimination:3": 2,
+      "elimination:2": 5,
+      "elimination:1": 12
+    },
+    "totals": {
+      "deliver0": 65,
+      "deliver1": 57,
+      "spawn": 103,
+      "lost0": 33,
+      "lost1": 53
+    },
+    "tape_policies": {
+      "varied:smart": 2,
+      "smart:smart": 4,
+      "varied:ai": 7,
+      "smart:ai": 6
+    }
+  },
+  "matrix/v3-D": {
+    "runs": 4,
+    "executed_frames": 57600,
+    "frames_non262": 0,
+    "active_frames": 54791,
+    "yard_occupancy_percent": {
+      "0": 60.119,
+      "1": 30.293,
+      "2": 3.382,
+      "3": 6.205
+    },
+    "mean_free": 0.557,
+    "longest_no_free_s": 13.65,
+    "spawn_multi": 0,
+    "mean_inter_spawn_s": 10.254,
+    "mean_inter_delivery_s": 10.478,
+    "multi_match_mean_s": 34.294,
+    "terminal": {
+      "elimination": 24
+    },
+    "winners": {
+      "elimination:1": 15,
+      "elimination:2": 5,
+      "elimination:3": 4
+    },
+    "totals": {
+      "deliver0": 45,
+      "deliver1": 52,
+      "lost0": 44,
+      "lost1": 68,
+      "spawn": 66
+    },
+    "tape_policies": {
+      "smart:smart": 4,
+      "smart:ai": 6,
+      "varied:smart": 5,
+      "varied:ai": 9
+    }
+  }
+}
